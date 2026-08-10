@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APEX — Menús digitales y pedidos por WhatsApp</title>
+<meta name="description" id="meta-desc" content="Diseñamos menús digitales y pedidos directos por WhatsApp para negocios de comida. Sin comisión de APEX por pedido.">
+<meta name="theme-color" content="#07070A">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="APEX — Menús digitales y pedidos por WhatsApp">
+<meta property="og:description" content="Diseñamos menús digitales y pedidos directos por WhatsApp para negocios de comida.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Marca que JS está vivo ANTES de pintar. El CSS solo esconde los
+     bloques de aparición al scroll si existe esta clase; sin JS el
+     contenido nace visible en vez de quedarse en opacity:0. -->
+<script>document.documentElement.className += ' js';</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070A'/><path d='M50 22 L76 74 H60 L50 52 L40 74 H24 Z' fill='%234C7DFF'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#hero">Ir al contenido</a>
+
+<!-- textura de grano sobre todo -->
+<div class="grain" aria-hidden="true"></div>
+<!-- cursor personalizado (solo escritorio) -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#hero" aria-label="APEX — inicio">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 18 L80 78 H62 L50 52 L38 78 H20 Z"/>
+      </svg>
+      <span class="brand-text">APEX</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#work"     data-i18n="nav.work">Trabajo</a>
+      <a href="#services" data-i18n="nav.services">Servicios</a>
+      <a href="#process"  data-i18n="nav.process">Proceso</a>
+      <a href="#faq"      data-i18n="nav.faq">Preguntas</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Change language">
+        <span class="lang-current">ES</span>
+        <span class="lang-sep"></span>
+        <span class="lang-other" data-i18n="ui.langLabel">EN</span>
+      </button>
+      <a class="btn btn-sm btn-primary nav-cta" href="#contact" data-i18n="nav.cta">Contáctanos</a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-mobile" id="nav-mobile" hidden>
+    <a href="#work"     data-i18n="nav.work">Trabajo</a>
+    <a href="#services" data-i18n="nav.services">Servicios</a>
+    <a href="#process"  data-i18n="nav.process">Proceso</a>
+    <a href="#faq"      data-i18n="nav.faq">Preguntas</a>
+    <a class="btn btn-primary" href="#contact" data-i18n="nav.cta">Contáctanos</a>
+  </div>
+</header>
+
+<main>
+
+<noscript>
+  <div class="noscript-note">
+    Esta página usa JavaScript para el catálogo de trabajo y el cambio de idioma.
+    Puedes escribirnos igual: <a href="mailto:kendricrossew122@gmail.com">kendricrossew122@gmail.com</a>
+  </div>
+</noscript>
+
+<!-- =========================== HERO =========================== -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="scene" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow reveal" data-i18n="hero.eyebrow">Estudio de producto digital</p>
+
+    <h1 class="hero-title reveal" data-delay="1">
+      <span class="line" data-i18n="hero.title1">Sitios web que</span>
+      <span class="line"><em class="grad" data-i18n="hero.titleAccent">reciben pedidos</em>,</span>
+      <span class="line dim" data-i18n="hero.title2">no visitas.</span>
+    </h1>
+
+    <p class="hero-sub reveal" data-delay="2" data-i18n="hero.sub">Construimos el menú digital, el motor de pedidos y el panel de administración de tu negocio de comida.</p>
+
+    <div class="hero-cta reveal" data-delay="3">
+      <!-- Abre la conversación de diagnóstico. Sin JS (o sin WhatsApp
+           configurado) baja a #contact, que explica cómo escribirnos. -->
+      <a class="btn btn-primary btn-lg magnetic" id="cta-hero" href="#contact" data-i18n="hero.cta1">Ver qué necesita mi negocio</a>
+      <a class="btn btn-ghost btn-lg magnetic" href="#work" data-i18n="hero.cta2">Ver el trabajo</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span data-i18n="hero.scroll">Desliza</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<!-- ===================== PRUEBA (cifras + clientes) ===================== -->
+<section class="proof" aria-label="Cifras y clientes">
+  <div class="wrap">
+    <ul class="stats-band" id="hero-stats"></ul>
+    <div class="proof-sep" aria-hidden="true"></div>
+    <p class="trust-label reveal" data-i18n="trust.label">Negocios que ya trabajan con APEX</p>
+    <div class="marquee" id="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+  </div>
+</section>
+
+<!-- ========================= PROBLEMA ========================= -->
+<section class="section problem" id="problem">
+  <div class="wrap">
+    <div class="problem-grid">
+      <div class="problem-copy">
+        <p class="tag reveal" data-i18n="problem.tag">El problema</p>
+        <h2 class="h2 reveal" data-delay="1">
+          <span data-i18n="problem.title">Tu negocio ya está en Google.</span>
+          <em class="grad-warm" data-i18n="problem.titleAccent">El problema es quién lo controla.</em>
+        </h2>
+        <p class="body reveal" data-delay="2" data-i18n="problem.body"></p>
+        <p class="problem-solution reveal" data-delay="3" data-i18n="problem.solution"></p>
+      </div>
+
+      <div class="problem-visual reveal" data-delay="2">
+        <p class="chips-label" data-i18n="problem.chipsLabel"></p>
+        <div class="chips" id="ghost-chips"></div>
+        <div class="chips-real">
+          <span class="chip chip-real">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            tu-negocio.com
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= SERVICIOS ========================= -->
+<section class="section" id="services">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="services.tag">Servicios</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="services.title">Lo que construyo</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="services.sub"></p>
+    </header>
+    <div class="svc-grid" id="svc-grid"></div>
+  </div>
+</section>
+
+<!-- ===================== PUNTO DE PARTIDA (fit) ===================== -->
+<section class="section fit" id="fit">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="fit.tag">Encuentra tu punto de partida</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="fit.title">No todos necesitan el mismo sistema</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="fit.sub"></p>
+    </header>
+    <ol class="fit-grid" id="fit-grid"></ol>
+  </div>
+</section>
+
+<!-- =========================== WORK =========================== -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="work.tag">Trabajo</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="work.title">Sistemas en producción</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="work.sub"></p>
+    </header>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<!-- ============================ WHY ============================ -->
+<section class="section why" id="why">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="why.tag">Por qué APEX</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="why.title"></h2>
+    </header>
+    <div class="why-grid" id="why-grid"></div>
+  </div>
+</section>
+
+<!-- ===================== ALCANCE (scope) ===================== -->
+<section class="section scope" id="scope">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="scope.tag">Antes de empezar</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="scope.title">Alcance claro. Sin letra pequeña.</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="scope.intro"></p>
+    </header>
+    <div class="scope-grid" id="scope-grid"></div>
+  </div>
+</section>
+
+<!-- ========================== PROCESO ========================== -->
+<section class="section" id="process">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="process.tag">Proceso</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="process.title">Cómo trabajamos</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="process.sub"></p>
+    </header>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section" id="faq">
+  <div class="wrap wrap-narrow">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="faq.tag">Preguntas</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="faq.title">Lo que todos preguntan</h2>
+    </header>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ========================== CONTACTO ========================== -->
+<section class="section contact" id="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="wrap wrap-narrow">
+    <p class="tag reveal" data-i18n="contact.tag">Hablemos</p>
+    <h2 class="h2 h2-xl reveal" data-delay="1" data-i18n="contact.title"></h2>
+    <p class="sec-sub reveal" data-delay="2" data-i18n="contact.sub"></p>
+    <div class="contact-cta reveal" data-delay="3">
+      <!-- href real de partida: sin JS el botón sigue sirviendo. Si hay
+           WhatsApp configurado, JS lo asciende a wa.me; si no, se queda
+           en correo Y CAMBIA LA ETIQUETA para no mentir. -->
+      <a class="btn btn-primary btn-lg magnetic" id="cta-wa" href="mailto:kendricrossew122@gmail.com">
+        <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.25.69-1.44 1.32-1.98 1.37-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.55-1.16-2.95s.73-2.09 1-2.38c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.37-.42.49-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.69-.8.87-1.08.19-.29.37-.24.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.69-.18 1.38z"/></svg>
+        <svg class="ico-mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11z"/><path d="M3.4 6.2l8.6 6.3 8.6-6.3"/></svg>
+        <span id="cta-wa-label">Escríbenos por correo</span>
+      </a>
+      <a class="btn btn-ghost btn-lg magnetic" id="cta-mail" href="mailto:kendricrossew122@gmail.com" data-i18n="contact.mail">Enviar un correo</a>
+    </div>
+    <p class="contact-note reveal" data-delay="4" data-i18n="contact.note"></p>
+    <p class="contact-warn" id="contact-warn" hidden></p>
+    <!-- Aparece al pulsar "Enviar un correo": en escritorio sin cliente
+         de correo el mailto: no hace nada y el botón parecía roto. -->
+    <p class="contact-mail-note" id="contact-mail-note" role="status" hidden></p>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 18 L80 78 H62 L50 52 L38 78 H20 Z"/></svg>
+        <span class="brand-text">APEX</span>
+      </span>
+      <p class="footer-tagline" data-i18n="footer.tagline"></p>
+    </div>
+    <div class="footer-meta">
+      <p id="footer-loc"></p>
+      <p data-i18n="footer.built"></p>
+      <p>© <span id="year"></span> APEX. <span data-i18n="footer.rights"></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<!-- scene.js (con three.js, ~150 KB comprimidos) lo carga app.js bajo
+     demanda: solo si hay WebGL y la conexión lo permite. La página está
+     completa sin él; el 3D es un extra, nunca un requisito. -->
+<script src="js/app.js"></script>
+</body>
+</html>
