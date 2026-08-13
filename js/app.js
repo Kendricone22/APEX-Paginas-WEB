@@ -6,7 +6,6 @@
 
   var CFG   = window.APEX_CONFIG  || {};
   var I18N  = window.APEX_I18N    || {};
-  var GHOST = window.APEX_GHOST_DOMAINS || [];
 
   var LANGS = ['es', 'en'];
   var lang  = 'es';
@@ -39,6 +38,9 @@
   function reducedMotion() {
     if (window.__apexForceMotion === true) return false;
     if (window.__apexForceMotion === 'reduce') return true;
+    // Mismo criterio que el CSS y que la escena 3D: si config.js dice
+    // 'always', las animaciones se ven aunque el sistema pida menos.
+    if ((CFG.motion || 'always') === 'always') return false;
     return !!(mqReduce && mqReduce.matches);
   }
 
@@ -85,12 +87,15 @@
   };
 
   var ICONS = {
-    zero:  '<circle cx="12" cy="12" r="9"/><path d="M5.64 5.64l12.72 12.72"/>',
-    code:  '<path d="M9 18l-6-6 6-6"/><path d="M15 6l6 6-6 6"/>',
-    hand:  '<path d="M4 20l4-1 9.5-9.5a2.12 2.12 0 10-3-3L5 16l-1 4z"/>',
-    chat:  '<path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z"/>',
-    phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18h3"/>',
-    edit:  '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>'
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 11.4v1.2"/>',
+    grow:   '<path d="M3 17l5.5-5.5 4 4L21 6.5"/><path d="M21 12V6.5h-5.5"/>',
+    zero:   '<circle cx="12" cy="12" r="9"/><path d="M5.64 5.64l12.72 12.72"/>',
+    code:   '<path d="M9 18l-6-6 6-6"/><path d="M15 6l6 6-6 6"/>',
+    hand:   '<path d="M4 20l4-1 9.5-9.5a2.12 2.12 0 10-3-3L5 16l-1 4z"/>',
+    chat:   '<path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z"/>',
+    phone:  '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18h3"/>',
+    edit:   '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>'
   };
 
   /* ------------------------------ datos visuales de cada caso */
@@ -101,7 +106,6 @@
       logo: 'assets/porton-logo.png',
       brand: '#E53E3E',
       glow: 'rgba(229,62,62,.38)',
-      url: 'el-porton-cajica.vercel.app',
       href: 'https://el-porton-cajica.vercel.app',
       live: true
     },
@@ -113,9 +117,8 @@
       logo: 'assets/arepas-logo.png',
       brand: '#D8AE29',
       glow: 'rgba(216,174,41,.34)',
-      // Aún no está publicado: se muestra su presencia real (Instagram),
-      // nunca un dominio inventado.
-      url: 'instagram.com/arepas1941',
+      // Aún no está publicado: sin enlace en vivo, solo la insignia
+      // "Entrega en curso". Nunca un dominio inventado.
       href: '',
       live: false
     }
@@ -182,25 +185,59 @@
     track.innerHTML = few ? html : html + html;
   }
 
-  function renderGhostChips() {
-    var el = $('#ghost-chips'); if (!el) return;
-    el.innerHTML = GHOST.map(function (d) {
+  // Formas reales en que un dueño describe su problema. Sin tachado:
+  // aquí no son enemigos, son el punto de partida.
+  function renderProblemChips() {
+    var el = $('#problem-chips'); if (!el) return;
+    el.innerHTML = (t('problem.chips') || []).map(function (d) {
       return '<span class="chip">' + esc(d) + '</span>';
     }).join('');
   }
 
-  function renderServices() {
-    var el = $('#svc-grid'); if (!el) return;
-    el.innerHTML = (t('services.items') || []).map(function (s, i) {
+  // Contraste entre el camino habitual y el nuestro. Es el diferenciador
+  // de la marca, por eso se dibuja en vez de solo contarse.
+  function renderApproach() {
+    var el = $('#approach-visual'); if (!el) return;
+
+    var fila = function (label, pasos, esApex) {
+      return '<div class="flow' + (esApex ? ' flow-apex' : '') + '">' +
+               '<span class="flow-label">' + esc(label) + '</span>' +
+               '<ol class="flow-steps">' + (pasos || []).map(function (p) {
+                 return '<li class="flow-step">' + esc(p) + '</li>';
+               }).join('') + '</ol>' +
+             '</div>';
+    };
+
+    el.innerHTML =
+      '<div class="reveal">' + fila(t('approach.commonLabel'), t('approach.commonFlow'), false) + '</div>' +
+      '<div class="reveal" data-delay="2">' + fila(t('approach.apexLabel'), t('approach.apexFlow'), true) + '</div>';
+  }
+
+  // Aplicaciones: reutiliza la tarjeta .svc (luz superior + spotlight).
+  // La última es una tarjeta de cierre que invita a escribir.
+  function renderApplications() {
+    var el = $('#applications-grid'); if (!el) return;
+    var items = t('applications.items') || [];
+    var cta = t('applications.ctaCard') || {};
+
+    var html = items.map(function (s, i) {
       return '<article class="svc reveal" data-delay="' + ((i % 2) + 1) + '">' +
-               '<span class="svc-num">' + esc(s.num) + '</span>' +
+               '<span class="svc-num">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
                '<h3 class="svc-name">' + esc(s.name) + '</h3>' +
                '<p class="svc-desc">' + esc(s.desc) + '</p>' +
-               '<div class="svc-tags">' + (s.tags || []).map(function (g) {
-                 return '<span>' + esc(g) + '</span>';
-               }).join('') + '</div>' +
              '</article>';
     }).join('');
+
+    if (cta.name) {
+      html += '<article class="svc svc-cta reveal" data-delay="2">' +
+                '<h3 class="svc-name">' + esc(cta.name) + '</h3>' +
+                '<p class="svc-desc">' + esc(cta.desc) + '</p>' +
+                '<a class="svc-cta-link" href="#contact">' +
+                  '<span>' + esc(cta.link) + '</span><span class="arrow">→</span>' +
+                '</a>' +
+              '</article>';
+    }
+    el.innerHTML = html;
   }
 
   function renderCases() {
@@ -231,7 +268,6 @@
               '</div>' +
             '</div>' +
           '</div>' +
-          '<span class="url-chip"><span class="dot' + (a.live ? '' : ' off') + '"></span>' + esc(a.url) + '</span>' +
         '</div>' +
         '<div class="case-info">' +
           '<div class="case-meta reveal">' +
@@ -240,7 +276,22 @@
             '<span>' + esc(c.year) + '</span>' +
           '</div>' +
           '<h3 class="case-name reveal" data-delay="1">' + esc(c.name) + '</h3>' +
-          '<p class="case-desc reveal" data-delay="2">' + esc(c.desc) + '</p>' +
+          // Problema → lo que construimos → qué resuelve. El proyecto es
+          // la prueba de que la tecnología se adapta al negocio, no al revés.
+          '<div class="case-story reveal" data-delay="2">' +
+            '<div class="case-block case-block-problem">' +
+              '<span class="case-label">' + esc(t('work.labelProblem')) + '</span>' +
+              '<p>' + esc(c.problem) + '</p>' +
+            '</div>' +
+            '<div class="case-block">' +
+              '<span class="case-label">' + esc(t('work.labelBuilt')) + '</span>' +
+              '<p>' + esc(c.built) + '</p>' +
+            '</div>' +
+            '<div class="case-block case-block-solves">' +
+              '<span class="case-label">' + esc(t('work.labelSolves')) + '</span>' +
+              '<p>' + esc(c.solves) + '</p>' +
+            '</div>' +
+          '</div>' +
           '<ul class="case-list reveal" data-delay="3">' + (c.bullets || []).map(function (b) {
             return '<li>' + esc(b) + '</li>';
           }).join('') + '</ul>' +
@@ -250,17 +301,21 @@
     }).join('');
   }
 
-  function renderFit() {
-    var el = $('#fit-grid'); if (!el) return;
-    var items = t('fit.items') || [];
+  // Los tres niveles de solución. La barra superior crece con el nivel
+  // (33 / 66 / 100 %): comunica la complejidad creciente sin explicarla.
+  function renderSolutions() {
+    var el = $('#solutions-grid'); if (!el) return;
+    var items = t('solutions.items') || [];
     el.innerHTML = items.map(function (f, i) {
-      // la barra superior crece con el escalón (1/3, 2/3, 3/3)
       var w = Math.round(((i + 1) / items.length) * 100);
-      return '<li class="fit-item reveal" data-delay="' + (i + 1) + '" style="--fit-w:' + w + '%">' +
+      return '<li class="fit-item reveal' + (f.featured ? ' fit-featured' : '') +
+                 '" data-delay="' + (i + 1) + '" style="--fit-w:' + w + '%">' +
                '<span class="fit-step">' + esc(f.step) + '</span>' +
                '<h3 class="fit-name">' + esc(f.name) + '</h3>' +
                '<p class="fit-desc">' + esc(f.desc) + '</p>' +
-               '<span class="fit-need">' + esc(f.need) + '</span>' +
+               '<div class="fit-tags">' + (f.tags || []).map(function (g) {
+                 return '<span>' + esc(g) + '</span>';
+               }).join('') + '</div>' +
              '</li>';
     }).join('');
   }
@@ -375,9 +430,10 @@
     applyStatic();
     renderStats();
     renderMarquee();
-    renderGhostChips();
-    renderServices();
-    renderFit();
+    renderProblemChips();
+    renderApproach();
+    renderSolutions();
+    renderApplications();
     renderCases();
     renderWhy();
     renderScope();

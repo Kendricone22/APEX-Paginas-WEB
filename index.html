@@ -3,19 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>APEX — Menús digitales y pedidos por WhatsApp</title>
-<meta name="description" id="meta-desc" content="Diseñamos menús digitales y pedidos directos por WhatsApp para negocios de comida. Sin comisión de APEX por pedido.">
+<title>APEX — Soluciones digitales para negocios</title>
+<meta name="description" id="meta-desc" content="Construimos soluciones digitales alrededor de los problemas de cada negocio. Desde landing pages y catálogos hasta sistemas digitales personalizados.">
 <meta name="theme-color" content="#07070A">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="APEX — Menús digitales y pedidos por WhatsApp">
-<meta property="og:description" content="Diseñamos menús digitales y pedidos directos por WhatsApp para negocios de comida.">
+<meta property="og:title" content="APEX — Soluciones digitales para negocios">
+<meta property="og:description" content="Construimos soluciones digitales alrededor de los problemas de cada negocio. Desde landing pages hasta sistemas digitales personalizados.">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Marca que JS está vivo ANTES de pintar. El CSS solo esconde los
-     bloques de aparición al scroll si existe esta clase; sin JS el
-     contenido nace visible en vez de quedarse en opacity:0. -->
-<script>document.documentElement.className += ' js';</script>
+<!-- config.js va aquí arriba (pesa 2 KB) para que el script de abajo
+     pueda leer `motion` ANTES del primer pintado y no haya parpadeo. -->
+<script src="js/config.js"></script>
+<script>
+  /* .js  → el CSS solo esconde los bloques de aparición al scroll si
+            existe esta clase; sin JS el contenido nace visible en vez
+            de quedarse en opacity:0.
+     .motion-always → el visitante ha pedido menos movimiento en su
+            sistema, PERO la configuración del sitio dice 'always'. Sin
+            esta clase, quien tenga las animaciones desactivadas en
+            Windows no vería ni una sola entrada. Con motion:'auto' la
+            clase no se pone y el sistema manda. */
+  (function () {
+    var c = document.documentElement.className + ' js';
+    var cfg = window.APEX_CONFIG || {};
+    if ((cfg.motion || 'always') === 'always') c += ' motion-always';
+    document.documentElement.className = c;
+  })();
+</script>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070A'/><path d='M50 22 L76 74 H60 L50 52 L40 74 H24 Z' fill='%234C7DFF'/></svg>">
 
@@ -45,10 +60,10 @@
     </a>
 
     <nav class="nav-links" aria-label="Principal">
-      <a href="#work"     data-i18n="nav.work">Trabajo</a>
-      <a href="#services" data-i18n="nav.services">Servicios</a>
-      <a href="#process"  data-i18n="nav.process">Proceso</a>
-      <a href="#faq"      data-i18n="nav.faq">Preguntas</a>
+      <a href="#solutions" data-i18n="nav.solutions">Soluciones</a>
+      <a href="#work"      data-i18n="nav.work">Trabajo</a>
+      <a href="#process"   data-i18n="nav.process">Proceso</a>
+      <a href="#faq"       data-i18n="nav.faq">Preguntas</a>
     </nav>
 
     <div class="nav-actions">
@@ -65,10 +80,10 @@
   </div>
 
   <div class="nav-mobile" id="nav-mobile" hidden>
-    <a href="#work"     data-i18n="nav.work">Trabajo</a>
-    <a href="#services" data-i18n="nav.services">Servicios</a>
-    <a href="#process"  data-i18n="nav.process">Proceso</a>
-    <a href="#faq"      data-i18n="nav.faq">Preguntas</a>
+    <a href="#solutions" data-i18n="nav.solutions">Soluciones</a>
+    <a href="#work"      data-i18n="nav.work">Trabajo</a>
+    <a href="#process"   data-i18n="nav.process">Proceso</a>
+    <a href="#faq"       data-i18n="nav.faq">Preguntas</a>
     <a class="btn btn-primary" href="#contact" data-i18n="nav.cta">Contáctanos</a>
   </div>
 </header>
@@ -78,7 +93,7 @@
 <noscript>
   <div class="noscript-note">
     Esta página usa JavaScript para el catálogo de trabajo y el cambio de idioma.
-    Puedes escribirnos igual: <a href="mailto:kendricrossew122@gmail.com">kendricrossew122@gmail.com</a>
+    Puedes escribirnos igual: <a href="mailto:Jesusrossew12@gmail.com">Jesusrossew12@gmail.com</a>
   </div>
 </noscript>
 
@@ -89,21 +104,22 @@
   <div class="hero-grid" aria-hidden="true"></div>
 
   <div class="hero-inner">
-    <p class="eyebrow reveal" data-i18n="hero.eyebrow">Estudio de producto digital</p>
+    <p class="eyebrow reveal" data-i18n="hero.eyebrow">Estudio de soluciones digitales</p>
 
+    <!-- La negación va pequeña y apagada; la afirmación, grande. -->
     <h1 class="hero-title reveal" data-delay="1">
-      <span class="line" data-i18n="hero.title1">Sitios web que</span>
-      <span class="line"><em class="grad" data-i18n="hero.titleAccent">reciben pedidos</em>,</span>
-      <span class="line dim" data-i18n="hero.title2">no visitas.</span>
+      <span class="line line-sm dim" data-i18n="hero.title1">No vendemos tecnología.</span>
+      <span class="line"><em class="grad" data-i18n="hero.titleAccent">Construimos</em></span>
+      <span class="line" data-i18n="hero.title2">soluciones.</span>
     </h1>
 
-    <p class="hero-sub reveal" data-delay="2" data-i18n="hero.sub">Construimos el menú digital, el motor de pedidos y el panel de administración de tu negocio de comida.</p>
+    <p class="hero-sub reveal" data-delay="2" data-i18n="hero.sub"></p>
 
     <div class="hero-cta reveal" data-delay="3">
-      <!-- Abre la conversación de diagnóstico. Sin JS (o sin WhatsApp
-           configurado) baja a #contact, que explica cómo escribirnos. -->
-      <a class="btn btn-primary btn-lg magnetic" id="cta-hero" href="#contact" data-i18n="hero.cta1">Ver qué necesita mi negocio</a>
-      <a class="btn btn-ghost btn-lg magnetic" href="#work" data-i18n="hero.cta2">Ver el trabajo</a>
+      <!-- Baja al bloque de contacto recorriendo la página entera (ver
+           scrollToSection en app.js). Sin JS sigue el ancla normal. -->
+      <a class="btn btn-primary btn-lg magnetic" id="cta-hero" href="#contact" data-i18n="hero.cta1">Descubre qué necesita tu negocio</a>
+      <a class="btn btn-ghost btn-lg magnetic" href="#work" data-i18n="hero.cta2">Ver nuestro trabajo</a>
     </div>
   </div>
 
@@ -130,20 +146,20 @@
       <div class="problem-copy">
         <p class="tag reveal" data-i18n="problem.tag">El problema</p>
         <h2 class="h2 reveal" data-delay="1">
-          <span data-i18n="problem.title">Tu negocio ya está en Google.</span>
-          <em class="grad-warm" data-i18n="problem.titleAccent">El problema es quién lo controla.</em>
+          <span data-i18n="problem.title">Cada negocio tiene</span>
+          <em class="grad-warm" data-i18n="problem.titleAccent">problemas diferentes.</em>
         </h2>
         <p class="body reveal" data-delay="2" data-i18n="problem.body"></p>
-        <p class="problem-solution reveal" data-delay="3" data-i18n="problem.solution"></p>
+        <p class="statement reveal" data-delay="3" data-i18n="problem.solution"></p>
       </div>
 
       <div class="problem-visual reveal" data-delay="2">
         <p class="chips-label" data-i18n="problem.chipsLabel"></p>
-        <div class="chips" id="ghost-chips"></div>
+        <div class="chips chips-plain" id="problem-chips"></div>
         <div class="chips-real">
           <span class="chip chip-real">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-            tu-negocio.com
+            <span data-i18n="problem.chipReal"></span>
           </span>
         </div>
       </div>
@@ -151,27 +167,50 @@
   </div>
 </section>
 
-<!-- ========================= SERVICIOS ========================= -->
-<section class="section" id="services">
+<!-- ======================== ENFOQUE (approach) ========================
+     El diferenciador de la marca: no se parte de una tecnología, se
+     parte del problema. Se muestra como CONTRASTE, no como lista de
+     pasos, para no repetir la sección Proceso. -->
+<section class="section approach" id="approach">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="tag reveal" data-i18n="services.tag">Servicios</p>
-      <h2 class="h2 reveal" data-delay="1" data-i18n="services.title">Lo que construyo</h2>
-      <p class="sec-sub reveal" data-delay="2" data-i18n="services.sub"></p>
-    </header>
-    <div class="svc-grid" id="svc-grid"></div>
+    <div class="approach-grid">
+      <div class="approach-copy">
+        <p class="tag reveal" data-i18n="approach.tag">Nuestro enfoque</p>
+        <h2 class="h2 reveal" data-delay="1">
+          <span data-i18n="approach.title">Construimos alrededor de</span>
+          <em class="grad" data-i18n="approach.titleAccent">tu negocio.</em>
+        </h2>
+        <p class="body reveal" data-delay="2" data-i18n="approach.body"></p>
+        <p class="statement reveal" data-delay="3" data-i18n="approach.statement"></p>
+      </div>
+      <div class="approach-visual" id="approach-visual"></div>
+    </div>
   </div>
 </section>
 
-<!-- ===================== PUNTO DE PARTIDA (fit) ===================== -->
-<section class="section fit" id="fit">
+<!-- ==================== SOLUCIONES (3 niveles) ==================== -->
+<section class="section" id="solutions">
   <div class="wrap">
     <header class="sec-head">
-      <p class="tag reveal" data-i18n="fit.tag">Encuentra tu punto de partida</p>
-      <h2 class="h2 reveal" data-delay="1" data-i18n="fit.title">No todos necesitan el mismo sistema</h2>
-      <p class="sec-sub reveal" data-delay="2" data-i18n="fit.sub"></p>
+      <p class="tag reveal" data-i18n="solutions.tag">Lo que construimos</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="solutions.title">Una solución para cada problema.</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="solutions.sub"></p>
     </header>
-    <ol class="fit-grid" id="fit-grid"></ol>
+    <ol class="fit-grid" id="solutions-grid"></ol>
+    <p class="statement statement-center reveal" data-i18n="solutions.highlight"></p>
+    <p class="solutions-note reveal" data-i18n="solutions.note"></p>
+  </div>
+</section>
+
+<!-- ====================== APLICACIONES ====================== -->
+<section class="section applications" id="applications">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag reveal" data-i18n="applications.tag">Aplicaciones</p>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="applications.title">El problema cambia. La solución también.</h2>
+      <p class="sec-sub reveal" data-delay="2" data-i18n="applications.sub"></p>
+    </header>
+    <div class="svc-grid" id="applications-grid"></div>
   </div>
 </section>
 
@@ -180,7 +219,7 @@
   <div class="wrap">
     <header class="sec-head">
       <p class="tag reveal" data-i18n="work.tag">Trabajo</p>
-      <h2 class="h2 reveal" data-delay="1" data-i18n="work.title">Sistemas en producción</h2>
+      <h2 class="h2 reveal" data-delay="1" data-i18n="work.title">Proyectos reales. Problemas reales. Soluciones reales.</h2>
       <p class="sec-sub reveal" data-delay="2" data-i18n="work.sub"></p>
     </header>
     <div class="cases" id="cases"></div>
@@ -205,6 +244,7 @@
       <p class="tag reveal" data-i18n="scope.tag">Antes de empezar</p>
       <h2 class="h2 reveal" data-delay="1" data-i18n="scope.title">Alcance claro. Sin letra pequeña.</h2>
       <p class="sec-sub reveal" data-delay="2" data-i18n="scope.intro"></p>
+      <p class="statement reveal" data-delay="3" data-i18n="scope.statement"></p>
     </header>
     <div class="scope-grid" id="scope-grid"></div>
   </div>
@@ -244,12 +284,12 @@
       <!-- href real de partida: sin JS el botón sigue sirviendo. Si hay
            WhatsApp configurado, JS lo asciende a wa.me; si no, se queda
            en correo Y CAMBIA LA ETIQUETA para no mentir. -->
-      <a class="btn btn-primary btn-lg magnetic" id="cta-wa" href="mailto:kendricrossew122@gmail.com">
+      <a class="btn btn-primary btn-lg magnetic" id="cta-wa" href="mailto:Jesusrossew12@gmail.com">
         <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.25.69-1.44 1.32-1.98 1.37-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.55-1.16-2.95s.73-2.09 1-2.38c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.37-.42.49-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.69-.8.87-1.08.19-.29.37-.24.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.69-.18 1.38z"/></svg>
         <svg class="ico-mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11z"/><path d="M3.4 6.2l8.6 6.3 8.6-6.3"/></svg>
-        <span id="cta-wa-label">Escríbenos por correo</span>
+        <span id="cta-wa-label">Hablemos de tu negocio</span>
       </a>
-      <a class="btn btn-ghost btn-lg magnetic" id="cta-mail" href="mailto:kendricrossew122@gmail.com" data-i18n="contact.mail">Enviar un correo</a>
+      <a class="btn btn-ghost btn-lg magnetic" id="cta-mail" href="mailto:Jesusrossew12@gmail.com" data-i18n="contact.mail">Enviar un correo</a>
     </div>
     <p class="contact-note reveal" data-delay="4" data-i18n="contact.note"></p>
     <p class="contact-warn" id="contact-warn" hidden></p>
@@ -279,11 +319,10 @@
   </div>
 </footer>
 
-<script src="js/config.js"></script>
+<!-- config.js ya se cargó en el <head> (lo necesita la clase motion). -->
 <script src="js/data.js"></script>
-<!-- scene.js (con three.js, ~150 KB comprimidos) lo carga app.js bajo
-     demanda: solo si hay WebGL y la conexión lo permite. La página está
-     completa sin él; el 3D es un extra, nunca un requisito. -->
+<!-- scene.js (con three.js) lo carga app.js bajo demanda: solo si hay
+     WebGL y la conexión lo permite. La página está completa sin él. -->
 <script src="js/app.js"></script>
 </body>
 </html>

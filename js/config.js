@@ -43,15 +43,15 @@ window.APEX_CONFIG = {
      con los cuatro datos que hacen falta para saber qué necesita el
      negocio antes de hablar de alcance o de precio.                   */
   waMessage: {
-    es: 'Hola APEX. Tengo un negocio de comida y quiero mejorar cómo recibo los pedidos.\n\n' +
-        '• Negocio:\n' +
+    es: 'Hola APEX. Quiero contarles qué estoy intentando resolver en mi negocio.\n\n' +
+        '• Negocio y a qué se dedica:\n' +
         '• Ciudad:\n' +
-        '• Cómo recibo pedidos hoy:\n' +
-        '• Qué me gustaría mejorar:',
-    en: 'Hi APEX. I run a food business and I want to improve how I take orders.\n\n' +
-        '• Business:\n' +
+        '• Qué problema quiero resolver:\n' +
+        '• Cómo lo resuelvo hoy:',
+    en: 'Hi APEX. I want to tell you what I am trying to solve in my business.\n\n' +
+        '• Business and what it does:\n' +
         '• City:\n' +
-        '• How I take orders today:\n' +
-        '• What I would like to improve:'
+        '• The problem I want to solve:\n' +
+        '• How I handle it today:'
   }
 };

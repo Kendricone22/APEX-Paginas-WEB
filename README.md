@@ -1,7 +1,35 @@
-# APEX — portafolio
+# APEX — sitio de marca
 
 Sitio de una sola página, bilingüe (ES/EN), con escena 3D en el hero.
 Vanilla HTML + CSS + JS. Sin build step, sin npm, sin frameworks.
+
+---
+
+## 0. Posicionamiento (léelo antes de tocar el copy)
+
+**APEX es un estudio de soluciones digitales para negocios**, no una agencia
+de páginas web ni una empresa de restaurantes. La frase central de marca es:
+
+> No vendemos tecnología. Construimos soluciones.
+
+La lógica de la marca es **negocio → problema → análisis → solución →
+construcción → implementación → evolución**. Nunca *cliente → página web*.
+
+Las soluciones se explican en tres niveles (no son planes cerrados):
+
+1. **Soluciones puntuales** — landings, catálogos, páginas informativas,
+   menús digitales, portafolios, formularios.
+2. **Soluciones funcionales** — catálogos administrables, reservas,
+   cotizadores, pedidos, captación, automatizaciones.
+3. **Sistemas digitales** — gestión, inventarios, CRM, paneles, bases de
+   datos, integraciones. **Este es el fuerte y va marcado visualmente.**
+
+Los restaurantes son **un caso de aplicación**, no el centro de la marca.
+Aparecen en dos sitios y solo en dos: la sección Aplicaciones y los proyectos
+del portafolio.
+
+**Tampoco** convertir APEX en agencia de todo: nada de logos, redes,
+publicidad, video ni branding. La línea es soluciones digitales.
 
 ---
 
@@ -10,8 +38,8 @@ Vanilla HTML + CSS + JS. Sin build step, sin npm, sin frameworks.
 Abre **`js/config.js`** y llena estos dos campos:
 
 ```js
-whatsapp: '',                              // ← tu número: 573001234567 (sin + ni espacios)
-email: 'kendricrossew122@gmail.com',       // ← cámbialo si quieres otro
+whatsapp: '573214429097',
+email: 'Jesusrossew12@gmail.com',
 ```
 
 Mientras `whatsapp` esté vacío la página **no finge**: el botón principal
@@ -29,18 +57,28 @@ Opcionales: `instagram`, `linkedin` (déjalos vacíos para ocultarlos) y
 ### El interruptor del movimiento
 
 ```js
-motion: 'always',   // la figura 3D gira siempre  ← por defecto
+motion: 'always',   // todas las animaciones se ven  ← por defecto
 motion: 'auto',     // obedece a "reducir movimiento" del sistema
 ```
 
 **Si tienes Windows con las animaciones desactivadas** (Configuración ›
 Accesibilidad › Efectos visuales › *Efectos de animación*), con `'auto'` verás
-el hero congelado y parecerá que está roto. No lo está: te está haciendo caso.
+la página entera congelada: sin barrido de luz en las tarjetas, sin
+apariciones al hacer scroll, sin conteo en las cifras y con el hero quieto.
+No está rota: te está haciendo caso.
 
-`motion` **solo controla la escena 3D**. El grano, el cursor, el magnetismo y
-las apariciones al hacer scroll obedecen al sistema siempre, así que quien
-pida menos movimiento igual recibe una página tranquila: lo único que se mueve
-es una figura lenta que no da tirones al hacer scroll.
+`motion` controla **todas** las animaciones, no solo el 3D. Funciona así:
+
+- El script del `<head>` lee `config.js` **antes del primer pintado** (por eso
+  `config.js` se carga arriba y no al final) y añade la clase `motion-always`
+  al `<html>`.
+- Todo el bloque `@media (prefers-reduced-motion: reduce)` del CSS cuelga de
+  `html:not(.motion-always)`.
+- `reducedMotion()` en `app.js` y `shouldAnimate()` en `scene.js` aplican el
+  mismo criterio, así que JS y CSS nunca se contradicen.
+
+Con `'auto'` la accesibilidad manda por completo. Con `'always'` la decisión es
+del dueño del sitio: se muestran las animaciones aunque el sistema pida menos.
 
 ---
 
@@ -108,34 +146,64 @@ si editas uno, edita el otro o quedará desparejo.
 
 1. **Una sola voz: plural.** «Construimos», «te decimos», «we build». Nunca
    «yo» ni «I». Mezclar las dos suena a improvisación.
-2. **«Sin comisión de APEX por pedido».** Esa frase exacta. Prohibidas:
-   *sin intermediarios, no cobramos nada, sin retenciones, gratis, se paga
-   solo*.
+2. **Nada que limite APEX a restaurantes.** Prohibido «tu negocio de comida»,
+   «sitios web para restaurantes», o poner el menú y los pedidos como producto
+   principal. Ver la sección 0.
 3. **Cero métricas sin fuente.** Nada de «carga en 2,5 s», «9 de cada 10
    clientes», «las plataformas cobran 15-30%». Si no lo puedes probar con un
    enlace, no va.
 4. **Nada de posicionamiento en Google.** Se habla de *presencia oficial* y de
    *canal propio*, no de rankear.
-5. **El sistema organiza el pedido; no opera el negocio.** Confirmación,
-   cobro, despacho, repartidores, inventario y atención siguen siendo del
-   cliente. Hay una pregunta del FAQ dedicada a esto.
+5. **APEX no opera el negocio.** La solución organiza; confirmación, cobro,
+   logística y atención siguen siendo del cliente. Hay una columna del bloque
+   Alcance dedicada a esto.
 6. **Ningún dominio, testimonio ni resultado inventado.** Arepas 1941 muestra
    su Instagram real y la insignia «Entrega en curso» porque su sitio todavía
    no está publicado.
 
-### Secciones `fit` y `scope`
+### El orden de las secciones cuenta una historia
 
-- **`fit`** (`#fit`, entre Servicios y Trabajo) — tres escalones para que el
-  visitante se ubique: menú digital → pedidos directos → sistema completo. Se
-  pinta en `renderFit()` como una lista ordenada de tarjetas; la barra
-  superior crece con el escalón (33% / 66% / 100%) vía `--fit-w`.
-- **`scope`** (`#scope`, justo antes de Proceso) — tres columnas: qué incluye,
-  qué se define contigo y qué sigue siendo del negocio. Se pinta en
-  `renderScope()`; cada grupo lleva `data-kind="yes|maybe|no"`, que decide el
-  icono y el estilo del marcador.
+```
+hero → prueba → problema → enfoque → soluciones → aplicaciones
+     → trabajo → por qué → alcance → proceso → preguntas → contacto
+```
 
-Las dos son **texto plano siempre visible**: nada depende de pasar el cursor
-por encima ni de abrir un acordeón, porque en móvil eso no existe.
+Cada una responde a una pregunta del visitante, en el orden en que se la hace:
+*qué hacen → a quién le creo → ¿esto me pasa a mí? → ¿cómo piensan? →
+¿qué pueden construir? → ¿sirve para lo mío? → ¿lo han hecho? → ¿por qué
+ustedes? → ¿qué me van a cobrar? → ¿cómo trabajamos? → dudas → hablemos.*
+
+### Secciones y componentes
+
+- **`#approach`** — el diferenciador de la marca dibujado como **contraste**:
+  «Lo habitual: Cliente → Página web» contra «Cómo trabajamos: Negocio →
+  Problema → Análisis → Solución → Evolución». Se pinta en `renderApproach()`.
+  Las cadenas son **verticales a propósito**: en horizontal, cinco pasos se
+  parten en dos filas y dejan flechas colgando; en vertical no se rompe a
+  ningún ancho y el contraste (dos eslabones contra cinco) se ve solo.
+- **`#solutions`** — los tres niveles. Reutiliza el componente `.fit-item`
+  (`renderSolutions()`): la barra superior crece con el nivel (33 / 66 / 100 %
+  vía `--fit-w`), así la complejidad creciente se comunica sin explicarla. El
+  tercero lleva `featured: true` en los datos → clase `.fit-featured`.
+- **`#applications`** — cinco industrias de ejemplo + una tarjeta de cierre.
+  Reutiliza `.svc` (`renderApplications()`), con su luz superior y su
+  spotlight. La sexta tarjeta lleva `.svc-cta` y enlaza a contacto.
+- **`#work`** — cada proyecto se cuenta como **problema → lo que construimos →
+  qué resuelve** (`.case-story`, encadenado con una línea vertical). No como
+  «website para X».
+- **`#scope`** — tres columnas: qué incluye, qué se define contigo y qué sigue
+  siendo del negocio. Cada grupo lleva `data-kind="yes|maybe|no"`, que decide
+  el icono y el marcador.
+
+Todas son **texto plano siempre visible**: nada depende de pasar el cursor por
+encima ni de abrir un acordeón, porque en móvil eso no existe.
+
+### `.statement`: un solo componente para las frases destacadas
+
+La caja con borde de acento se usa en Problema («Ahí entra APEX»), Enfoque,
+Alcance y —centrada, con `.statement-center`— en Soluciones («Los sistemas
+digitales son nuestro fuerte»). Si necesitas otra frase de remate, usa esta
+clase en vez de inventar una nueva.
 
 ---
 
@@ -149,16 +217,22 @@ Dos pasos:
 {
   id: 'micliente',                    // debe coincidir con el paso (b)
   name: 'Nombre del negocio',
-  kind: 'Menú digital',               // etiqueta corta
+  kind: 'Sistema de gestión',         // etiqueta corta de qué se construyó
   place: 'Ciudad, País',
   year: '2026',
-  desc: 'Qué problema tenían y qué se construyó.',
-  bullets: ['Cosa 1', 'Cosa 2', 'Cosa 3'],
-  mockTitle: 'PLATO ESTRELLA',        // texto que sale en el teléfono
+  problem: 'Qué estaba roto ANTES. Concreto, sin adornos.',
+  built:   'Qué se construyó para resolverlo.',
+  solves:  'Qué cambió para el negocio ahora.',
+  bullets: ['Detalle 1', 'Detalle 2', 'Detalle 3'],
+  mockTitle: 'TEXTO DEL MOCKUP',      // lo que sale en el teléfono
   mockPrice: 'Desde $00.000',
-  mockBtn: 'Ordenar'
+  mockBtn: 'Acción'
 }
 ```
+
+> Los tres campos `problem` / `built` / `solves` son obligatorios: son lo que
+> convierte el proyecto en evidencia de que la tecnología se adapta al
+> negocio. Sin ellos el caso vuelve a ser «una web para X».
 
 **b)** En `js/app.js`, añade el bloque visual en `CASE_ART`:
 

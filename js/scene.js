@@ -225,6 +225,11 @@
   window.addEventListener('resize', measure, { passive: true });
   window.addEventListener('orientationchange', measure, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  // Reintentos escalonados: si el primer measure() cae antes de que el
+  // layout asiente, el rect del hero puede valer 0 y el buffer nacería
+  // con 1 px de ancho. El bucle lo corregiría al frame siguiente, pero
+  // no dependemos de eso: un canvas roto se ve, y se ve feo.
+  [60, 200, 600, 1500].forEach(function (ms) { setTimeout(measure, ms); });
 
   /* ------------------------------------------------- mouse */
   var mx = 0, my = 0, tmx = 0, tmy = 0, scrollY = 0;

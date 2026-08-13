@@ -352,6 +352,12 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .hero-title .line{ display:block; }
 .hero-title .dim{ color:var(--t3); }
 .hero-title em{ font-style:normal; }
+/* La negación va pequeña sobre la afirmación: crea jerarquía y evita
+   que una línea larga se parta en dos dentro del ancho del titular. */
+.hero-title .line-sm{
+  font-size:.42em; line-height:1.2; letter-spacing:-.02em;
+  margin-bottom:.55rem;
+}
 
 .hero-sub{
   color:var(--t2); font-size:clamp(1.02rem, 1.9vw, 1.2rem);
@@ -426,13 +432,24 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .problem-grid{ display:grid; gap:3rem; }
 @media (min-width:960px){ .problem-grid{ grid-template-columns:1.05fr .95fr; gap:4.5rem; align-items:center; } }
 
-.problem-solution{
+/* Frase destacada. Se usa en Problema, Enfoque, Soluciones y Alcance:
+   un solo componente para el mismo papel en toda la página. */
+.statement{
   margin-top:2rem; padding:1.15rem 1.35rem;
   border-left:2px solid var(--accent);
   background:linear-gradient(90deg, rgba(76,125,255,.10), transparent);
   border-radius:0 var(--r-ctl) var(--r-ctl) 0;
   color:var(--t1); font-size:1.02rem; max-width:52ch;
 }
+.statement-center{
+  margin-inline:auto; text-align:center; max-width:44ch;
+  border-left:0; border-top:2px solid var(--accent);
+  border-radius:0 0 var(--r-ctl) var(--r-ctl);
+  background:linear-gradient(180deg, rgba(76,125,255,.12), transparent);
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(1.05rem,2vw,1.3rem); letter-spacing:-.02em;
+}
+
 .chips-label{ font-size:.8rem; color:var(--t3); margin-bottom:1.1rem; }
 .chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
 .chip{
@@ -443,6 +460,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   font-size:.76rem; color:var(--t3);
   text-decoration:line-through; text-decoration-color:rgba(255,120,120,.5);
 }
+/* Aquí los problemas no son enemigos: son el punto de partida. */
+.chips-plain .chip{
+  text-decoration:none;
+  font-family:var(--font-body); font-size:.82rem; color:var(--t2);
+}
 .chips-real{ margin-top:1.6rem; }
 .chip-real{
   text-decoration:none; color:var(--t1); font-size:.86rem;
@@ -451,6 +473,59 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   box-shadow:0 0 30px -10px var(--accent-glow);
 }
 .chip-real svg{ width:15px; height:15px; fill:none; stroke:var(--accent-soft); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ======================================== ENFOQUE (approach)
+   El contraste entre el camino habitual y el nuestro. Se dibuja en vez
+   de solo contarse, porque es EL diferenciador de la marca. */
+.approach-grid{ display:grid; gap:3rem; }
+@media (min-width:960px){
+  .approach-grid{ grid-template-columns:1.05fr .95fr; gap:4.5rem; align-items:center; }
+}
+.approach-visual{ display:grid; gap:1rem; }
+
+.flow{
+  padding:1.5rem 1.4rem;
+  border:1px solid var(--border); border-radius:var(--r-panel);
+  background:var(--surface-1);
+}
+.flow-label{
+  display:block; margin-bottom:1.05rem;
+  font-family:var(--font-display); font-size:.72rem; font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--t3);
+}
+/* Cadena VERTICAL, no horizontal: cinco pasos en línea se parten en dos
+   filas y dejan flechas colgando. En vertical no se rompe a ningún ancho
+   y, de paso, el contraste se ve solo: dos eslabones contra cinco. */
+.flow-steps{ display:grid; gap:.55rem; }
+.flow-step{
+  position:relative; padding-left:1.5rem;
+  font-family:var(--font-display); font-size:.9rem; color:var(--t3);
+}
+/* punto del eslabón */
+.flow-step::before{
+  content:''; position:absolute; left:0; top:.42em;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--surface-3); border:1px solid var(--border-strong);
+}
+/* línea que une con el siguiente, nunca después del último */
+.flow-step:not(:last-child)::after{
+  content:''; position:absolute; left:4px; top:1.25em; height:calc(100% - .55em);
+  width:1px; background:var(--border-mid);
+}
+
+/* La fila de APEX es la que manda: acento, más contraste y halo. */
+.flow-apex{
+  border-color:rgba(76,125,255,.34);
+  background:linear-gradient(180deg, rgba(76,125,255,.09), transparent 70%), var(--surface-1);
+  box-shadow:0 0 44px -18px var(--accent-glow);
+}
+.flow-apex .flow-label{ color:var(--accent-soft); }
+.flow-apex .flow-step{ color:var(--t1); }
+.flow-apex .flow-step::before{
+  background:var(--accent); border-color:var(--accent);
+  box-shadow:0 0 10px var(--accent-glow);
+}
+.flow-apex .flow-step:not(:last-child)::after{ background:rgba(76,125,255,.42); }
 
 /* ======================================================= SERVICIOS */
 .svc-grid{ display:grid; gap:1rem; }
@@ -492,12 +567,30 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   margin:.85rem 0 .7rem;
 }
 .svc-desc{ color:var(--t2); font-size:.96rem; line-height:1.62; }
-.svc-tags{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.35rem; }
-.svc-tags span{
+/* Mismas etiquetas en servicios y en los niveles de solución. */
+.svc-tags, .fit-tags{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.35rem; }
+.svc-tags span, .fit-tags span{
   padding:.3rem .68rem; border-radius:var(--r-pill);
   border:1px solid var(--border); background:var(--glass);
   font-size:.72rem; color:var(--t3);
 }
+
+/* Tarjeta de cierre de Aplicaciones: no es un ejemplo más, es la
+   invitación a contarnos un caso que no está en la lista. */
+.svc-cta{
+  display:flex; flex-direction:column;
+  border-color:rgba(76,125,255,.30);
+  background:linear-gradient(160deg, rgba(76,125,255,.10), transparent 65%), var(--surface-1);
+}
+.svc-cta .svc-name{ margin-top:0; }
+.svc-cta-link{
+  margin-top:auto; padding-top:1.35rem;
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-family:var(--font-display); font-size:.9rem; font-weight:500;
+  color:var(--accent-soft);
+}
+.svc-cta-link .arrow{ transition:transform .3s var(--ease); }
+.svc-cta-link:hover .arrow{ transform:translateX(4px); }
 
 /* =========================================================== WORK */
 .cases{ display:grid; gap:clamp(3rem,7vw,6rem); }
@@ -534,7 +627,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   position:relative; width:100%; height:100%;
   border-radius:32px; overflow:hidden; background:#000;
 }
-.phone-screen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+/* El ">" es imprescindible: sin él esta regla también atrapaba al
+   .phone-logo (que va dentro de .phone-ui) y lo estiraba a pantalla
+   completa con object-fit:cover, recortando el nombre del negocio.
+   `.phone-screen img` gana en especificidad a `.phone-logo`. */
+.phone-screen > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .phone-scrim{
   position:absolute; inset:0;
   background:linear-gradient(180deg, rgba(0,0,0,.72) 0%, transparent 28%, transparent 40%, rgba(0,0,0,.9) 92%);
@@ -544,7 +641,16 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   width:86px; height:22px; background:#0b0b10; border-radius:var(--r-pill); z-index:3;
 }
 .phone-ui{ position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; padding:2.9rem 1.05rem 1.15rem; }
-.phone-logo{ height:26px; width:auto; object-fit:contain; margin-inline:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,.8)); }
+/* Se limita por ANCHO con tope de alto, no al revés: con una altura
+   fija, un logotipo horizontal (El Portón) sale enorme y uno cuadrado
+   (Arepas) sale diminuto. Así los dos quedan proporcionados. */
+.phone-logo{
+  width:auto; height:auto;
+  max-width:58%; max-height:62px;
+  flex-shrink:0;                 /* .phone-ui es flex: que nunca lo aplaste */
+  object-fit:contain; margin-inline:auto;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.8));
+}
 .phone-body{ margin-top:auto; }
 .phone-kicker{
   display:inline-block; padding:.22rem .55rem; border-radius:4px;
@@ -566,18 +672,6 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 }
 .phone-bar{ width:88px; height:3px; border-radius:2px; background:rgba(255,255,255,.32); margin:.9rem auto 0; }
 
-.url-chip{
-  position:absolute; z-index:2; bottom:6%; left:50%; transform:translateX(-50%);
-  display:inline-flex; align-items:center; gap:.5rem;
-  padding:.45rem .85rem; border-radius:var(--r-pill);
-  background:rgba(13,13,18,.9); border:1px solid var(--border-mid);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  font-family:ui-monospace,'Cascadia Mono',Menlo,monospace; font-size:.7rem; color:var(--t2);
-  white-space:nowrap;
-}
-.url-chip .dot{ width:6px; height:6px; border-radius:50%; background:#3ddc84; box-shadow:0 0 8px #3ddc84; }
-.url-chip .dot.off{ background:var(--warm); box-shadow:0 0 8px var(--warm); }
-
 /* --- info del caso --- */
 .case-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-bottom:1.1rem; }
 .case-meta span{
@@ -590,7 +684,30 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   font-family:var(--font-display); font-weight:600;
   font-size:clamp(1.75rem,3.6vw,2.6rem); letter-spacing:-.035em; line-height:1.05;
 }
-.case-desc{ color:var(--t2); margin-top:1.1rem; font-size:1rem; line-height:1.65; max-width:52ch; }
+/* Problema → lo que construimos → qué resuelve. Una línea vertical
+   encadena los tres bloques para que se lean como una secuencia. */
+.case-story{ margin-top:1.4rem; display:grid; gap:1.15rem; max-width:54ch; }
+.case-block{ position:relative; padding-left:1.35rem; }
+.case-block::before{
+  content:''; position:absolute; left:0; top:.45em; bottom:-1.15rem;
+  width:1px; background:var(--border-mid);
+}
+.case-block:last-child::before{ bottom:auto; height:calc(100% - .45em); }
+.case-block::after{
+  content:''; position:absolute; left:-3px; top:.4em;
+  width:7px; height:7px; border-radius:50%;
+  background:var(--surface-2); border:1px solid var(--border-strong);
+}
+.case-block-problem::after{ background:var(--warm); border-color:var(--warm); box-shadow:0 0 10px var(--warm-glow); }
+.case-block-solves::after{ background:var(--case-brand, var(--accent)); border-color:var(--case-brand, var(--accent)); box-shadow:0 0 10px var(--case-glow, var(--accent-glow)); }
+.case-label{
+  display:block; margin-bottom:.35rem;
+  font-family:var(--font-display); font-size:.7rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--t3);
+}
+.case-block-problem .case-label{ color:var(--warm-soft); }
+.case-block-solves .case-label{ color:var(--accent-soft); }
+.case-block p{ color:var(--t2); font-size:.97rem; line-height:1.62; }
 .case-list{ margin-top:1.6rem; display:grid; gap:.72rem; }
 .case-list li{ position:relative; padding-left:1.55rem; color:var(--t2); font-size:.93rem; line-height:1.5; }
 .case-list li::before{
@@ -686,6 +803,13 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   background:linear-gradient(90deg, var(--accent), var(--accent-soft));
   box-shadow:0 0 14px var(--accent-glow);
 }
+/* La barra se dibuja de izquierda a derecha al entrar en pantalla, y
+   cada nivel arranca un poco más tarde que el anterior: se ve cómo la
+   complejidad va creciendo. Sin JS queda pintada entera. */
+.js .fit-item::before{ width:0; transition:width 1.15s var(--ease) .2s; }
+.js .fit-item.in::before{ width:var(--fit-w, 33%); }
+.js .fit-item[data-delay="2"].in::before{ transition-delay:.42s; }
+.js .fit-item[data-delay="3"].in::before{ transition-delay:.64s; }
 .fit-step{
   font-family:var(--font-display); font-size:.74rem; font-weight:600;
   letter-spacing:.16em; color:var(--accent);
@@ -695,16 +819,21 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   font-size:clamp(1.08rem,1.9vw,1.24rem); letter-spacing:-.022em; line-height:1.25;
 }
 .fit-desc{ color:var(--t2); font-size:.93rem; line-height:1.6; }
-.fit-need{
-  margin-top:.5rem; align-self:flex-start;
-  display:inline-flex; align-items:center; gap:.45rem;
-  padding:.42rem .8rem; border-radius:var(--r-pill);
-  border:1px solid rgba(76,125,255,.34); background:rgba(76,125,255,.09);
-  font-family:var(--font-display); font-size:.76rem; color:var(--accent-soft);
+/* El tercer nivel (sistemas digitales) es el fuerte de APEX: se marca
+   visualmente para que no quede como "uno más de la lista". */
+.fit-featured{
+  border-color:rgba(76,125,255,.32);
+  background:linear-gradient(170deg, rgba(76,125,255,.09), transparent 60%), var(--surface-1);
+  box-shadow:0 0 60px -26px var(--accent-glow);
 }
-.fit-need::before{
-  content:''; width:5px; height:5px; border-radius:50%;
-  background:var(--accent); box-shadow:0 0 8px var(--accent);
+.fit-featured .fit-step{ color:var(--accent-soft); }
+.fit-featured .fit-tags span{
+  border-color:rgba(76,125,255,.26); background:rgba(76,125,255,.08); color:var(--accent-soft);
+}
+
+.solutions-note{
+  margin-top:1.4rem; text-align:center;
+  font-size:.85rem; color:var(--t3);
 }
 
 /* ==================================== ALCANCE (scope)
@@ -810,37 +939,44 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
    grano, cursor, magnetismo, levitaciones y la aparición al scroll.
    Lo importante es que el contenido quede visible de entrada, no que
    la animación sea más corta. */
+/* Todo va colgado de html:not(.motion-always). Esa clase la pone el
+   script del <head> cuando js/config.js dice motion:'always'. Es decir:
+   con 'auto' el sistema manda y esto se aplica; con 'always' el dueño
+   del sitio ha decidido que las animaciones se vean igual. */
 @media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
+  html:not(.motion-always){ scroll-behavior:auto; }
 
-  *, *::before, *::after{
+  html:not(.motion-always) *,
+  html:not(.motion-always) *::before,
+  html:not(.motion-always) *::after{
     animation-duration:.001ms !important;
     animation-iteration-count:1 !important;
     transition-duration:.001ms !important;
     transition-delay:0ms !important;
   }
 
-  .js .reveal,
-  .js .reveal[data-delay]{ opacity:1 !important; transform:none !important; }
+  html:not(.motion-always) .js .reveal,
+  html:not(.motion-always) .js .reveal[data-delay]{ opacity:1 !important; transform:none !important; }
 
-  .grain{ display:none !important; }
-  .cursor{ display:none !important; }
-  .scroll-hint{ display:none !important; }
-  /* el filo de luz se enciende de golpe, sin barrido */
-  .js .svc::after{ width:100% !important; }
+  html:not(.motion-always) .grain{ display:none !important; }
+  html:not(.motion-always) .cursor{ display:none !important; }
+  html:not(.motion-always) .scroll-hint{ display:none !important; }
+  /* los filos de luz se encienden de golpe, sin barrido */
+  html:not(.motion-always) .js .svc::after{ width:100% !important; }
+  html:not(.motion-always) .js .fit-item::before{ width:var(--fit-w, 33%) !important; }
 
-  .hero-canvas{ opacity:1; }
-  .btn-primary::after{ display:none; }
-  .marquee-track{ animation:none !important; }
-  .eyebrow::after{ animation:none !important; }
+  html:not(.motion-always) .hero-canvas{ opacity:1; }
+  html:not(.motion-always) .btn-primary::after{ display:none; }
+  html:not(.motion-always) .marquee-track{ animation:none !important; }
+  html:not(.motion-always) .eyebrow::after{ animation:none !important; }
 
   /* nada de inclinaciones ni desplazamientos al pasar por encima */
-  .phone,
-  .case:nth-child(even) .phone,
-  .case-visual:hover .phone,
-  .case:nth-child(even) .case-visual:hover .phone{ transform:none !important; }
-  .svc:hover{ transform:none !important; }
-  .step:hover{ padding-left:0 !important; }
+  html:not(.motion-always) .phone,
+  html:not(.motion-always) .case:nth-child(even) .phone,
+  html:not(.motion-always) .case-visual:hover .phone,
+  html:not(.motion-always) .case:nth-child(even) .case-visual:hover .phone{ transform:none !important; }
+  html:not(.motion-always) .svc:hover{ transform:none !important; }
+  html:not(.motion-always) .step:hover{ padding-left:0 !important; }
 }
 
 /* ================================================= ÁREA TÁCTIL
