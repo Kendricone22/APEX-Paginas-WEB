@@ -147,7 +147,10 @@ PUBLICA = f'''<link rel="canonical" href="{SITIO}/">
 EMPRESA = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'APEX', 'description': DESC, 'telephone': '+' + WHATSAPP, 'areaServed': ['Cajicá', 'Chía'],
            'address': {'@type': 'PostalAddress', 'addressLocality': 'Cajicá', 'addressRegion': 'Cundinamarca', 'addressCountry': 'CO'}, **({'url': SITIO + '/', 'image': SITIO + '/img/compartir.jpg'} if SITIO else {})}
 # en pantallas grandes se usa la versión de 1080p, cuando existe
-GRANDE = ' data-grande="video/intro-1080.mp4"' if os.path.exists('video/intro-1080.mp4') else ''
+# Video de la portada: la versión ligera va en el HTML para que arranque sola; js/video.js pone la de alta si la señal da
+FUENTES = ''.join(f'<source src="video/v11-ligera-{f}.mp4" type=\'video/mp4; codecs="{c}"\'>' for f, c in (('av1', 'av01.0.04M.08'), ('hevc', 'hvc1.1.6.L90.B0'), ('h264', 'avc1.640028')))
+VIDEOJS = open('js/video.js', encoding='utf-8').read().strip()
+LETRAS = 'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap'
 
 html = f'''<!DOCTYPE html>
 <html lang="es" data-mov="si">
@@ -168,7 +171,8 @@ html = f'''<!DOCTYPE html>
 <script>(()=>{{let m;try{{m=localStorage.getItem('apex-mov')}}catch(e){{}}document.documentElement.dataset.mov=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'no':'si')}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/v11-inicio.webp" fetchpriority="high">
+<link rel="preload" as="style" href="{LETRAS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{LETRAS}"></noscript>
 <link rel="stylesheet" href="css/estilos.css">
 <script type="application/ld+json">{json.dumps(EMPRESA, ensure_ascii=False)}</script>
 </head>
@@ -182,7 +186,8 @@ html = f'''<!DOCTYPE html>
 
 <main>
 <section class="hero" id="inicio" data-nombre="Menú">
-  <div class="escena" aria-hidden="true"><video id="intro" poster="video/intro.jpg" muted loop playsinline preload="none" data-src="video/intro-720.mp4"{GRANDE}></video></div>
+  <div class="escena" aria-hidden="true"><video id="intro" poster="video/v11-inicio.webp" autoplay muted loop playsinline preload="auto">{FUENTES}</video></div>
+  <script>{VIDEOJS}</script>
   <div class="texto">
     <h1>No vendemos tecnología.<br>Construimos soluciones.</h1>
     <p class="que">Diseñamos páginas web y sistemas a medida para organizar tu operación, atender mejor a tus clientes y facilitar tu trabajo.</p>

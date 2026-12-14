@@ -13,8 +13,10 @@ Página de una sola pieza en HTML, CSS y JavaScript. No necesita instalación ni
 | `js/escenas.js` | El logo que se dibuja y la escena de El Portón |
 | `js/demos.js`, `js/areas.js` | Las demostraciones de cada área |
 | `js/panel.js` | El panel administrativo de ejemplo: la pantalla de inicio completa de una floristería inventada. Los productos, precios y nombres están en las primeras líneas |
-| `js/pagina.js` | Video, menú, proceso y el formulario que arma el mensaje de WhatsApp |
-| `video/` | Video de la portada: 720p para celular, 1080p para pantallas grandes, y su imagen de espera |
+| `js/pagina.js` | Menú, proceso, botón de animaciones y el formulario que arma el mensaje de WhatsApp |
+| `js/video.js` | El video de la portada. `arma.py` lo escribe dentro de `index.html`: después de cambiarlo hay que volver a ejecutar `arma.py` |
+| `video/` | Video de la portada en versión ligera y de alta (720p y 1080p), su primer cuadro y el logo completo |
+| `vercel.json` | Guarda los videos en el navegador del visitante, para que la segunda visita sea inmediata |
 | `img/` | Capturas de El Portón, fotos de la floristería inventada, ícono e imagen para compartir |
 
 ## Lo que más se cambia
@@ -34,7 +36,14 @@ En la parte de arriba de `_fuente/arma.py`:
 
 ## El video de la portada
 
-Se arma en `apex-video-logo/blender/apex_v11.py`. `js/pagina.js` usa dos datos de ese video: arranca en el segundo 11,5 (logo completo) y, entre 9,5 y 12,85, el borde izquierdo se abre para que el logo se vea blanco entero. Si cambia el video, hay que revisar esos números.
+Se arma en `apex-video-logo/blender/apex_v11.py`.
+
+- Arranca siempre, desde el comienzo, también si el sistema tiene las animaciones apagadas. El botón lo pausa solo durante esa visita.
+- Primero sale la versión ligera (unos 640 KB), que funciona con mala señal. Si la señal da, se baja la de alta y la reemplaza sin corte.
+- Cada versión está en varios formatos: AV1, HEVC (iPhone) y H.264 (cualquier equipo).
+- Si el iPhone está en ahorro de batería y bloquea el video, se muestra como imagen en movimiento o arranca al primer toque.
+- Los archivos llevan el número de versión del video (`v11`). Si cambia el video, hay que cambiar ese número, porque el navegador los guarda un año.
+- `js/video.js` usa un dato del video: entre los segundos 9,5 y 12,85 el logo se ve completo y el borde izquierdo se abre.
 
 ## Verla en este computador
 

@@ -4,19 +4,10 @@
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), raiz = document.documentElement, conMov = () => raiz.dataset.mov === 'si';
   const chico = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
 
-  /* ---- video de la portada: carga después de la página y descansa fuera de pantalla ---- */
-  const v = $('#intro'), boton = $('.mov'), INICIO = 11.5;           // arranca con el logo completo, igual que la imagen de espera
-  let aLaVista = true, cargado = false;
-  function video() {
-    if (!conMov() || !aLaVista) { v.pause(); return; }
-    if (!cargado) { cargado = true; v.src = !chico.matches && v.dataset.grande && innerWidth * devicePixelRatio > 1500 ? v.dataset.grande : v.dataset.src; v.addEventListener('loadedmetadata', () => { v.currentTime = INICIO; }, { once: true }); v.load(); }
-    const p = v.play(); if (p) p.catch(() => {});
-  }
-  v.addEventListener('timeupdate', () => v.parentElement.classList.toggle('cerca', v.currentTime < 9.5 || v.currentTime > 12.85));      // tomas de cerca: el video se funde más con el texto
-  function rotulo() { $('span', boton).textContent = conMov() ? 'Pausar animaciones' : 'Activar animaciones'; }
-  boton.addEventListener('click', () => { const m = conMov() ? 'no' : 'si'; raiz.dataset.mov = m; try { localStorage.setItem('apex-mov', m); } catch (e) {} rotulo(); $$('.aparece').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('ya'); }); __escenas.medir(); __escenas.prender(); leer(); video(); });
-  new IntersectionObserver(es => { aLaVista = es[0].isIntersecting; if (document.readyState === 'complete') video(); }).observe(v);
-  document.readyState === 'complete' ? video() : addEventListener('load', video);
+  /* ---- botón de animaciones: el video de la portada arranca siempre (js/video.js); aquí se puede pausar ---- */
+  const boton = $('.mov'); let andando = true;
+  function rotulo() { boton.toggleAttribute('data-quieto', !andando); $('span', boton).textContent = andando ? 'Pausar animaciones' : 'Activar animaciones'; }
+  boton.addEventListener('click', () => { andando = !andando; const m = andando ? 'si' : 'no'; raiz.dataset.mov = m; try { localStorage.setItem('apex-mov', m); } catch (e) {} rotulo(); $$('.aparece').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('ya'); }); __escenas.medir(); __escenas.prender(); leer(); introVideo.pausa(!andando); });
   rotulo();
 
   /* ---- entradas ---- */
