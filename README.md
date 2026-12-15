@@ -12,12 +12,16 @@ Página de una sola pieza en HTML, CSS y JavaScript. No necesita instalación ni
 | `css/estilos.css` | El diseño |
 | `js/escenas.js` | El logo que se dibuja y la escena de El Portón |
 | `js/demos.js`, `js/areas.js` | Las demostraciones de cada área |
-| `js/panel.js` | El panel administrativo de ejemplo: la pantalla de inicio completa de una floristería inventada. Los productos, precios y nombres están en las primeras líneas |
+| `js/panel.js` | El panel administrativo de ejemplo: la pantalla de inicio completa de una floristería. Los productos, precios y nombres están en las primeras líneas |
 | `js/pagina.js` | Menú, proceso y el formulario que arma el mensaje de WhatsApp |
+| `js/armado.js` | La escena de «Mira lo que podemos construir»: el código que se vuelve líneas y luego la pantalla real, al bajar y al cambiar de área |
+| `js/gsap.min.js` | Librería de animación (GSAP). Se carga sola al acercarse a esa sección |
+| `js/muestra.js` | El cursor que usa las demostraciones: primero Catálogos y pedidos y luego las demás al azar. Se quita cuando la persona hace clic |
 | `js/video.js` | El video de la portada. `arma.py` lo escribe dentro de `index.html`: después de cambiarlo hay que volver a ejecutar `arma.py` |
 | `video/` | Video de la portada en versión ligera y de alta (720p y 1080p), su primer cuadro y el logo completo |
 | `vercel.json` | Guarda los videos en el navegador del visitante, para que la segunda visita sea inmediata |
-| `img/` | Capturas de El Portón, fotos de la floristería inventada, ícono e imagen para compartir |
+| `img/` | Capturas de El Portón, fotos de la floristería, ícono e imagen para compartir |
+| `img/demos/` | Los doce objetos 3D de las demostraciones, hechos en Blender |
 
 ## Lo que más se cambia
 
@@ -29,7 +33,8 @@ En la parte de arriba de `_fuente/arma.py`:
 ## Reglas de contenido
 
 - La frase central es «No vendemos tecnología. Construimos soluciones.»
-- Sin precios, sin cifras ni testimonios inventados. Las demostraciones dicen que son ficticias.
+- Sin precios, sin cifras ni testimonios inventados. En las demostraciones nunca se escribe «ficticio», «inventado» ni «conceptual»: cada una lleva el tipo de negocio (Panadería, Peluquería). Solo El Portón lleva «Proyecto real».
+- APEX atiende en toda Colombia: no se escribe que está en Cajicá o Chía.
 - El único proyecto real que se muestra es El Portón, sin precios en las imágenes.
 - La pieza azul nunca va sola: siempre la X completa.
 - Sin rayas largas en los textos visibles.

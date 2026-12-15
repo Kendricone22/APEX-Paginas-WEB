@@ -10,13 +10,12 @@
   /* ================= página web ================= */
   {
     const d = $('#demo-web'), marco = $('.navegador', d), cuerpo = $('.sitio', d), url = $('.url', d), links = $$('.sitio-nav button', d), vistas = $$('.vista button', d);
-    const mesa = '<svg viewBox="0 0 320 200" aria-hidden="true"><path class="f1" d="M0 0H320V200H0Z"/><path class="f2" d="M0 150H320V200H0Z"/><path class="f3" d="M62 92H258V106H62Z"/><path class="f4" d="M78 106H90L84 176H76ZM230 106H242L244 176H236Z"/><path class="f4" d="M132 60h26v32h-26z"/><path class="f3" d="M145 60c-16-6-18-24-14-34 10 4 16 16 14 34Zm0 0c12-4 18-16 16-28-10 2-18 12-16 28Z"/></svg>';
-    const silla = '<svg viewBox="0 0 120 90" aria-hidden="true"><path class="f1" d="M0 0H120V90H0Z"/><path class="f3" d="M40 14H48V50H78V56H76V80H70V56H48V80H40Z"/></svg>', repisa = '<svg viewBox="0 0 120 90" aria-hidden="true"><path class="f1" d="M0 0H120V90H0Z"/><path class="f3" d="M18 34H102V40H18ZM18 66H102V72H18Z"/><path class="f4" d="M28 16h8v18h-8zM39 12h6v22h-6zM76 50h18v16H76z"/></svg>', cama = '<svg viewBox="0 0 120 90" aria-hidden="true"><path class="f1" d="M0 0H120V90H0Z"/><path class="f3" d="M16 24H22V76H16ZM22 54H104V66H22ZM98 54H104V76H98Z"/><path class="f4" d="M24 44H100V54H24Z"/></svg>';
+    const foto = (n, w, h) => `<img src="img/demos/${n}.webp" width="${w}" height="${h}" alt="" loading="lazy">`, mesa = foto('mesa', 1120, 700), silla = foto('silla', 720, 540), repisa = foto('repisa', 720, 540), cama = foto('alcoba', 720, 540);          // piezas hechas en Blender (apex-demos-3d)
     const PAG = {
       inicio: ['', `<div class="s-hero"><div><h5>Muebles hechos para tu espacio</h5><p>Diseñamos y fabricamos en madera maciza, a tu medida.</p><button type="button" class="s-btn" data-ir="contacto">Pedir una visita</button></div>${mesa}</div>`],
       servicios: ['/servicios', `<h5>Lo que hacemos</h5><ul class="s-tres"><li>${silla}<b>Sillas y mesas</b><span>Para casa o local</span></li><li>${repisa}<b>Repisas</b><span>A la medida de tu pared</span></li><li>${cama}<b>Alcobas</b><span>Camas y clósets</span></li></ul>`],
       contacto: ['/contacto', '<div class="s-dos"><div><h5>Visítanos</h5><p>Lunes a sábado, de 8 a. m. a 5 p. m.</p><p>Calle del Taller 12, barrio Centro</p><button type="button" class="s-btn" data-falso>Escribir por WhatsApp</button><p class="s-nota" role="status"></p></div><svg class="mapa" viewBox="0 0 240 170" aria-hidden="true"><path class="f1" d="M0 0H240V170H0Z"/><path class="f5" d="M0 60L240 30M0 130L240 105M60 0L84 170M160 0L176 170"/><g transform="translate(-21.5 43) scale(.1)"><path fill="#14181F" d="M1201.25 36.00 L1333.25 193.50 L1162.80 352.80 L1265.00 351.75 L1382.04 245.87 L1480.00 353.50 L1574.25 353.75 L1290.50 38.50 Z"/><path class="pz" d="M1631.00 54.00 L1501.25 47.00 L1402.25 135.50 L1454.46 193.87 Z"/></g></svg></div>'] };
-    function ver(k, yo) { url.textContent = 'tallernogal.ejemplo' + PAG[k][0]; cuerpo.innerHTML = PAG[k][1]; links.forEach(b => b.dataset.p === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); if (yo) { probo('web'); cuerpo.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); } }
+    function ver(k, yo) { url.textContent = 'tunegocio.com' + PAG[k][0]; cuerpo.innerHTML = PAG[k][1]; links.forEach(b => b.dataset.p === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); if (yo) { probo('web'); cuerpo.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); } }
     links.forEach(b => b.addEventListener('click', () => ver(b.dataset.p, true)));
     cuerpo.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ir) { ver(b.dataset.ir, true); $(`.sitio-nav [data-p=${b.dataset.ir}]`, d).focus({ preventScroll: true }); } else if ('falso' in b.dataset) $('.s-nota', cuerpo).textContent = 'En tu página, este botón abre tu WhatsApp.'; });
     vistas.forEach(b => b.addEventListener('click', () => { marcar(vistas, b); marco.dataset.v = b.dataset.v; probo('web'); }));
@@ -26,10 +25,11 @@
   /* ================= landing ================= */
   {
     const d = $('#demo-landing'), f = $('.l-form', d), lista = $('.interesados', d), cuenta = $('.cuantos', d), botones = $$('.op', f), ok = $('.btn', f), nota = $('.l-nota', d);
-    let L = [['Laura M.', 'Sábado en la mañana', 'Ayer'], ['Óscar P.', 'Jueves en la noche', 'Ayer']], sel = null;
+    let L = [['Laura M.', 'Sábado en la mañana', 'Ayer'], ['Óscar P.', 'Jueves en la noche', 'Ayer']], sel = null, quien = 0;
     const pintar = nuevo => { cuenta.textContent = `${L.length} interesados`; lista.innerHTML = L.map(([n, h, c], i) => `<li class="${nuevo && !i ? 'nuevo' : ''}"><span>${n}<small>${h}</small></span><em>${c}</em></li>`).join(''); };
     botones.forEach(b => b.addEventListener('click', () => { sel = b.dataset.h; marcar(botones, b); ok.disabled = false; ok.textContent = 'Reservar mi cupo'; nota.textContent = ''; probo('landing'); }));
-    ok.addEventListener('click', () => { L.unshift(['Visitante de prueba', sel, 'Ahora']); L = L.slice(0, 6); pintar(true); nota.textContent = 'Cupo reservado. Así le llega al negocio.'; sel = null; marcar(botones, null); ok.disabled = true; ok.textContent = 'Elige un horario'; });
+    ok.addEventListener('click', () => { L.unshift([['Mariana E.', 'Camilo R.', 'Daniela P.', 'Julián A.'][quien++ % 4], sel, 'Ahora']); L = L.slice(0, 6); pintar(true); nota.textContent = 'Cupo reservado. Así le llega al negocio.'; sel = null; marcar(botones, null); ok.disabled = true; ok.textContent = 'Elige un horario'; });
+    const INI = L.slice(); d.addEventListener('muestra:dejar', () => { L = INI.slice(); sel = null; marcar(botones, null); ok.disabled = true; ok.textContent = 'Elige un horario'; nota.textContent = ''; pintar(); });
     pintar();
   }
 
@@ -74,6 +74,7 @@
       for (const k of ['inventario', 'caja', 'clientes', 'reportes']) { await espera(230); pintar(k); mods[k].classList.remove('late'); void mods[k].offsetWidth; mods[k].classList.add('late'); }
       aviso.textContent = 'Una sola venta actualizó los cuatro módulos.'; ocupado = false; vender.disabled = !P[sel].q; if (!P[sel].q) aviso.textContent = `${P[sel].n} se agotó. El sistema ya no deja venderlo.`;
     });
+    const INI = P.map(x => x.q); d.addEventListener('muestra:dejar', () => { if (ocupado) return; P.forEach((x, i) => { x.q = INI[i]; }); sel = 0; caja = 214000; ventas = 6; puntos = 3; marcar(ops, ops[0]); vender.disabled = false; aviso.textContent = ''; pintar(); });
     pintar();
   }
 
@@ -86,7 +87,7 @@
     let k = 'cita', turno = 0;
     function pintar() { turno++; flujo.innerHTML = `<li class="inicio"><span>${C[k][0]}</span></li>` + C[k][1].map(x => `<li><span>${x}</span><em>Pendiente</em></li>`).join(''); fin.textContent = ''; ir.disabled = false; ir.textContent = 'Probar el flujo'; }
     casos.forEach(b => b.addEventListener('click', () => { k = b.dataset.caso; marcar(casos, b); probo('auto'); pintar(); }));
-    ir.addEventListener('click', async () => { pintar(); const yo = turno; probo('auto'); ir.disabled = true; ir.textContent = 'Corriendo'; for (const li of $$('li', flujo)) { li.classList.add('hecho-a'); const e = $('em', li); if (e) e.textContent = 'Hecho'; await espera(560); if (yo !== turno) return; } fin.textContent = C[k][2]; ir.disabled = false; ir.textContent = 'Probar otra vez'; ir.focus({ preventScroll: true }); });
+    ir.addEventListener('click', async ev => { pintar(); const yo = turno; probo('auto'); ir.disabled = true; ir.textContent = 'Corriendo'; for (const li of $$('li', flujo)) { li.classList.add('hecho-a'); const e = $('em', li); if (e) e.textContent = 'Hecho'; await espera(560); if (yo !== turno) return; } fin.textContent = C[k][2]; ir.disabled = false; ir.textContent = 'Probar otra vez'; if (ev.isTrusted) ir.focus({ preventScroll: true }); });
     pintar();
   }
 })();

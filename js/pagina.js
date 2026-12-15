@@ -6,7 +6,7 @@
 
   /* ---- entradas ---- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('ya'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  ['.problemas .intro>*', '.filas li', '.sol-cab>*', '.explora>*', '.det-cab>*', '.ruta li', '.det-tres>div', '.det-img>*', '.guia', '.sectores h2', '.pro-cab>*', '.alcance>*', '.porque>h2', '.porque li', '.preguntas>h2', 'details', '.con-cab>*'].forEach(s => $$(s).forEach(el => { el.classList.add('aparece'); el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 5) * .06 + 's'); io.observe(el); }));
+  ['.problemas .intro>*', '.filas li', '.det-cab>*', '.ruta li', '.det-tres>div', '.det-img>*', '.guia', '.sectores h2', '.pro-cab>*', '.alcance>*', '.porque>h2', '.porque li', '.preguntas>h2', 'details', '.con-cab>*'].forEach(s => $$(s).forEach(el => { el.classList.add('aparece'); el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 5) * .06 + 's'); io.observe(el); }));
 
   /* ---- navegación ---- */
   const isla = $('.isla'), donde = $('.isla-donde'), texto = $('span', donde), menu = $('.isla-links'), enlaces = $$('a', menu), secciones = $$('[data-nombre]');
@@ -16,7 +16,9 @@
   addEventListener('pointerdown', e => { if (abierta && !isla.contains(e.target)) abrir(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && abierta) { abrir(false); donde.focus(); } });
   const claras = $$('.detalle,.proceso'), escP = $('[data-escena=porton]'), cubre = (el, y) => { const b = el.getBoundingClientRect(); return b.top <= y && b.bottom > y; };
+  const solu = $('.soluciones'), tapa = () => { const b = solu.getBoundingClientRect(); return b.top <= 46 && b.bottom > innerHeight * .34; };          // en «Mira lo que podemos construir» el menú se esconde para no tapar nada; vuelve al pasar de la sección
   function ubicar() {
+    isla.classList.toggle('fuera', !abierta && tapa());
     isla.classList.toggle('clara', claras.some(el => cubre(el, 38)) || (cubre(escP, 38) && __escenas.de.porton.t > 1.62));
     let s = null; for (const el of secciones) if (el.getBoundingClientRect().top <= innerHeight * .5) s = el;
     const nombre = s ? s.dataset.nombre : 'Menú'; if (nombre === ahora) return; ahora = nombre; texto.textContent = nombre;
@@ -24,13 +26,13 @@
     enlaces.forEach(a => s && a.hash === '#' + s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
   window.alPintar = ubicar;
-  const ir = (el, foco) => { const y = Math.max(0, el.getBoundingClientRect().top + scrollY - (el.matches('.hero,#proyecto') ? 0 : el.matches('.explora,.panel') ? 84 : 10)); if (Math.abs(y - scrollY) < innerHeight * 2.6) deslizar(y); else scrollTo({ top: y, behavior: 'instant' }); if (foco) foco.focus({ preventScroll: true }); };
+  const ir = (el, foco) => { const y = el.matches('.explora') ? armado.y() : Math.max(0, el.getBoundingClientRect().top + scrollY - (el.matches('.hero,#proyecto,#soluciones') ? 0 : 10)); if (Math.abs(y - scrollY) < innerHeight * 2.6) deslizar(y); else scrollTo({ top: y, behavior: 'instant' }); if (foco) foco.focus({ preventScroll: true }); };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return; const d = $(a.hash); if (!d) return;
     e.preventDefault(); if (abierta) abrir(false);
-    if (a.dataset.demo) abrirDemo(a.dataset.demo);
+    if (a.dataset.demo) { abrirDemo(a.dataset.demo); muestra.mira(); }
     if (a.dataset.tema) conectar(a.dataset.tema, false);
-    if (a.dataset.demo) { const t = $('#tab-' + a.dataset.demo); ir(chico.matches ? $('#panel-' + a.dataset.demo) : $('.explora'), t); return; }
+    if (a.dataset.demo) { const t = $('#tab-' + a.dataset.demo); ir($('.explora'), t); return; }
     ir(d, a.hash === '#contacto' ? $('h2', d) : null); if (a.hash !== '#contacto') { d.tabIndex = -1; d.focus({ preventScroll: true }); }
   });
 
@@ -55,22 +57,71 @@
     operacion: ['¿Qué te gustaría controlar mejor en tu negocio?', 'controlar el inventario', 'inventarios'], panel: ['¿Qué quieres administrar desde un solo lugar?', 'administrar todo en un solo lugar', 'paneles administrativos'],
     dashboard: ['¿Qué números de tu negocio quieres ver claros?', 'ver mis números claros', 'dashboards'], sistema: ['¿Qué partes de tu negocio quieres conectar?', 'administrar todo en un solo lugar', 'sistemas completos'],
     auto: ['¿Qué tareas quieres dejar de hacer a mano?', 'dejar de hacer tareas manuales', 'automatizaciones'] };
-  let propio = false, tocado = false, tema = '';
+  const IDEAS = [          // ejemplos que se escriben solos: negocio que se enciende, qué se marca y las dos frases
+    ['un restaurante', ['recibir pedidos'], 'Tengo un restaurante.', 'Los pedidos me llegan por partes al chat y quiero recibirlos completos.'],
+    ['una peluquería o spa', ['organizar citas'], 'Tengo una peluquería.', 'Quiero que mis clientes reserven solos, sin llamarme.'],
+    ['un comercio', ['controlar el inventario'], 'Tengo una papelería.', 'Quiero saber qué se está acabando antes de quedarme sin producto.'],
+    ['un negocio', ['que me encuentren en internet'], 'Soy fisioterapeuta.', 'Quiero una página donde me encuentren y me escriban.'],
+    ['un gimnasio o academia', ['dejar de hacer tareas manuales'], 'Tengo una academia.', 'Quiero que los recordatorios de pago salgan solos cada mes.'],
+    ['un negocio de mascotas', ['ordenar la información de mis clientes'], 'Tengo una veterinaria.', 'Quiero ver la historia de cada mascota en un solo lugar.'],
+    ['un comercio', ['ver mis números claros'], 'Tengo dos locales.', 'Quiero ver las ventas de ambos sin hacer cuentas a mano.'],
+    ['un gimnasio o academia', ['administrar todo en un solo lugar'], 'Tengo un gimnasio.', 'Quiero manejar alumnos, pagos y horarios desde un solo lugar.'],
+    ['un restaurante', ['recibir pedidos', 'controlar el inventario'], 'Tengo un restaurante.', 'Quiero recibir pedidos en línea y que se descuenten del inventario.'],
+    ['un negocio de mascotas', ['organizar citas'], 'Tengo una peluquería canina.', 'Anoto las citas en una libreta y quiero organizarlas.'],
+    ['un comercio', ['que me encuentren en internet'], 'Tengo una ferretería.', 'Mi página está desactualizada y quiero que se vea bien en el celular.'],
+    ['un comercio', ['recibir pedidos'], 'Vendo postres por encargo.', 'Quiero un catálogo donde cada cliente arme su pedido.'],
+    ['una peluquería o spa', ['dejar de hacer tareas manuales'], 'Tengo un centro de estética.', 'Quiero que la confirmación de cada cita se envíe sola.'],
+    ['un restaurante', ['ver mis números claros'], 'Tengo una cafetería.', 'Quiero saber qué se vende más y a qué horas.'],
+    ['un comercio', ['administrar todo en un solo lugar'], 'Tengo una tienda de ropa.', 'Quiero ver pedidos, clientes y productos en la misma pantalla.'],
+    ['un gimnasio o academia', ['organizar citas'], 'Tengo una academia de baile.', 'Quiero que mis alumnos separen su clase en línea.']];
+  const pieMsj = $('.pie-msj'), espera = ms => new Promise(r => setTimeout(r, ms));
+  let propio = false, tocado = false, tema = '', solos = true, turno = 0, cual = 0, reloj = 0;
   const junta = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
-  const enlace = () => { enviar.href = base + '?text=' + encodeURIComponent(msj.value.trim() || 'Hola APEX.'); };
-  function armar() {
-    if (propio) return; const d = new FormData(form), tipo = d.get('tipo'), m = d.getAll('meta');
-    msj.value = 'Hola APEX.' + (tipo ? ` Tengo ${tipo}.` : '') + (m.length ? ` Quiero ${junta(m)}.` : ' Quiero solicitar un diagnóstico' + (tipo ? '.' : ' para mi negocio.')) + (tema ? ` Vi el ejemplo de ${TEMAS[tema][2]} en la página.` : '');
-    enlace();
+  const enlace = t => { enviar.href = base + '?text=' + encodeURIComponent(t.trim() || 'Hola APEX.'); };
+  function compone() {
+    const d = new FormData(form), tipo = d.get('tipo'), m = d.getAll('meta');
+    return 'Hola APEX.' + (tipo ? ` Tengo ${tipo}.` : '') + (m.length ? ` Quiero ${junta(m)}.` : ' Quiero solicitar un diagnóstico' + (tipo ? '.' : ' para mi negocio.')) + (tema ? ` Vi el ejemplo de ${TEMAS[tema][2]} en la página.` : '');
   }
+  function escribe(t) {          // conserva lo que coincide y escribe el resto
+    clearInterval(reloj); let k = 0; const v = msj.value, n = () => Math.max(1, Math.round((t.length - k) / 14)); while (k < t.length && t[k] === v[k]) k++;
+    reloj = setInterval(() => { k = Math.min(t.length, k + n()); msj.value = t.slice(0, k); if (k >= t.length) clearInterval(reloj); }, 18);
+  }
+  function armar(ya) { if (propio) return; const t = compone(); enlace(t); if (solos) return; if (ya) { clearInterval(reloj); msj.value = t; } else escribe(t); }
+
+  /* ejemplos: se escriben y se borran solos mientras nadie toque el formulario. Van como texto de guía, así nunca se envían por error */
+  const encender = (n, v, si) => $(`input[name=${n}][value="${v}"]`, form).parentElement.classList.toggle('prueba', si);
+  async function ejemplos() {
+    const yo = ++turno, INI = 'Hola APEX. ', vale = () => solos && yo === turno, pinta = (t, c = '|') => { msj.placeholder = t + c; };
+    pieMsj.textContent = 'Son ejemplos. Escribe aquí el tuyo.';
+    while (vale()) {
+      const lista = IDEAS.filter(q => !tema || q[1].includes(TEMAS[tema][1])), [tipo, metas, a, b] = lista[cual++ % lista.length], t = INI + a + ' ' + b;
+      encender('tipo', tipo, true);
+      for (let n = INI.length, ya = false; n < t.length;) {
+        n = Math.min(t.length, n + (Math.random() < .5 ? 2 : 3)); if (!ya && n > INI.length + a.length) { ya = true; metas.forEach(m => encender('meta', m, true)); }
+        pinta(t.slice(0, n)); await espera(t[n - 1] === '.' ? 90 : 20); if (!vale()) return;
+      }
+      for (let i = 0; i < 5; i++) { pinta(t, i % 2 ? '|' : ' '); await espera(380); if (!vale()) return; }
+      metas.forEach(m => encender('meta', m, false));
+      for (let n = t.length; n > INI.length; n -= 7) { pinta(t.slice(0, Math.max(INI.length, n))); await espera(14); if (!vale()) return; }
+      pinta(INI); encender('tipo', tipo, false); await espera(110);
+    }
+  }
+  const apagar = () => $$('.prueba', form).forEach(l => l.classList.remove('prueba'));
+  function detener() { if (!solos) return; solos = false; turno++; apagar(); msj.placeholder = 'Escribe aquí qué quieres resolver.'; pieMsj.textContent = 'Puedes editarlo.'; }
+  msj.value = ''; msj.placeholder = 'Hola APEX. ';
+  new IntersectionObserver(es => { if (!solos) return; if (es[es.length - 1].isIntersecting) ejemplos(); else { turno++; apagar(); } }, { threshold: .4 }).observe(msj);
+  msj.addEventListener('focus', () => { const eran = solos; detener(); if (!eran || $('input:checked', form)) armar(true); });       // clic para escribir: se detiene. Si ya había algo marcado, aparece su mensaje; si no, queda en blanco
+  msj.addEventListener('blur', () => { if (!msj.value.trim()) { propio = false; rearmar.hidden = true; armar(); } });
+  enviar.addEventListener('click', () => { detener(); armar(true); });
+
   function conectar(k, demo) {
     if (tema === k || (demo && tocado)) { return; } const [t, meta] = TEMAS[k], antes = tema && TEMAS[tema][1]; tema = k; tit.textContent = t;
     if (!tocado) { $$('input[name=meta]', form).forEach(i => { if (i.value === antes) i.checked = false; if (i.value === meta) i.checked = true; }); const et = $(`input[name=meta][value="${meta}"] + span`, form).textContent; nota.textContent = `Marcamos “${et}” por el área que exploraste. Puedes cambiarlo.`; }
     armar();
   }
-  addEventListener('apex:tema', e => conectar(e.detail.tema, true));
-  form.addEventListener('change', e => { if (e.target === msj) return; if (e.target.name === 'meta') { tocado = true; nota.textContent = ''; } armar(); });
-  msj.addEventListener('input', () => { propio = true; rearmar.hidden = false; enlace(); });
-  rearmar.addEventListener('click', () => { propio = false; rearmar.hidden = true; armar(); msj.focus(); });
+  addEventListener('apex:tema', e => { if (!muestra.actua) conectar(e.detail.tema, true); });
+  form.addEventListener('change', e => { if (e.target === msj) return; detener(); if (e.target.name === 'meta') { tocado = true; nota.textContent = ''; } armar(); });
+  msj.addEventListener('input', () => { clearInterval(reloj); propio = true; rearmar.hidden = false; enlace(msj.value); });
+  rearmar.addEventListener('click', () => { propio = false; rearmar.hidden = true; armar(true); msj.focus(); });
   form.addEventListener('submit', e => e.preventDefault()); armar();
 })();

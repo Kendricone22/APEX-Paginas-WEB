@@ -10,7 +10,7 @@ SITIO = 'https://apex-paginas-web.vercel.app'   # dirección pública con https:
 
 WA = f'https://wa.me/{WHATSAPP}?text='
 hola = WA + U.quote('Hola APEX. Quiero solicitar un diagnóstico para mi negocio.')
-TITULO = 'APEX · Páginas web y sistemas a medida en Cajicá y Chía'
+TITULO = 'APEX · Páginas web y sistemas a medida en Colombia'
 DESC = 'Diseñamos páginas web y sistemas a medida para organizar tu operación, atender mejor a tus clientes y facilitar tu trabajo.'
 trazos = open(os.path.join(AQUI, 'logo.txt'), encoding='utf-8').read().split('\n')[:5]          # A, P, E, X y la pieza azul
 li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
@@ -28,7 +28,7 @@ CAJA_X = '1155 30 484 330'
 X = lambda cls='': f'<svg class="equis {cls}" viewBox="{CAJA_X}" aria-hidden="true"><path fill="currentColor" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></svg>'
 def I(d, cx, cy, w):
     e = w / 484
-    return f'<svg viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36"/><path d="{d}"/><g transform="translate({cx - 1397 * e:.2f} {cy - 195 * e:.2f}) scale({e:.5f})"><path class="cx" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></g></svg>'
+    return f'<svg viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36" pathLength="1"/><path d="{d}" pathLength="1"/><g transform="translate({cx - 1397 * e:.2f} {cy - 195 * e:.2f}) scale({e:.5f})"><path class="cx" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></g></svg>'
 AREAS = {   # clave: (nombre, dibujo, dónde va la X y qué ancho tiene)
  'web': ('Páginas web', 'M1 9H53M6 15H24M6 20H20M6 25H24M6 31H48', (38.5, 20, 19)),
  'landing': ('Landing pages', 'M14 1V37M40 1V37M20 8H34M20 13H34', (27, 25.5, 20)),
@@ -43,11 +43,11 @@ FAV = 'data:image/svg+xml,' + U.quote(f'<svg xmlns="http://www.w3.org/2000/svg" 
 TABS = ''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{I(d, *z)}<span>{n}</span></button>' for i, (k, (n, d, z)) in enumerate(AREAS.items()))
 
 
-def area(k, t, p, sirve, inc, demo, nota):
+def area(k, t, p, sirve, inc, demo, tipo, nota):
     """Una ficha del explorador: qué es, la demostración y qué puede incluir."""
     return f'''<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}"{"" if k == "web" else " hidden"}>
       <div class="dice"><h3>{t}</h3><p>{p}</p></div>
-      <div class="demo" id="demo-{k}"><div class="demo-cab"><span class="sello">Demostración conceptual</span><span>{nota}</span></div>{demo}</div>
+      <div class="demo" id="demo-{k}"><div class="demo-cab"><span class="sello">{tipo}</span><span class="nota-demo">{nota}</span></div>{demo}</div>
       <div class="pie-area"><div><h4>Te sirve si</h4><p>{sirve}</p></div><div><h4>Puede incluir</h4><ul>{li(inc)}</ul></div><a class="btn" href="#contacto" data-tema="{k}">Quiero algo así</a></div>
     </div>'''
 
@@ -57,8 +57,8 @@ tit = lambda a, b='': f'<div class="lado-tit"><span>{a}</span>{b}</div>'
 bot = lambda attr, xs: ''.join(f'<button type="button" {attr}="{v}" aria-pressed="{"true" if i == 0 else "false"}">{n}</button>' for i, (v, n) in enumerate(xs))
 
 D_WEB = f'''<div class="filtros vista" role="group" aria-label="Tamaño de pantalla">{bot("data-v", [("pc", "Computador"), ("cel", "Celular")])}</div>
-      <div class="banco"><div class="navegador" data-v="pc"><div class="barra-url" aria-hidden="true"><span class="url"></span></div><div class="sitio-nav" role="group" aria-label="Páginas del sitio de ejemplo"><b>Taller Nogal</b><button type="button" data-p="inicio">Inicio</button><button type="button" data-p="servicios">Servicios</button><button type="button" data-p="contacto">Contacto</button></div><div class="sitio"></div></div></div>'''
-D_LANDING = f'''{cambia("La landing", "Tu negocio")}<div class="lados" data-ver="cliente"><section class="lado cliente landing" aria-label="La landing">{tit("Una página, una sola acción")}<svg viewBox="0 0 300 120" aria-hidden="true"><path class="f1" d="M0 0H300V120H0Z"/><path class="f3" d="M120 34h60c8 16 10 44-12 62h-36c-22-18-20-46-12-62Z"/><path class="f4" d="M114 26h72v9h-72zM40 70h34c4 10 2 20-6 26H46c-8-6-10-16-6-26ZM232 52h22v44h-22z"/></svg><h4>Aprende cerámica en una tarde</h4><p>Taller para principiantes, con materiales incluidos. Cupos de 8 personas.</p><div class="l-form"><div class="par" role="group" aria-label="Horario"><button type="button" class="op" data-h="Jueves en la noche" aria-pressed="false">Jueves, noche</button><button type="button" class="op" data-h="Sábado en la mañana" aria-pressed="false">Sábado, mañana</button></div><button type="button" class="btn" disabled>Elige un horario</button></div><p class="l-nota" role="status"></p></section>
+      <div class="banco"><div class="navegador" data-v="pc"><div class="barra-url" aria-hidden="true"><span class="url"></span></div><div class="sitio-nav" role="group" aria-label="Páginas del sitio"><b>Taller Nogal</b><button type="button" data-p="inicio">Inicio</button><button type="button" data-p="servicios">Servicios</button><button type="button" data-p="contacto">Contacto</button></div><div class="sitio"></div></div></div>'''
+D_LANDING = f'''{cambia("La landing", "Tu negocio")}<div class="lados" data-ver="cliente"><section class="lado cliente landing" aria-label="La landing">{tit("Una página, una sola acción")}<img src="img/demos/ceramica.webp" width="1120" height="448" alt="" loading="lazy"><h4>Aprende cerámica en una tarde</h4><p>Taller para principiantes, con materiales incluidos. Cupos de 8 personas.</p><div class="l-form"><div class="par" role="group" aria-label="Horario"><button type="button" class="op" data-h="Jueves en la noche" aria-pressed="false">Jueves, noche</button><button type="button" class="op" data-h="Sábado en la mañana" aria-pressed="false">Sábado, mañana</button></div><button type="button" class="btn" disabled>Elige un horario</button></div><p class="l-nota" role="status"></p></section>
       <section class="lado negocio" aria-label="Lo que recibe tu negocio">{tit("Lo que recibe tu negocio", '<span class="cuantos"></span>')}<h4>Personas interesadas</h4><ul class="lista interesados"></ul><p class="vacio">Cada registro llega con el horario que eligió, listo para confirmar.</p></section></div>'''
 D_CITAS = f'''{cambia("Tu cliente", "Tu negocio")}<div class="lados" data-ver="cliente">
         <section class="lado cliente" aria-label="Lo que ve tu cliente">{tit("Lo que ve tu cliente")}<div class="paso"></div></section>
@@ -78,16 +78,16 @@ PN = {   # íconos de línea, 24 x 24
  'dinero': '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>', 'bolsa': '<path d="M5.5 8h13l-1 12.5h-11L5.5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/>', 'suma': '<path d="M4 17l5-5 4 4 7-7.5M4 20.5h16"/>', 'recibo': '<path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17zM9 8h6M9 11.5h6M9 15h4"/>', 'tienda': '<path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 11.5v8h13v-8M10 19.5v-4.5h4v4.5"/>',
  'fecha': '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', 'carrito': '<path d="M3.5 4.5h2l2.2 10h10.3l2-7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>', 'lapiz': '<path d="M15.5 4.5 19.5 8.5 8.5 19.5H4.5v-4zM13 7l4 4"/>', 'mas': '<path d="M12 5v14M5 12h14"/>', 'agotar': '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>', 'hoja': '<path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5zM14 3.5V8h4.5M9 13h6M9 16.5h6"/>'}
 pi = lambda n: f'<svg aria-hidden="true"><use href="#pn-{n}"/></svg>'
-solo = 'En esta demostración solo está la pantalla de inicio. Lo demás se define con tu negocio.'
+solo = 'Esta sección se diseña según lo que necesite tu negocio.'
 MENU_PN = ''.join((f'<p>{t}</p>' if t else '') + ''.join(f'<button type="button" {"aria-current=" + chr(34) + "page" + chr(34) if i == "inicio" else f"data-dice={chr(34)}{solo}{chr(34)}"}>{pi(i)}<span>{n}</span>{"<em class=" + chr(34) + "pn-nuevos" + chr(34) + " hidden></em>" if i == "pedidos" else ""}</button>' for i, n in xs) for t, xs in (
  ('', [('inicio', 'Inicio')]), ('Gestión', [('pedidos', 'Pedidos'), ('carta', 'Productos'), ('etiqueta', 'Precios'), ('reloj', 'Tiempos')]), ('Analítica', [('grafica', 'Ventas'), ('ojo', 'Visitas'), ('crece', 'Crecimiento')]), ('Cuenta', [('usuarios', 'Usuarios'), ('candado', 'Seguridad'), ('externo', 'Ver la web')])))
 kpi = lambda i, tono, k, n, nota='': f'<div class="pn-kpi"><i class="pn-ic {tono}">{pi(i)}</i><div><span>{n}</span><strong data-k="{k}">0</strong><small>{nota}</small></div></div>'
 ACC = [('mas', 'Nuevo producto', 'Agregar al catálogo', 'Aquí se abre el formulario para agregar un producto con su foto y su precio.'), ('pedidos', 'Ver pedidos', 'Cambiar estados', 'Aquí se abre la lista completa de pedidos, con filtros y estados.'), ('agotar', 'Agotar un producto', 'Ocultarlo de la web', 'Aquí escoges un producto y deja de aparecer en tu página al momento.'), ('externo', 'Ver la web', 'Como la ven tus clientes', 'Aquí se abre tu página pública, como la ven tus clientes.'), ('hoja', 'Exportar ventas', 'Archivo para Excel', 'Aquí se descarga un archivo con las ventas del periodo que elijas.')]
 D_PANEL = f"""<svg class="oculto" aria-hidden="true">{"".join(f'<symbol id="pn-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in PN.items())}</svg>
-      <section class="pn" aria-label="Panel administrativo de ejemplo">
+      <section class="pn" aria-label="Panel administrativo">
         <div class="pn-lat" role="group" aria-label="Menú del panel"><div class="pn-marca"><b>Flor de Sol</b><button type="button" class="pn-menu" aria-expanded="false" aria-label="Abrir el menú del panel">{pi("menu")}</button></div><div class="pn-nav">{MENU_PN}</div><div class="pn-tienda"><b><i></i>Tienda abierta</b><small>Cierra hoy a las 7:00 p. m.</small></div></div>
         <div class="pn-pri">
-          <div class="pn-cab"><div><h4>Inicio</h4><p>Resumen general del negocio · <span class="pn-larga"></span></p></div><button type="button" class="pn-nuevo-pedido">{pi("recargar")}<span>Simular un pedido</span></button><button type="button" class="pn-red pn-son" aria-pressed="false" aria-label="Sonido de pedidos apagado">{pi("silencio")}</button><button type="button" class="pn-red pn-campana" aria-label="Pedidos nuevos">{pi("campana")}<em class="pn-nuevos" hidden></em></button><span class="pn-yo" aria-hidden="true">A</span></div>
+          <div class="pn-cab"><div><h4>Inicio</h4><p>Resumen general del negocio · <span class="pn-larga"></span></p></div><button type="button" class="pn-nuevo-pedido">{pi("recargar")}<span>Recibir un pedido</span></button><button type="button" class="pn-red pn-son" aria-pressed="false" aria-label="Sonido de pedidos apagado">{pi("silencio")}</button><button type="button" class="pn-red pn-campana" aria-label="Pedidos nuevos">{pi("campana")}<em class="pn-nuevos" hidden></em></button><span class="pn-yo" aria-hidden="true">A</span></div>
           <div class="pn-dia"><label class="pn-fecha">{pi("fecha")}<b>Hoy</b><input type="date" aria-label="Elegir un día"></label><button type="button" class="pn-hoy" hidden>Volver a hoy</button></div>
           <div class="pn-kpis">{kpi("dinero", "az", "v", "Ventas del día")}{kpi("bolsa", "az", "p", "Pedidos del día")}{kpi("suma", "am", "t", "Ingreso total", "Desde el inicio")}{kpi("recibo", "ve", "q", "Venta promedio")}</div>
           <div class="pn-tar pn-ventas"><div class="pn-tc"><button type="button" class="pn-atras" hidden aria-label="Volver al nivel anterior">←</button><h5 class="pn-graf-tit"></h5><div class="pn-seg" role="group" aria-label="Periodo de la gráfica"><button type="button" data-g="dia" aria-pressed="true">7 días</button><button type="button" data-g="mes" aria-pressed="false">Por mes</button><button type="button" data-g="anio" aria-pressed="false">Por año</button></div></div><div class="pn-gc"><div class="pn-graf"></div><div class="pn-pista no" aria-hidden="true"></div></div></div>
@@ -97,21 +97,21 @@ D_PANEL = f"""<svg class="oculto" aria-hidden="true">{"".join(f'<symbol id="pn-{
           <div class="pn-tar pn-ult"><h5>Actividad reciente</h5><ul class="pn-activ"></ul></div>
           <div class="pn-tar pn-rap"><h5>Acciones rápidas</h5><div class="pn-acc">{"".join(f'<button type="button" data-dice="{t}">{pi(i)}<b>{a}</b><small>{b}</small></button>' for i, a, b, t in ACC)}</div></div>
           <p class="pn-aviso" role="status"><span></span></p>
-        </div></section>"""
+        </div></section><button type="button" class="pn-todo" aria-expanded="false">Ver todo el panel</button>"""
 D_DASH = f'''<div class="lados"><section class="lado negocio solo" aria-label="Dashboard de ventas"><div class="g-filtros"><div class="filtros" role="group" aria-label="Periodo">{bot("data-per", [("semana", "Semana"), ("mes", "Mes"), ("ano", "Año")])}</div><div class="filtros" role="group" aria-label="Canal">{bot("data-can", [("todo", "Todo"), ("local", "Local"), ("linea", "En línea")])}</div></div><dl class="kpis"></dl><div class="g-cab"><h4 class="g-tit"></h4><button type="button" class="ver-tabla">Ver como tabla</button></div><div class="g-caja"><div class="grafica"></div><div class="g-tabla" hidden></div><div class="pista no" role="status"></div></div></section></div>'''
-D_SIS = f'''<div class="lados sis"><section class="lado cliente s-ventas" aria-label="Ventas">{tit("Módulo de ventas")}<h4>Registra una venta</h4><div class="opciones" role="group" aria-label="Producto vendido"><button type="button" class="op" aria-pressed="true">Concentrado 2 kg<small>$48.000</small></button><button type="button" class="op" aria-pressed="false">Collar ajustable<small>$26.000</small></button><button type="button" class="op" aria-pressed="false">Juguete de cuerda<small>$18.000</small></button></div><button type="button" class="btn">Registrar venta</button><p class="s-aviso" role="status"></p></section>
+D_SIS = f'''<div class="lados sis"><section class="lado cliente s-ventas" aria-label="Ventas">{tit("Módulo de ventas")}<h4>Registra una venta</h4><div class="opciones" role="group" aria-label="Producto vendido"><button type="button" class="op" aria-pressed="true"><img src="img/demos/concentrado.webp" width="400" height="400" alt="" loading="lazy"><span>Concentrado 2 kg</span><small>$48.000</small></button><button type="button" class="op" aria-pressed="false"><img src="img/demos/collar.webp" width="400" height="400" alt="" loading="lazy"><span>Collar ajustable</span><small>$26.000</small></button><button type="button" class="op" aria-pressed="false"><img src="img/demos/juguete.webp" width="400" height="400" alt="" loading="lazy"><span>Juguete de cuerda</span><small>$18.000</small></button></div><button type="button" class="btn">Registrar venta</button><p class="s-aviso" role="status"></p></section>
         <div class="modulos">{"".join(f'<section class="modulo" data-m="{k}"><h4>{n}</h4><strong></strong><small></small></section>' for k, n in (("inventario", "Inventario"), ("caja", "Caja"), ("clientes", "Clientes"), ("reportes", "Reportes")))}</div></div>'''
 D_AUTO = f'''<div class="lados"><section class="lado negocio solo" aria-label="Flujo automático"><div class="filtros" role="group" aria-label="Caso">{bot("data-caso", [("cita", "Una cita"), ("pedido", "Un pedido"), ("pago", "Un cobro")])}</div><ol class="flujo"></ol><div class="a-pie"><button type="button" class="btn a-ir">Probar el flujo</button><p class="a-fin" role="status"></p></div></section></div>'''
 PANELES = '\n    '.join([
- area('web', 'Tu negocio, bien presentado en internet.', 'Un sitio con varias páginas para que te encuentren, entiendan qué haces y sepan cómo contactarte.', 'Te buscan y no encuentran tus servicios, tu horario o tu contacto.', ['Inicio, servicios y contacto', 'Adaptada a celular', 'Formulario y WhatsApp', 'SEO técnico básico'], D_WEB, 'Carpintería ficticia. Navega el sitio y cámbialo a celular.'),
- area('landing', 'Una página con un solo objetivo.', 'Se enfoca en una oferta, un evento o un servicio y lleva a una única acción.', 'Vas a lanzar algo o a llevar gente desde tus redes y quieres que se registre.', ['Mensaje y oferta claros', 'Registro o botón a WhatsApp', 'Lista de interesados', 'Medición de visitas'], D_LANDING, 'Taller ficticio. No se envía ni se guarda ningún registro.'),
- area('pedidos', 'El pedido llega completo, en un solo mensaje.', 'Tu cliente ve lo que vendes, escoge las opciones y arma su pedido sin preguntarte nada.', 'Los pedidos te llegan por partes y respondes lo mismo todo el día.', ['Catálogo por categorías', 'Opciones por producto', 'Carrito de compra', 'Pedido por WhatsApp'], D_PEDIDOS, 'Panadería ficticia. No se envía ningún pedido.'),
- area('citas', 'Tu cliente reserva. Tu agenda se llena sola.', 'Cada persona ve solo las horas libres y elige la suya. Tú la ves en la agenda al momento.', 'Anotas citas en una libreta o las cuadras por chat, una por una.', ['Servicios y duración', 'Horarios por profesional', 'Confirmación de la reserva', 'Historial de clientes'], D_CITAS, 'Peluquería ficticia. No se envía ni se guarda ninguna reserva.'),
- area('operacion', 'Sabes qué hay y qué se está acabando.', 'Registras una venta y la existencia baja. Cuando algo llega al mínimo, el sistema te avisa.', 'Cuentas a mano o te enteras de que falta algo cuando ya lo pidieron.', ['Productos y existencias', 'Aviso de mínimo', 'Ventas y entradas', 'Proveedores'], D_INV, 'Papelería ficticia. Suma y resta existencias.'),
- area('panel', 'Administras todo desde un solo lugar.', 'Al entrar ves las ventas del día, los pedidos, lo más vendido y lo último que pasó. Lo manejas tú, sin depender de un técnico.', 'Cada cambio te toca pedirlo o hacerlo en varios sitios distintos.', ['Usuarios y permisos', 'Estados de pedidos', 'Contenido editable', 'Búsqueda y filtros'], D_PANEL, 'Floristería ficticia, con cifras inventadas. Simula un pedido o toca la gráfica.'),
- area('dashboard', 'Tus números, claros de un vistazo.', 'Las ventas y los resultados se actualizan solos y los filtras por fecha o por canal.', 'Armas el reporte a mano cada mes o decides sin ver los datos.', ['Indicadores clave', 'Filtros por fecha y canal', 'Gráficas y tablas', 'Descarga de reportes'], D_DASH, 'Cafetería ficticia. Todas las cifras son inventadas.'),
- area('sistema', 'Una venta mueve todo tu negocio.', 'Ventas, inventario, caja, clientes y reportes comparten la misma información.', 'Usas varios programas o cuadernos y los datos nunca coinciden.', ['Módulos según tu operación', 'Roles por persona', 'Base de datos propia', 'Capacitación y soporte según el contrato'], D_SIS, 'Tienda de mascotas ficticia. Registra una venta y mira los módulos.'),
- area('auto', 'Lo repetitivo se hace solo.', 'Conectamos tus herramientas para que los avisos, registros y recordatorios salgan sin que nadie los copie.', 'Copias los mismos datos de un programa a otro o escribes el mismo mensaje cada día.', ['Avisos automáticos', 'Recordatorios', 'Conexión entre programas', 'Tareas programadas'], D_AUTO, 'Ejemplo ilustrativo. No se envía ningún mensaje.')])
+ area('web', 'Tu negocio, bien presentado en internet.', 'Un sitio con varias páginas para que te encuentren, entiendan qué haces y sepan cómo contactarte.', 'Te buscan y no encuentran tus servicios, tu horario o tu contacto.', ['Inicio, servicios y contacto', 'Adaptada a celular', 'Formulario y WhatsApp', 'SEO técnico básico'], D_WEB, 'Carpintería', 'Navega el sitio y cámbialo a celular.'),
+ area('landing', 'Una página con un solo objetivo.', 'Se enfoca en una oferta, un evento o un servicio y lleva a una única acción.', 'Vas a lanzar algo o a llevar gente desde tus redes y quieres que se registre.', ['Mensaje y oferta claros', 'Registro o botón a WhatsApp', 'Lista de interesados', 'Medición de visitas'], D_LANDING, 'Taller de cerámica', 'Cada cupo le llega al negocio al instante.'),
+ area('pedidos', 'El pedido llega completo, en un solo mensaje.', 'Tu cliente ve lo que vendes, escoge las opciones y arma su pedido sin preguntarte nada.', 'Los pedidos te llegan por partes y respondes lo mismo todo el día.', ['Catálogo por categorías', 'Opciones por producto', 'Carrito de compra', 'Pedido por WhatsApp'], D_PEDIDOS, 'Panadería', 'Arma un pedido y mira cómo le llega al negocio.'),
+ area('citas', 'Tu cliente reserva. Tu agenda se llena sola.', 'Cada persona ve solo las horas libres y elige la suya. Tú la ves en la agenda al momento.', 'Anotas citas en una libreta o las cuadras por chat, una por una.', ['Servicios y duración', 'Horarios por profesional', 'Confirmación de la reserva', 'Historial de clientes'], D_CITAS, 'Peluquería', 'Cada reserva entra directo a la agenda.'),
+ area('operacion', 'Sabes qué hay y qué se está acabando.', 'Registras una venta y la existencia baja. Cuando algo llega al mínimo, el sistema te avisa.', 'Cuentas a mano o te enteras de que falta algo cuando ya lo pidieron.', ['Productos y existencias', 'Aviso de mínimo', 'Ventas y entradas', 'Proveedores'], D_INV, 'Papelería', 'Suma y resta existencias.'),
+ area('panel', 'Administras todo desde un solo lugar.', 'Al entrar ves las ventas del día, los pedidos, lo más vendido y lo último que pasó. Lo manejas tú, sin depender de un técnico.', 'Cada cambio te toca pedirlo o hacerlo en varios sitios distintos.', ['Usuarios y permisos', 'Estados de pedidos', 'Contenido editable', 'Búsqueda y filtros'], D_PANEL, 'Floristería', 'Recibe un pedido o toca la gráfica.'),
+ area('dashboard', 'Tus números, claros de un vistazo.', 'Las ventas y los resultados se actualizan solos y los filtras por fecha o por canal.', 'Armas el reporte a mano cada mes o decides sin ver los datos.', ['Indicadores clave', 'Filtros por fecha y canal', 'Gráficas y tablas', 'Descarga de reportes'], D_DASH, 'Cafetería', 'Filtra las ventas por fecha y por canal.'),
+ area('sistema', 'Una venta mueve todo tu negocio.', 'Ventas, inventario, caja, clientes y reportes comparten la misma información.', 'Usas varios programas o cuadernos y los datos nunca coinciden.', ['Módulos según tu operación', 'Roles por persona', 'Base de datos propia', 'Capacitación y soporte según el contrato'], D_SIS, 'Tienda de mascotas', 'Registra una venta y mira los módulos.'),
+ area('auto', 'Lo repetitivo se hace solo.', 'Conectamos tus herramientas para que los avisos, registros y recordatorios salgan sin que nadie los copie.', 'Copias los mismos datos de un programa a otro o escribes el mismo mensaje cada día.', ['Avisos automáticos', 'Recordatorios', 'Conexión entre programas', 'Tareas programadas'], D_AUTO, 'Flujo automático', 'Cada paso ocurre sin que nadie lo haga a mano.')])
 
 
 sect = [('Restaurantes', 'Menú digital, pedidos y domicilios'), ('Peluquerías y spas', 'Agenda, clientes, profesionales y comisiones'), ('Negocios de mascotas', 'Reservas, fichas de cada mascota y ocupación'),
@@ -144,8 +144,8 @@ PUBLICA = f'''<link rel="canonical" href="{SITIO}/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 ''' if SITIO else ''
-EMPRESA = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'APEX', 'description': DESC, 'telephone': '+' + WHATSAPP, 'areaServed': ['Cajicá', 'Chía'],
-           'address': {'@type': 'PostalAddress', 'addressLocality': 'Cajicá', 'addressRegion': 'Cundinamarca', 'addressCountry': 'CO'}, **({'url': SITIO + '/', 'image': SITIO + '/img/compartir.jpg'} if SITIO else {})}
+EMPRESA = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'APEX', 'description': DESC, 'telephone': '+' + WHATSAPP, 'areaServed': {'@type': 'Country', 'name': 'Colombia'},
+           'address': {'@type': 'PostalAddress', 'addressCountry': 'CO'}, **({'url': SITIO + '/', 'image': SITIO + '/img/compartir.jpg'} if SITIO else {})}
 # en pantallas grandes se usa la versión de 1080p, cuando existe
 # Video de la portada: la versión ligera va en el HTML para que arranque sola; js/video.js pone la de alta si la señal da
 FUENTES = ''.join(f'<source src="video/v11-ligera-{f}.mp4" type=\'video/mp4; codecs="{c}"\'>' for f, c in (('av1', 'av01.0.04M.08'), ('hevc', 'hvc1.1.6.L90.B0'), ('h264', 'avc1.640028')))
@@ -191,7 +191,6 @@ html = f'''<!DOCTYPE html>
     <h1>No vendemos tecnología.<br>Construimos soluciones.</h1>
     <p class="que">Diseñamos páginas web y sistemas a medida para organizar tu operación, atender mejor a tus clientes y facilitar tu trabajo.</p>
     <div class="acciones"><a class="btn" href="#soluciones">Explorar soluciones</a><a class="btn sec" href="#proyecto">Ver un proyecto real</a></div>
-    <p class="donde">Estamos en Cajicá y Chía.</p>
   </div>
 </section>
 
@@ -205,14 +204,17 @@ html = f'''<!DOCTYPE html>
     <div class="frases"><h2>Antes de escribir código, entendemos cómo funciona tu empresa.</h2><p>Después construimos alrededor de tu negocio.</p></div></div>
 </section>
 
-<section class="soluciones" id="soluciones" data-nombre="Qué construimos">
-  <div class="sol-cab"><h2>Mira lo que podemos construir.</h2><p>Elige un área y pruébala. Son demostraciones con datos ficticios: lo tuyo se define en tu propuesta.</p></div>
-  <div class="explora">
-    <div class="pestanas" role="tablist" aria-label="Qué quieres construir" aria-orientation="vertical">{TABS}</div>
-    <div class="paneles">
+<section class="soluciones" id="soluciones" data-nombre="Qué construimos" aria-label="Qué construimos">
+  <div class="sol-fijo"><div class="luz-sol" aria-hidden="true"></div>
+    <div class="f-sol"><div><h2>Mira lo que podemos construir.</h2><p>Páginas, catálogos, agendas, paneles y sistemas hechos a la medida de tu negocio.</p></div>{"".join(f'<p aria-hidden="true">{x}</p>' for x in ("Tu negocio, bien presentado en internet.", "El pedido llega completo, en un solo mensaje.", "Tus números, claros de un vistazo."))}</div>
+    <div class="explora">
+      <div class="pestanas" role="tablist" aria-label="Qué quieres construir"><i class="luz-tab" aria-hidden="true"></i>{TABS}</div>
+      <div class="paneles">
     {PANELES}
+      </div>
     </div>
   </div>
+  <div class="pista-sol" aria-hidden="true"></div>
 </section>
 
 <div id="proyecto" data-nombre="Proyecto real">
@@ -237,7 +239,7 @@ html = f'''<!DOCTYPE html>
 
 <section class="sectores" id="sectores" data-nombre="Tu tipo de negocio">
   <h2>El problema cambia.<br>La solución también.</h2>
-  <p class="guia">Esto es lo que se puede desarrollar según el negocio. Son ejemplos: lo tuyo se define en el diagnóstico.</p>
+  <p class="guia">Esto es lo que se puede desarrollar según el negocio. Lo tuyo se define en el diagnóstico.</p>
   <ul>{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in sect)}<li><b>¿El tuyo es diferente?</b><span>Cuéntanos cómo funciona y lo definimos juntos. <a href="#contacto">Hablemos</a></span></li></ul>
 </section>
 
@@ -259,22 +261,24 @@ html = f'''<!DOCTYPE html>
 
 <section class="contacto" id="contacto" data-nombre="Hablemos">
   <div class="con-cab"><h2 tabindex="-1">¿Qué quieres resolver?</h2><p>Escoge lo que aplique. El mensaje se arma con tus respuestas y puedes cambiarlo antes de enviarlo.</p></div>
-  <form id="diagnostico">
+  <form id="diagnostico" autocomplete="off">
     <fieldset><legend>Mi negocio es</legend><div class="chips">{''.join(chip('radio', 'tipo', v, l) for l, v in tipos)}</div></fieldset>
     <fieldset><legend>Quiero mejorar</legend><div class="chips">{''.join(chip('checkbox', 'meta', v, l) for l, v in metas)}</div><p class="nota" role="status"></p></fieldset>
     <div><label class="etiqueta" for="mensaje">Tu mensaje</label><textarea id="mensaje" name="mensaje" rows="4" maxlength="900">Hola APEX. Quiero solicitar un diagnóstico para mi negocio.</textarea>
-      <div class="bajo-msj"><span>Puedes editarlo.</span><button type="button" id="rearmar" hidden>Volver al mensaje automático</button></div></div>
+      <div class="bajo-msj"><span class="pie-msj">Puedes editarlo.</span><button type="button" id="rearmar" hidden>Volver al mensaje automático</button></div></div>
     <div class="enviar"><a class="btn" id="enviar" href="{hola}" target="_blank" rel="noopener">Escribir por WhatsApp</a><p>Se abre WhatsApp con este mensaje y tú decides si lo envías. Esta página no guarda tus respuestas.</p></div>
   </form>
 </section>
 </main>
 
-<footer class="pie">{LOGO}<div><p>No vendemos tecnología. Construimos soluciones.</p><p>Cajicá, Colombia</p><p><a href="{hola}" target="_blank" rel="noopener">WhatsApp</a></p></div></footer>
+<footer class="pie">{LOGO}<div><p>No vendemos tecnología. Construimos soluciones.</p><p>Colombia</p><p><a href="{hola}" target="_blank" rel="noopener">WhatsApp</a></p></div></footer>
 
 <script src="js/escenas.js"></script>
 <script src="js/demos.js"></script>
 <script src="js/areas.js"></script>
 <script src="js/panel.js"></script>
+<script src="js/armado.js"></script>
+<script src="js/muestra.js"></script>
 <script src="js/pagina.js"></script>
 </body>
 </html>

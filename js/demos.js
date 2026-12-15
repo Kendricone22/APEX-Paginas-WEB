@@ -7,16 +7,27 @@
 
   /* ---- pestañas ---- */
   const tabs = $$('[role=tab]'), paneles = tabs.map(t => $('#' + t.getAttribute('aria-controls')));
-  function elegir(i, foco) {
-    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; paneles[k].hidden = k !== i; });
-    if (foco) tabs[i].focus();
-    paneles[i].animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  const riel = $('.pestanas'), luz = $('.luz-tab');
+  function centrar(t, quieta) {          // el menú se corre solo hasta la pestaña, sin mover la página
+    if (!quieta) { luz.style.translate = `${t.offsetLeft}px ${t.offsetTop}px`; luz.style.width = t.offsetWidth + 'px'; luz.style.height = t.offsetHeight + 'px'; }
+    const a = riel.scrollLeft, d = Math.max(0, Math.min(riel.scrollWidth - riel.clientWidth, t.offsetLeft - (riel.clientWidth - t.offsetWidth) / 2)) - a; if (Math.abs(d) < 2) return; let t0 = 0;
+    const paso = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 420); riel.scrollLeft = a + d * (1 - Math.pow(1 - u, 3)); if (u < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso);
   }
+  window.centrarTab = centrar; const tono = i => { $('.soluciones').dataset.area = tabs[i].id.slice(4); };          // el resplandor del fondo toma el color del área (estilos.css)
+  function elegir(i, foco, llega) {
+    const antes = paneles.findIndex(p => !p.hidden), foto = !foco && !llega && antes !== i && window.armado ? armado.foto(paneles[antes]) : null; if (foco && window.armado) armado.termina();
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; paneles[k].hidden = k !== i; });
+    if (foco) tabs[i].focus({ preventScroll: true }); centrar(tabs[i]); tono(i);
+    if (llega && window.armado) armado.espera(paneles[i]); else if (foto) armado.arma(paneles[i], foto, !muestra.actua);
+    else if (antes !== i) paneles[i].animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  const acomodar = () => { luz.style.transition = 'none'; centrar(tabs.find(t => t.getAttribute('aria-selected') === 'true')); void luz.offsetWidth; luz.style.transition = ''; }; acomodar(); addEventListener('resize', acomodar); document.fonts && document.fonts.ready.then(acomodar);
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { elegir(i); if (chico.matches) { const y = paneles[i].getBoundingClientRect().top + scrollY - 78; deslizar(y); } });
+    t.addEventListener('click', ev => { elegir(i); if (chico.matches && ev.isTrusted && paneles[i].getBoundingClientRect().top > innerHeight * .42) deslizar(riel.getBoundingClientRect().top + scrollY - 14); });
     t.addEventListener('keydown', e => { const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); elegir((n + tabs.length) % tabs.length, true); });
   });
-  window.abrirDemo = k => elegir(tabs.findIndex(t => t.id === 'tab-' + k));
+  window.ponerTab = k => { const i = tabs.findIndex(t => t.id === 'tab-' + k); tabs.forEach((t, q) => { t.setAttribute('aria-selected', q === i); t.tabIndex = q === i ? 0 : -1; paneles[q].hidden = q !== i; }); centrar(tabs[i]); tono(i); };
+  window.abrirDemo = k => elegir(tabs.findIndex(t => t.id === 'tab-' + k), false, true);
   const lado = (demo, cual) => { $('.lados', demo).dataset.ver = cual; $$('.cambia button', demo).forEach(b => b.setAttribute('aria-pressed', b.dataset.lado === cual)); };
   $$('.demo').forEach(d => $$('.cambia button', d).forEach(b => b.addEventListener('click', () => lado(d, b.dataset.lado))));
 
@@ -42,7 +53,7 @@
       const foco = diasN.contains(document.activeElement); botonesDia(diasN, () => { pintarAgenda(); if (paso.dataset.p === '2') pintarPaso(2); }); if (foco) $$('button', diasN)[e.d].focus();
       let h = `<b></b>${EQUIPO.map(n => `<b>${n}</b>`).join('')}`;
       HORAS.forEach((_, i) => { h += `<span style="grid-area:${i + 2}/1">${hora(i)}</span>`; [0, 1].forEach(p => { h += `<i style="grid-area:${i + 2}/${p + 2}"></i>`; }); });
-      citas(e.d).forEach(c => { h += `<div class="cita${c.mia ? ' nueva' : ''}${c.mia && c === entra ? ' entra' : ''}" style="grid-area:${c.i + 2}/${c.p + 2}/span ${c.b}"><strong>${c.n}</strong><span>${c.mia ? 'Reserva de prueba' : 'Ocupado'}</span></div>`; });
+      citas(e.d).forEach(c => { h += `<div class="cita${c.mia ? ' nueva' : ''}${c.mia && c === entra ? ' entra' : ''}" style="grid-area:${c.i + 2}/${c.p + 2}/span ${c.b}"><strong>${c.n}</strong><span>${c.mia ? 'Nueva reserva' : 'Ocupado'}</span></div>`; });
       agenda.innerHTML = h; agenda.setAttribute('aria-label', `Agenda del ${largo(dias[e.d])}: ${citas(e.d).length} citas`); agenda.setAttribute('role', 'group');
     }
     function avisar(txt, c) {
@@ -63,7 +74,7 @@
         $('.btn', paso).addEventListener('click', () => pintarPaso(3, true)); $('.volver', paso).addEventListener('click', () => pintarPaso(1, true));
       } else if (n === 3) {
         const s = SERV[e.s], p = libre(e.d, e.h, s.b);
-        paso.innerHTML = `<h4>Revisa tu reserva</h4><dl class="resumen"><div><dt>Servicio</dt><dd>${s.n}, ${s.d}</dd></div><div><dt>Día</dt><dd>${largo(dias[e.d])}</dd></div><div><dt>Hora</dt><dd>${horaL(e.h)}</dd></div><div><dt>Con</dt><dd>${EQUIPO[p]}</dd></div></dl><p>En un sistema real, aquí tu cliente deja su nombre y su teléfono.</p><div class="fin"><button type="button" class="btn">Confirmar reserva de prueba</button><button type="button" class="volver">Cambiar el horario</button></div>`;
+        paso.innerHTML = `<h4>Revisa tu reserva</h4><dl class="resumen"><div><dt>Servicio</dt><dd>${s.n}, ${s.d}</dd></div><div><dt>Día</dt><dd>${largo(dias[e.d])}</dd></div><div><dt>Hora</dt><dd>${horaL(e.h)}</dd></div><div><dt>Con</dt><dd>${EQUIPO[p]}</dd></div></dl><p>Aquí tu cliente deja su nombre y su teléfono.</p><div class="fin"><button type="button" class="btn">Confirmar reserva</button><button type="button" class="volver">Cambiar el horario</button></div>`;
         $('.btn', paso).addEventListener('click', ev => confirmar(p, ev.currentTarget)); $('.volver', paso).addEventListener('click', () => pintarPaso(2, true));
       } else {
         const c = ultima;
@@ -89,23 +100,28 @@
   {
     const demo = $('#demo-pedidos'), prods = $('.productos', demo), ficha = $('.ficha-prod', demo), carro = $('.carrito', demo), cuantos = $('.cuantos', demo);
     const PR = [
-      { n: 'Pan redondo', q: 'Corte', o: ['Entero', 'Tajado'], s: '<path d="M18 62c-8-26 10-44 42-44s50 18 42 44c-2 6-82 6-84 0ZM42 26l10 22M58 23l8 23M74 25l8 20"/>' },
-      { n: 'Torta de zanahoria', q: 'Tamaño', o: ['Porción', 'Completa'], s: '<path d="M16 42 78 20c14 4 24 12 26 22ZM16 42v22h88V42M16 53h88M62 20c0-8 8-10 10-3"/>' },
-      { n: 'Galletas', q: 'Sabor', o: ['Avena', 'Chocolate'], s: '<circle cx="46" cy="42" r="26"/><path d="M69 30a24 24 0 1 1-4 32"/><path d="M38 34h.1M52 32h.1M44 48h.1M58 46h.1M34 46h.1M84 38h.1M82 52h.1" stroke-width="5"/>' },
-      { n: 'Café', q: 'Tamaño', o: ['Pequeño', 'Grande'], s: '<path d="M30 30h50v18c0 14-10 20-25 20S30 62 30 48ZM80 36h8c12 0 10 20-8 20M22 74h66M46 22c-4-5 4-7 0-13M62 22c-4-5 4-7 0-13"/>' }];
+      { n: 'Pan redondo', q: 'Corte', o: ['Entero', 'Tajado'], f: 'pan' },
+      { n: 'Torta de zanahoria', q: 'Tamaño', o: ['Porción', 'Completa'], f: 'torta' },
+      { n: 'Galletas', q: 'Sabor', o: ['Avena', 'Chocolate'], f: 'galletas' },
+      { n: 'Café', q: 'Tamaño', o: ['Pequeño', 'Grande'], f: 'cafe' }];
     let sel = 0, op = 0, cant = 1, items = [], enviado = false;
     const junta = (x, p) => `${x.c} ${PR[x.p].n} (${PR[x.p].o[x.o].toLowerCase()})`;
     function pintarFicha() {
-      prods.innerHTML = PR.map((p, i) => `<button type="button" class="prod" aria-pressed="${i === sel}"><svg viewBox="0 0 120 84" aria-hidden="true">${p.s}</svg>${p.n}</button>`).join('');
+      prods.innerHTML = PR.map((p, i) => `<button type="button" class="prod" aria-pressed="${i === sel}"><img src="img/demos/${p.f}.webp" width="640" height="448" alt="" decoding="sync"><span>${p.n}</span></button>`).join('');
       $$('.prod', prods).forEach((b, i) => b.addEventListener('click', () => { sel = i; op = 0; cant = 1; pintarFicha(); $$('.prod', prods)[i].focus({ preventScroll: true }); }));
       const p = PR[sel];
       ficha.innerHTML = `<h4>${p.n}</h4><div class="par" role="group" aria-label="${p.q}">${p.o.map((o, i) => `<button type="button" class="op" aria-pressed="${i === op}">${o}</button>`).join('')}</div><div class="cuenta"><span>Cantidad</span><span class="mas"><button type="button" aria-label="Quitar uno" ${cant < 2 ? 'disabled' : ''}>−</button><output>${cant}</output><button type="button" aria-label="Agregar uno" ${cant > 8 ? 'disabled' : ''}>+</button></span></div><div class="fin"><button type="button" class="btn">Agregar al pedido</button></div>`;
       $$('.op', ficha).forEach((b, i) => b.addEventListener('click', () => { op = i; pintarFicha(); $$('.op', ficha)[i].focus({ preventScroll: true }); }));
       $$('.mas button', ficha).forEach((b, i) => b.addEventListener('click', () => { cant += i ? 1 : -1; pintarFicha(); const q = $$('.mas button', ficha); (q[i].disabled ? q[1 - i] : q[i]).focus({ preventScroll: true }); }));
       $('.btn', ficha).addEventListener('click', () => {
-        const x = items.find(q => q.p === sel && q.o === op); if (x) x.c += cant; else items.push({ p: sel, o: op, c: cant });
-        enviado = false; cant = 1; probo('pedidos'); pintarCarro(); pintarFicha(); const b = $('.btn', ficha); b.textContent = 'Agregado'; b.focus({ preventScroll: true }); setTimeout(() => { if (b.isConnected) b.textContent = 'Agregar al pedido'; }, 1100);
+        const de = $$('.prod img', prods)[sel].getBoundingClientRect(), f = PR[sel].f, x = items.find(q => q.p === sel && q.o === op); if (x) x.c += cant; else items.push({ p: sel, o: op, c: cant });
+        enviado = false; cant = 1; probo('pedidos'); pintarCarro(); pintarFicha(); volar(f, de); const b = $('.btn', ficha); b.textContent = 'Agregado'; b.focus({ preventScroll: true }); setTimeout(() => { if (b.isConnected) b.textContent = 'Agregar al pedido'; }, 1100);
       });
+    }
+    function volar(f, de) {          // el producto sale del catálogo y cae en su renglón del pedido
+      const meta = $(`.lista [data-f=${f}]`, carro); if (!meta || chico.matches || !de.width) return;
+      const a = meta.getBoundingClientRect(), v = nodo(`<img class="vuela-foto" src="img/demos/${f}.webp" alt="">`), e = a.width / de.width, x1 = a.left + a.width / 2 - de.width / 2, y1 = a.top + a.height / 2 - de.height / 2; v.style.width = de.width + 'px'; document.body.append(v); meta.style.opacity = 0;
+      v.animate([{ transform: `translate(${de.left}px,${de.top}px)` }, { transform: `translate(${(de.left + x1) / 2}px,${Math.min(de.top, y1) - 70}px) scale(${(1.15 + e) / 2}) rotate(6deg)`, offset: .45 }, { transform: `translate(${x1}px,${y1}px) scale(${e})` }], { duration: 640, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = () => { v.remove(); meta.style.opacity = ''; };
     }
     function pintarCarro() {
       const n = items.reduce((a, x) => a + x.c, 0); cuantos.textContent = n ? `${n} ${n === 1 ? 'producto' : 'productos'}` : ''; $('.cambia [data-lado=negocio]', demo).textContent = n ? `Pedido (${n})` : 'Pedido';
@@ -115,7 +131,7 @@
         $('.volver', carro).addEventListener('click', () => { items = []; enviado = false; pintarCarro(); lado(demo, 'cliente'); $('.prod', prods).focus({ preventScroll: true }); }); return;
       }
       if (!n) { carro.innerHTML = '<h4>Todavía no hay productos</h4><p class="vacio">Escoge uno del catálogo, elige sus opciones y agrégalo.</p>'; return; }
-      carro.innerHTML = `<ul class="lista">${items.map(x => `<li><span>${x.c} × ${PR[x.p].n}<small>${PR[x.p].o[x.o]}</small></span><button type="button" class="quitar" aria-label="Quitar ${PR[x.p].n}">Quitar</button></li>`).join('')}</ul><div class="fin"><button type="button" class="btn">Ver el mensaje del pedido</button></div>`;
+      carro.innerHTML = `<ul class="lista">${items.map(x => `<li><img data-f="${PR[x.p].f}" src="img/demos/${PR[x.p].f}.webp" width="640" height="448" alt=""><span>${x.c} × ${PR[x.p].n}<small>${PR[x.p].o[x.o]}</small></span><button type="button" class="quitar" aria-label="Quitar ${PR[x.p].n}">Quitar</button></li>`).join('')}</ul><div class="fin"><button type="button" class="btn">Ver el mensaje del pedido</button></div>`;
       $$('.quitar', carro).forEach((b, i) => b.addEventListener('click', () => { items.splice(i, 1); pintarCarro(); const q = $('.quitar', carro) || $('.prod', prods); q.focus({ preventScroll: true }); }));
       $('.btn', carro).addEventListener('click', () => { enviado = true; pintarCarro(); $('h4', carro).focus({ preventScroll: true }); });
     }
@@ -136,6 +152,7 @@
     }
     cuerpo.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const x = INV[b.dataset.i]; x.c = Math.max(0, Math.min(x.max, x.c + +b.dataset.d)); probo('operacion'); pintar(b.dataset); });
     filtros.forEach(b => b.addEventListener('click', () => { ver = b.dataset.f; filtros.forEach(q => q.setAttribute('aria-pressed', q === b)); pintar(); }));
+    const INI = INV.map(x => x.c); demo.addEventListener('muestra:dejar', () => { INV.forEach((x, i) => { x.c = INI[i]; }); pintar(); });
     pintar();
   }
 })();

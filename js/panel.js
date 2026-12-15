@@ -126,12 +126,15 @@
   let voz = null; const son = $('.pn-son'); son.addEventListener('click', () => { const si = son.getAttribute('aria-pressed') !== 'true'; son.setAttribute('aria-pressed', si); son.setAttribute('aria-label', si ? 'Sonido de pedidos activado' : 'Sonido de pedidos apagado'); $('use', son).setAttribute('href', si ? '#pn-sonido' : '#pn-silencio'); if (si) { voz ??= new (window.AudioContext || window.webkitAudioContext)(); timbre(); } avisa(si ? 'Con el sonido activo, cada pedido nuevo suena así.' : 'Sonido apagado.'); });
   function timbre() { if (!voz || son.getAttribute('aria-pressed') !== 'true') return; [880, 1320].forEach((f, i) => { const o = voz.createOscillator(), v = voz.createGain(), t = voz.currentTime + i * .13; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.12, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(v).connect(voz.destination); o.start(t); o.stop(t + .55); }); }
   let vez = 0; $('.pn-nuevo-pedido').addEventListener('click', () => {
-    const p = [2, 0, 5, 1, 3, 4][vez % 6], x = { k: HOY, t: AHORA, c: ['Visitante de prueba', 'Mariana E.', 'Óscar D.', 'Laura Z.'][vez++ % 4], items: [{ p, n: 1 }], v: PROD[p][1], e: 0 };
+    const p = [2, 0, 5, 1, 3, 4][vez % 6], x = { k: HOY, t: AHORA, c: ['Julián A.', 'Mariana E.', 'Óscar D.', 'Laura Z.'][vez++ % 4], items: [{ p, n: 1 }], v: PROD[p][1], e: 0 };
     dia(HOY).unshift(x); total += x.v; sel = HOY; elegir(HOY); reciente = x; pedidos(); listas(); pila = []; g = 'dia'; anima = false; grafica(); timbre(); avisa(`Entró un pedido: ${PROD[p][0].toLowerCase()}, ${plata(x.v)}.`);
     campana.animate([{ rotate: '0deg' }, { rotate: '16deg' }, { rotate: '-13deg' }, { rotate: '8deg' }, { rotate: '0deg' }], { duration: 620 });
   });
   campana.addEventListener('click', () => avisa(bad[0].hidden ? 'No hay pedidos nuevos.' : `Tienes ${bad[0].textContent} por atender. Toca su estado para avanzarlos.`));
   d.addEventListener('click', e => { const b = e.target.closest('[data-dice]'); if (b) { probo(); avisa(b.dataset.dice); } });
+  const todo = $('.pn-todo'), abre = si => { d.classList.toggle('todo', si); todo.setAttribute('aria-expanded', si); todo.textContent = si ? 'Ver menos' : 'Ver todo el panel'; };          // la pantalla es larga: se ve el comienzo y se abre completa con el botón
+  todo.addEventListener('click', () => { const si = !d.classList.contains('todo'); abre(si); if (!si) armado.arriba(); });
+  d.addEventListener('focusin', e => { if (!d.classList.contains('todo') && e.target !== todo && e.target.getBoundingClientRect().bottom > d.getBoundingClientRect().bottom - 60) { d.scrollTop = 0; abre(true); e.target.scrollIntoView({ block: 'nearest' }); } });
   const menu = $('.pn-menu'), lat = $('.pn-lat'); menu.addEventListener('click', () => { const si = lat.classList.toggle('abierto'); menu.setAttribute('aria-expanded', si); menu.setAttribute('aria-label', si ? 'Cerrar el menú del panel' : 'Abrir el menú del panel'); });
 
   /* ---------- primera vez que se ve: entra en cascada ---------- */
