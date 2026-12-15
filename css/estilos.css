@@ -51,13 +51,9 @@ h4{font:600 15px/1.3 Onest,sans-serif;color:var(--muted)}
 h1{font-size:clamp(32px,3.75vw,56px);line-height:1.02;letter-spacing:-.035em;text-wrap:nowrap}
 .texto .que{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:31em}
 .donde{color:var(--muted);font-size:15px}
-.mov{position:absolute;right:var(--borde);bottom:26px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border-radius:10px;background:var(--s2);font:600 14px/1 Onest,sans-serif;transition:background-color .2s}
-.mov:hover{background:var(--s3)}
-.mov svg{width:14px;height:14px;fill:currentColor}
-.mov .play,.mov[data-quieto] .pausa{display:none}.mov[data-quieto] .play{display:block}
 @keyframes sube{from{opacity:0;transform:translateY(18px)}}
-[data-mov=si] .texto>*{animation:sube .6s var(--e) both}
-[data-mov=si] .texto>:nth-child(2){animation-delay:.07s}[data-mov=si] .texto>:nth-child(3){animation-delay:.14s}[data-mov=si] .texto>:nth-child(4){animation-delay:.2s}
+:root .texto>*{animation:sube .6s var(--e) both}
+:root .texto>:nth-child(2){animation-delay:.07s}:root .texto>:nth-child(3){animation-delay:.14s}:root .texto>:nth-child(4){animation-delay:.2s}
 
 /* 2. problemas */
 .problemas{padding:clamp(64px,8vw,120px) var(--borde) clamp(72px,9vw,140px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
@@ -82,10 +78,6 @@ h1{font-size:clamp(32px,3.75vw,56px);line-height:1.02;letter-spacing:-.035em;tex
 .pantalla>.frases{inset:auto auto clamp(28px,7svh,72px) var(--borde);width:min(900px,100% - 2*var(--borde))}
 .frases>*{font:700 clamp(26px,3.1vw,44px)/1.07 var(--f);letter-spacing:-.03em;text-wrap:balance}
 .frases p{position:absolute;left:0;bottom:0;width:100%}
-[data-mov=no] .cine{height:auto!important}
-[data-mov=no] #recorrido .pantalla{position:relative;height:min(78svh,640px)}
-[data-mov=no] #recorrido .frases h2{opacity:1!important;transform:none!important}[data-mov=no] #recorrido .frases p{display:none}
-[data-mov=no] [data-escena=porton]{display:none}
 
 /* 3 y 4. explorador de soluciones */
 .soluciones{padding:clamp(64px,8vw,120px) var(--borde) clamp(80px,10vw,150px);display:grid;gap:clamp(28px,3.4vw,44px)}
@@ -145,7 +137,7 @@ h1{font-size:clamp(32px,3.75vw,56px);line-height:1.02;letter-spacing:-.035em;tex
 .cita{border-radius:7px;padding:3px 10px;background:#39415A;line-height:1.25;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .cita strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cita span{color:#D0D6E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .cita.nueva{background:var(--azul)}.cita.nueva span{color:#fff}
-[data-mov=si] .cita.entra{animation:entra .5s .5s var(--e) both}
+:root .cita.entra{animation:entra .5s .5s var(--e) both}
 @keyframes entra{from{opacity:0;transform:scale(.86)}}
 /* superposición puntual: el aviso de reserva nueva */
 .aviso{position:absolute;left:14px;right:14px;bottom:14px;border-radius:12px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;justify-content:space-between;background:rgba(20,24,34,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.34);font-size:15px;line-height:1.35;transition:opacity .3s,transform .4s var(--e)}
@@ -243,7 +235,7 @@ h1{font-size:clamp(32px,3.75vw,56px);line-height:1.02;letter-spacing:-.035em;tex
 /* sistema completo */
 .lados.sis .lado{min-height:430px}.s-ventas .btn{margin-top:auto}.s-aviso{min-height:3em;font-size:15px;font-weight:600;line-height:1.45}
 .modulos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modulo{background:var(--s3);border-radius:var(--r);padding:20px;display:grid;align-content:space-between;gap:12px;transition:background-color .3s}.modulo h4{font:600 16px/1.3 Onest,sans-serif;letter-spacing:0;color:#B8BECB}.modulo strong{font:700 clamp(24px,2.3vw,32px)/1.05 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.modulo small{font-size:15px;line-height:1.35;color:#D0D6E4}.modulo.alerta small{color:#FFC978;font-weight:600}
-[data-mov=si] .modulo.late{animation:late .9s var(--e)}@keyframes late{0%{background:var(--azul);transform:scale(1.025)}}
+:root .modulo.late{animation:late .9s var(--e)}@keyframes late{0%{background:var(--azul);transform:scale(1.025)}}
 /* automatización */
 .flujo{display:grid;gap:6px;flex:1;align-content:start}.flujo li{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:10px 18px;border-radius:10px;background:var(--s4);font-weight:600;line-height:1.3;transition:background-color .3s}.flujo li:not(.inicio){margin-left:clamp(14px,3vw,36px)}.flujo .inicio{font:700 20px/1.2 var(--f);letter-spacing:-.02em}.flujo em{font-style:normal;font-weight:400;font-size:14px;color:#B8BECB}.flujo .hecho-a{background:var(--azul);color:#fff}.flujo .hecho-a em{color:#fff}
 .a-pie{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;min-height:50px}.a-pie .btn{min-width:172px}.a-fin{font-weight:600}
@@ -335,9 +327,8 @@ textarea:focus-visible{outline:2px solid #8FB6FF;outline-offset:1px;border-radiu
 .pie{padding:40px var(--borde);display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center}
 .pie svg{width:128px;height:auto;display:block}.pie div{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:8px 30px;color:var(--muted);font-size:16px}
 
-[data-mov=si] .aparece{opacity:0;transform:translateY(24px)}
-[data-mov=si] .aparece.ya{opacity:1;transform:none;transition:opacity .6s var(--e) var(--d,0s),transform .7s var(--e) var(--d,0s)}
-[data-mov=no] *,[data-mov=no] *::before,[data-mov=no] *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+:root .aparece{opacity:0;transform:translateY(24px)}
+:root .aparece.ya{opacity:1;transform:none;transition:opacity .6s var(--e) var(--d,0s),transform .7s var(--e) var(--d,0s)}
 
 @media (max-width:1100px){
   .linea ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
@@ -363,7 +354,6 @@ textarea:focus-visible{outline:2px solid #8FB6FF;outline-offset:1px;border-radiu
   h1{font-size:min(calc((100vw - 40px)/11.7),52px)}
   .texto .que{font-size:17.5px}
   .texto .acciones{width:100%}.texto .acciones .btn{flex:1 1 100%}
-  .mov{right:12px;bottom:auto;top:calc(62px + 56.25vw - 44px);width:44px;padding:0;justify-content:center}.mov span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .problemas,.sol-cab,.det-cab,.det-tres,.det-img,.porque ul,.preguntas,.contacto{grid-template-columns:minmax(0,1fr)}
   .filas a{padding:18px;grid-template-columns:minmax(0,1fr)}.filas em{grid-column:1;grid-row:auto;margin-top:8px}
   .pestanas{grid-template-columns:1fr 1fr}.pestanas button{min-height:60px;padding:8px 10px;gap:10px;font-size:15.5px}.pestanas svg{width:34px;height:24px}.pestanas button:last-child{grid-column:1/-1}

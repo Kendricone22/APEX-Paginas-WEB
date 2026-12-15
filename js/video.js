@@ -4,8 +4,8 @@
    3. Si el navegador bloquea la reproducción (ahorro de batería del iPhone), se muestra como imagen en movimiento y arranca al primer toque. */
 (() => {
   const v = document.getElementById('intro'), caja = v.parentElement, red = navigator.connection || {};
-  let ahora = v, pausa = false, aLaVista = true, imagen = null, intentos = 0, oculta = document.hidden;
-  const toca = () => !pausa && aLaVista && !document.hidden;
+  let ahora = v, aLaVista = true, imagen = null, intentos = 0, oculta = document.hidden;
+  const toca = () => aLaVista && !document.hidden;
   // Antes de arrancar junta 2 segundos de video, para que no se trabe con mala señal (Safari ya lo hace solo). Mientras tanto se ve el primer cuadro.
   const apple = /Apple/.test(navigator.vendor), nace = performance.now(); let empezo = false;
   const junto = () => empezo || apple || v.readyState > 3 || (v.buffered.length && v.buffered.end(0) > 2) || performance.now() - nace > 9000;
@@ -27,7 +27,6 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (oculta) { oculta = false; ahora.currentTime = 0; } sigue(); });
   addEventListener('pageshow', sigue); addEventListener('online', sigue); setInterval(() => { if (ahora.paused) sigue(); }, 2500);
   new IntersectionObserver(es => { aLaVista = es[es.length - 1].isIntersecting; if (aLaVista) sigue(); else ahora.pause(); }).observe(caja);
-  window.introVideo = { pausa(si) { pausa = si; if (si) ahora.pause(); else sigue(); } };
 
   /* ---- de ligera a alta ---- */
   const espera = ms => new Promise(r => setTimeout(r, ms)), una = (el, e) => new Promise(r => el.addEventListener(e, r, { once: true }));

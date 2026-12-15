@@ -1,14 +1,8 @@
 /* Movimiento, navegación, video, proceso y contacto conectado con lo que se exploró. Va después de escenas.js y demos.js */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), raiz = document.documentElement, conMov = () => raiz.dataset.mov === 'si';
+  const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const chico = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
-
-  /* ---- botón de animaciones: el video de la portada arranca siempre (js/video.js); aquí se puede pausar ---- */
-  const boton = $('.mov'); let andando = true;
-  function rotulo() { boton.toggleAttribute('data-quieto', !andando); $('span', boton).textContent = andando ? 'Pausar animaciones' : 'Activar animaciones'; }
-  boton.addEventListener('click', () => { andando = !andando; const m = andando ? 'si' : 'no'; raiz.dataset.mov = m; try { localStorage.setItem('apex-mov', m); } catch (e) {} rotulo(); $$('.aparece').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('ya'); }); __escenas.medir(); __escenas.prender(); leer(); introVideo.pausa(!andando); });
-  rotulo();
 
   /* ---- entradas ---- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('ya'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -23,14 +17,14 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && abierta) { abrir(false); donde.focus(); } });
   const claras = $$('.detalle,.proceso'), escP = $('[data-escena=porton]'), cubre = (el, y) => { const b = el.getBoundingClientRect(); return b.top <= y && b.bottom > y; };
   function ubicar() {
-    isla.classList.toggle('clara', claras.some(el => cubre(el, 38)) || (conMov() && cubre(escP, 38) && __escenas.de.porton.t > 1.62));
+    isla.classList.toggle('clara', claras.some(el => cubre(el, 38)) || (cubre(escP, 38) && __escenas.de.porton.t > 1.62));
     let s = null; for (const el of secciones) if (el.getBoundingClientRect().top <= innerHeight * .5) s = el;
     const nombre = s ? s.dataset.nombre : 'Menú'; if (nombre === ahora) return; ahora = nombre; texto.textContent = nombre;
     donde.setAttribute('aria-label', 'Menú. Estás en: ' + (nombre === 'Menú' ? 'Inicio' : nombre));
     enlaces.forEach(a => s && a.hash === '#' + s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
   window.alPintar = ubicar;
-  const ir = (el, foco) => { const y = Math.max(0, el.getBoundingClientRect().top + scrollY - (el.matches('.hero,#proyecto') ? 0 : el.matches('.explora,.panel') ? 84 : 10)); scrollTo({ top: y, behavior: conMov() && Math.abs(y - scrollY) < innerHeight * 2.6 ? 'smooth' : 'auto' }); if (foco) foco.focus({ preventScroll: true }); };
+  const ir = (el, foco) => { const y = Math.max(0, el.getBoundingClientRect().top + scrollY - (el.matches('.hero,#proyecto') ? 0 : el.matches('.explora,.panel') ? 84 : 10)); if (Math.abs(y - scrollY) < innerHeight * 2.6) deslizar(y); else scrollTo({ top: y, behavior: 'instant' }); if (foco) foco.focus({ preventScroll: true }); };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return; const d = $(a.hash); if (!d) return;
     e.preventDefault(); if (abierta) abrir(false);
@@ -46,8 +40,7 @@
   function avanzar() { p += (obj - p) * .14; if (Math.abs(obj - p) < .0008) p = obj; poner(); if (p !== obj) requestAnimationFrame(avanzar); else corre = false; }
   function leer() {
     ubicar(); const H = innerHeight, r = linea.getBoundingClientRect();
-    if (!conMov()) { p = obj = 1; poner(); }
-    else if (r.bottom > -H && r.top < 2 * H) { obj = chico.matches ? lim((H * .62 - r.top) / r.height) : lim((H * .82 - r.top) / (H * .55)); if (!corre) { corre = true; requestAnimationFrame(avanzar); } }
+    if (r.bottom > -H && r.top < 2 * H) { obj = chico.matches ? lim((H * .62 - r.top) / r.height) : lim((H * .82 - r.top) / (H * .55)); if (!corre) { corre = true; requestAnimationFrame(avanzar); } }
     const u = filas[0].parentElement.getBoundingClientRect();
     if (u.bottom > 0 && u.top < H) { let m = null, d0 = 1e9; filas.forEach(li => { const b = li.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - H * .5); if (d < d0) { d0 = d; m = li; } }); filas.forEach(li => li.classList.toggle('luz', li === m)); }
   }

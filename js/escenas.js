@@ -1,13 +1,22 @@
 /* Dos escenas que avanzan con el scroll: el logo se vuelve interfaz, y el recorrido de El Portón. Sin librerías. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const raiz = document.documentElement, quieta = () => raiz.dataset.mov === 'no';
+  const raiz = document.documentElement;
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), tramo = (t, a, b) => lim((t - a) / (b - a)), mezcla = (a, b, u) => a + (b - a) * u;
   const ida = u => 1 - Math.pow(1 - u, 3), vaiven = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const ver = (el, si) => el.classList.toggle('fuera', !si);
   let W = 0, H = 0, dpr = 1, movil = false, mxs = 0, mys = 0, mx = 0, my = 0;
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   const ESCENAS = {};
+
+  /* deslizamiento propio: el del navegador se apaga cuando el sistema tiene las animaciones quitadas. Si la persona toca o mueve la rueda, se suelta */
+  let viaje = 0;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { viaje++; }, { passive: true }));
+  window.deslizar = y => {
+    const a = scrollY, d = Math.min(y, raiz.scrollHeight - innerHeight) - a, dura = lim(320 + Math.abs(d) * .25, 320, 850), n = ++viaje; let t0 = 0;
+    const paso = t => { if (n !== viaje) return; t0 = t0 || t; const u = lim((t - t0) / dura); scrollTo({ top: a + d * vaiven(u), behavior: 'instant' }); if (u < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
 
   /* ================= 1. las letras se desarman y sus líneas forman catálogo, agenda y panel ================= */
   const lienzo = $('#trazo'), g = lienzo.getContext('2d'), N = 150;
@@ -104,12 +113,12 @@
   const metaDe = s => lim(-s.sec.getBoundingClientRect().top / H / .9, -1.3, s.e.fin);
   let corre = false, antes = 0;
   function medir() {
-    W = raiz.clientWidth; H = quieta() ? innerHeight : lista[0].el.clientHeight; movil = W <= 760 || W <= innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    lista.forEach(s => { s.sec.style.height = quieta() ? '' : Math.round(H * (s.e.fin * .9 + 1)) + 'px'; s.e.medir(); s.ult = -99; });
-    lista.forEach(s => { s.t = quieta() ? s.e.fin : metaDe(s); s.e.pintar(s.t); });
+    W = raiz.clientWidth; H = lista[0].el.clientHeight; movil = W <= 760 || W <= innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    lista.forEach(s => { s.sec.style.height = Math.round(H * (s.e.fin * .9 + 1)) + 'px'; s.e.medir(); s.ult = -99; });
+    lista.forEach(s => { s.t = metaDe(s); s.e.pintar(s.t); });
   }
   function cuadro(ahora) {
-    const vivas = lista.filter(s => s.activa); if (!vivas.length || quieta()) { corre = false; return; }
+    const vivas = lista.filter(s => s.activa); if (!vivas.length) { corre = false; return; }
     requestAnimationFrame(cuadro); const dt = Math.min(.05, (ahora - antes) / 1000 || .016); antes = ahora;
     mxs += (mx - mxs) * (1 - Math.exp(-dt * 6)); mys += (my - mys) * (1 - Math.exp(-dt * 6)); let algo = false;
     for (const s of vivas) {
@@ -118,11 +127,11 @@
     }
     if (algo && window.alPintar) window.alPintar();
   }
-  const prender = () => { if (!corre && !quieta() && lista.some(s => s.activa)) { corre = true; antes = performance.now(); requestAnimationFrame(cuadro); } };
+  const prender = () => { if (!corre && lista.some(s => s.activa)) { corre = true; antes = performance.now(); requestAnimationFrame(cuadro); } };
   lista.forEach(s => new IntersectionObserver(es => { s.activa = es[0].isIntersecting; prender(); }, { rootMargin: '30% 0px' }).observe(s.sec));
   let ancho = 0, alto = 0;
   addEventListener('resize', () => { if (raiz.clientWidth !== ancho || Math.abs(innerHeight - alto) > 120) { ancho = raiz.clientWidth; alto = innerHeight; medir(); } });
   ancho = raiz.clientWidth; alto = innerHeight; medir();
   document.fonts && document.fonts.ready.then(medir);
-  window.__escenas = { de, medir, prender };
+  window.__escenas = { de };
 })();

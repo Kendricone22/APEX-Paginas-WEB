@@ -1,7 +1,7 @@
 /* Explorador de soluciones: pestañas y tres demostraciones con datos ficticios. Nada se envía ni se guarda. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const conMov = () => document.documentElement.dataset.mov === 'si', chico = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
+  const chico = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
   const nodo = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
   const probo = tema => dispatchEvent(new CustomEvent('apex:tema', { detail: { tema, demo: true } }));
 
@@ -10,10 +10,10 @@
   function elegir(i, foco) {
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; paneles[k].hidden = k !== i; });
     if (foco) tabs[i].focus();
-    if (conMov()) paneles[i].animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    paneles[i].animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { elegir(i); if (chico.matches) { const y = paneles[i].getBoundingClientRect().top + scrollY - 78; scrollTo({ top: y, behavior: conMov() ? 'smooth' : 'auto' }); } });
+    t.addEventListener('click', () => { elegir(i); if (chico.matches) { const y = paneles[i].getBoundingClientRect().top + scrollY - 78; deslizar(y); } });
     t.addEventListener('keydown', e => { const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); elegir((n + tabs.length) % tabs.length, true); });
   });
   window.abrirDemo = k => elegir(tabs.findIndex(t => t.id === 'tab-' + k));
@@ -77,7 +77,7 @@
       const s = SERV[e.s], de = boton.getBoundingClientRect();
       ultima = { d: e.d, p, i: e.h, b: s.b, n: s.n, mia: true }; mias.push(ultima);
       pintarAgenda(ultima); avisar(`Nueva reserva: ${s.n}, ${horaL(ultima.i)}`, ultima); pintarPaso(4, true);
-      const meta = $('.cita.entra', agenda); if (!meta || !conMov() || chico.matches) return;
+      const meta = $('.cita.entra', agenda); if (!meta || chico.matches) return;
       const a = meta.getBoundingClientRect(), v = nodo('<div class="vuela"></div>'); document.body.append(v);           // la X del logo lleva la reserva a la agenda
       const x0 = de.left + de.width / 2 - 28, y0 = de.top + 10, x1 = a.left + a.width / 2 - 28, y1 = a.top + a.height / 2 - 22;
       v.animate([{ transform: `translate(${x0}px,${y0}px) scale(.7)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 60}px) scale(1.25)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(1)` }], { duration: 620, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => v.remove();

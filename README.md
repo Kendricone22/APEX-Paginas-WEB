@@ -13,7 +13,7 @@ Página de una sola pieza en HTML, CSS y JavaScript. No necesita instalación ni
 | `js/escenas.js` | El logo que se dibuja y la escena de El Portón |
 | `js/demos.js`, `js/areas.js` | Las demostraciones de cada área |
 | `js/panel.js` | El panel administrativo de ejemplo: la pantalla de inicio completa de una floristería inventada. Los productos, precios y nombres están en las primeras líneas |
-| `js/pagina.js` | Menú, proceso, botón de animaciones y el formulario que arma el mensaje de WhatsApp |
+| `js/pagina.js` | Menú, proceso y el formulario que arma el mensaje de WhatsApp |
 | `js/video.js` | El video de la portada. `arma.py` lo escribe dentro de `index.html`: después de cambiarlo hay que volver a ejecutar `arma.py` |
 | `video/` | Video de la portada en versión ligera y de alta (720p y 1080p), su primer cuadro y el logo completo |
 | `vercel.json` | Guarda los videos en el navegador del visitante, para que la segunda visita sea inmediata |
@@ -34,11 +34,13 @@ En la parte de arriba de `_fuente/arma.py`:
 - La pieza azul nunca va sola: siempre la X completa.
 - Sin rayas largas en los textos visibles.
 
+Las animaciones funcionan siempre: la página no mira la preferencia de movimiento del sistema ni tiene botón para pausarlas.
+
 ## El video de la portada
 
 Se arma en `apex-video-logo/blender/apex_v11.py`.
 
-- Arranca siempre, desde el comienzo, también si el sistema tiene las animaciones apagadas. El botón lo pausa solo durante esa visita.
+- Arranca siempre, desde el comienzo, también si el sistema tiene las animaciones apagadas.
 - Primero sale la versión ligera (unos 640 KB), que funciona con mala señal. Si la señal da, se baja la de alta y la reemplaza sin corte.
 - Cada versión está en varios formatos: AV1, HEVC (iPhone) y H.264 (cualquier equipo).
 - Si el iPhone está en ahorro de batería y bloquea el video, se muestra como imagen en movimiento o arranca al primer toque.

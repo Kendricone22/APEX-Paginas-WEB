@@ -153,7 +153,7 @@ VIDEOJS = open('js/video.js', encoding='utf-8').read().strip()
 LETRAS = 'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap'
 
 html = f'''<!DOCTYPE html>
-<html lang="es" data-mov="si">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -168,7 +168,6 @@ html = f'''<!DOCTYPE html>
 <meta property="og:description" content="{DESC}">
 <meta name="twitter:card" content="summary_large_image">
 {PUBLICA}<link rel="apple-touch-icon" href="img/icono.png">
-<script>(()=>{{let m;try{{m=localStorage.getItem('apex-mov')}}catch(e){{}}document.documentElement.dataset.mov=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'no':'si')}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="video/v11-inicio.webp" fetchpriority="high">
@@ -194,7 +193,6 @@ html = f'''<!DOCTYPE html>
     <div class="acciones"><a class="btn" href="#soluciones">Explorar soluciones</a><a class="btn sec" href="#proyecto">Ver un proyecto real</a></div>
     <p class="donde">Estamos en Cajicá y Chía.</p>
   </div>
-  <button class="mov" type="button"><svg class="pausa" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1L13 7L2.5 13Z"/></svg><span></span></button>
 </section>
 
 <section class="problemas" id="problemas" data-nombre="El problema">

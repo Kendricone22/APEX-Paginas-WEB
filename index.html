@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-mov="si">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -19,7 +19,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="img/icono.png">
-<script>(()=>{let m;try{m=localStorage.getItem('apex-mov')}catch(e){}document.documentElement.dataset.mov=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'no':'si')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="video/v11-inicio.webp" fetchpriority="high">
@@ -44,8 +43,8 @@
    3. Si el navegador bloquea la reproducción (ahorro de batería del iPhone), se muestra como imagen en movimiento y arranca al primer toque. */
 (() => {
   const v = document.getElementById('intro'), caja = v.parentElement, red = navigator.connection || {};
-  let ahora = v, pausa = false, aLaVista = true, imagen = null, intentos = 0, oculta = document.hidden;
-  const toca = () => !pausa && aLaVista && !document.hidden;
+  let ahora = v, aLaVista = true, imagen = null, intentos = 0, oculta = document.hidden;
+  const toca = () => aLaVista && !document.hidden;
   // Antes de arrancar junta 2 segundos de video, para que no se trabe con mala señal (Safari ya lo hace solo). Mientras tanto se ve el primer cuadro.
   const apple = /Apple/.test(navigator.vendor), nace = performance.now(); let empezo = false;
   const junto = () => empezo || apple || v.readyState > 3 || (v.buffered.length && v.buffered.end(0) > 2) || performance.now() - nace > 9000;
@@ -67,7 +66,6 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (oculta) { oculta = false; ahora.currentTime = 0; } sigue(); });
   addEventListener('pageshow', sigue); addEventListener('online', sigue); setInterval(() => { if (ahora.paused) sigue(); }, 2500);
   new IntersectionObserver(es => { aLaVista = es[es.length - 1].isIntersecting; if (aLaVista) sigue(); else ahora.pause(); }).observe(caja);
-  window.introVideo = { pausa(si) { pausa = si; if (si) ahora.pause(); else sigue(); } };
 
   /* ---- de ligera a alta ---- */
   const espera = ms => new Promise(r => setTimeout(r, ms)), una = (el, e) => new Promise(r => el.addEventListener(e, r, { once: true }));
@@ -106,7 +104,6 @@
     <div class="acciones"><a class="btn" href="#soluciones">Explorar soluciones</a><a class="btn sec" href="#proyecto">Ver un proyecto real</a></div>
     <p class="donde">Estamos en Cajicá y Chía.</p>
   </div>
-  <button class="mov" type="button"><svg class="pausa" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1L13 7L2.5 13Z"/></svg><span></span></button>
 </section>
 
 <section class="problemas" id="problemas" data-nombre="El problema">

@@ -4,7 +4,6 @@
 (() => {
   const d = document.querySelector('#demo-panel'); if (!d) return;
   const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
-  const conMov = () => document.documentElement.dataset.mov === 'si';
   const probo = () => dispatchEvent(new CustomEvent('apex:tema', { detail: { tema: 'panel', demo: true } }));
   const plata = n => '$' + Math.round(n).toLocaleString('es-CO'), dos = n => String(n).padStart(2, '0');
   const corto = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v % 1e6 ? 1 : 0).replace('.', ',') + ' M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + ' mil' : '$' + v;
@@ -45,7 +44,7 @@
   /* ---------- tarjetas ---------- */
   let sel = HOY; const kp = { v: $('[data-k=v]'), p: $('[data-k=p]'), t: $('[data-k=t]'), q: $('[data-k=q]') };
   function contar(el, hasta, f) {
-    const desde = +el.dataset.n || 0; el.dataset.n = hasta; if (!conMov() || desde === hasta) { el.textContent = f(hasta); return; }
+    const desde = +el.dataset.n || 0; el.dataset.n = hasta; if (desde === hasta) { el.textContent = f(hasta); return; }
     const t0 = performance.now(), yo = el._c = Symbol(); const paso = t => { if (el._c !== yo) return; const u = Math.min(1, Math.max(0, (t - t0) / 700)), s = 1 - (1 - u) ** 3; el.textContent = f(desde + (hasta - desde) * s); if (u < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso);
   }
   const TOTAL = () => { let t = 0; for (let k = PRIMERO; k <= HOY; k = mas(k, 1)) t += ventas(k); return t; }; let total = null;
@@ -87,7 +86,7 @@
     const an = (W - L - R) / Math.max(1, barras ? s.length : s.length - 1);
     o += '<line class="cursor" y1="' + T + '" y2="' + (H - B) + '"/><circle class="foco" r="6"/>' + s.map((p, i) => `<rect class="zona" data-i="${i}" x="${x(i) - an / 2}" y="${T}" width="${an}" height="${H - T}" ${n === 'hora' ? '' : 'role="button"'} tabindex="${s.length > 12 ? -1 : 0}" aria-label="${larga(n, p.k)}: ${plata(p.v)}, ${p.n} pedidos"/>`).join('');
     caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${t}">${o}</svg>`;
-    if (anima && conMov()) { const c = { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' }; $('.linea', caja)?.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], c); $('.area', caja)?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 450, fill: 'backwards' }); $$('.barra', caja).forEach((b, i) => b.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); }
+    if (anima) { const c = { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' }; $('.linea', caja)?.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], c); $('.area', caja)?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 450, fill: 'backwards' }); $$('.barra', caja).forEach((b, i) => b.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); }
     anima = true;
   }
   function decir(i) {
@@ -129,7 +128,7 @@
   let vez = 0; $('.pn-nuevo-pedido').addEventListener('click', () => {
     const p = [2, 0, 5, 1, 3, 4][vez % 6], x = { k: HOY, t: AHORA, c: ['Visitante de prueba', 'Mariana E.', 'Óscar D.', 'Laura Z.'][vez++ % 4], items: [{ p, n: 1 }], v: PROD[p][1], e: 0 };
     dia(HOY).unshift(x); total += x.v; sel = HOY; elegir(HOY); reciente = x; pedidos(); listas(); pila = []; g = 'dia'; anima = false; grafica(); timbre(); avisa(`Entró un pedido: ${PROD[p][0].toLowerCase()}, ${plata(x.v)}.`);
-    if (conMov()) campana.animate([{ rotate: '0deg' }, { rotate: '16deg' }, { rotate: '-13deg' }, { rotate: '8deg' }, { rotate: '0deg' }], { duration: 620 });
+    campana.animate([{ rotate: '0deg' }, { rotate: '16deg' }, { rotate: '-13deg' }, { rotate: '8deg' }, { rotate: '0deg' }], { duration: 620 });
   });
   campana.addEventListener('click', () => avisa(bad[0].hidden ? 'No hay pedidos nuevos.' : `Tienes ${bad[0].textContent} por atender. Toca su estado para avanzarlos.`));
   d.addEventListener('click', e => { const b = e.target.closest('[data-dice]'); if (b) { probo(); avisa(b.dataset.dice); } });
@@ -138,5 +137,5 @@
   /* ---------- primera vez que se ve: entra en cascada ---------- */
   const f = new Date(); $('.pn-larga').textContent = `${may(SEM[f.getDay()])}, ${f.getDate()} de ${MES[f.getMonth()]}`;
   let ancho = 0, listo = false;
-  new ResizeObserver(() => { const w = caja.clientWidth; if (!w || w === ancho) return; const antes = ancho; ancho = w; if (listo) { anima = false; grafica(); } else if (!antes) { listo = true; tarjetas(); pedidos(); listas(); grafica(); if (conMov()) { $$('.pn-kpi,.pn-tar').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })); } } }).observe(caja);
+  new ResizeObserver(() => { const w = caja.clientWidth; if (!w || w === ancho) return; const antes = ancho; ancho = w; if (listo) { anima = false; grafica(); } else if (!antes) { listo = true; tarjetas(); pedidos(); listas(); grafica(); { $$('.pn-kpi,.pn-tar').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })); } } }).observe(caja);
 })();
