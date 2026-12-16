@@ -8,7 +8,7 @@ Página de una sola pieza en HTML, CSS y JavaScript. No necesita instalación ni
 |---|---|
 | `index.html` | La página. Se genera sola: no editar a mano |
 | `_fuente/arma.py` | Todos los textos y datos. Se cambia aquí y se ejecuta `python _fuente/arma.py` |
-| `_fuente/logo.txt` | Los trazos del logo: A, P, E, X y la pieza azul |
+| `_fuente/logo.txt` | Los trazos del logo, ya enderezado: A, P, E, X y la pieza azul. Solo con líneas rectas (M y L): la escena que lo dibuja no lee curvas. La X también está copiada en `css/estilos.css`, `js/areas.js` y `js/demos.js` |
 | `css/estilos.css` | El diseño |
 | `js/escenas.js` | El logo que se dibuja y la escena de El Portón |
 | `js/demos.js`, `js/areas.js` | Las demostraciones de cada área |

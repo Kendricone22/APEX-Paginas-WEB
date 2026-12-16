@@ -29,11 +29,12 @@
     const ac = [0]; for (let i = 1; i < p.length; i++) ac.push(ac[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
     const L = ac[ac.length - 1], r = []; let j = 1;
     for (let i = 0; i < N; i++) { const d = L * i / N; while (ac[j] < d) j++; const u = (d - ac[j - 1]) / (ac[j] - ac[j - 1] || 1); r.push([mezcla(p[j - 1][0], p[j][0], u), mezcla(p[j - 1][1], p[j][1], u)]); }
+    for (let i = 0; i < p.length - 1; i++) { const z = p[(i || p.length - 1) - 1], q = p[i], w = p[i + 1], g1 = Math.atan2(q[1] - z[1], q[0] - z[0]), g2 = Math.atan2(w[1] - q[1], w[0] - q[0]); if (Math.cos(g1 - g2) < .94) r[Math.round(ac[i] / L * N) % N] = q.slice(); }          // las esquinas quedan en punta
     return r;
   }
   /* marcos de 500×340: 0 catálogo, 1 agenda, 2 panel. [marco, destino] para cada contorno de letra */
   const A = 500, B = 340;
-  const enCelda = p => p.map(([x, y]) => [250 + (x - 1397) * .178, 177 + (y - 195) * .178]);          // la X llega completa, con su pieza, a una casilla de la agenda
+  const enCelda = p => p.map(([x, y]) => [250 + (x - 1397) * .165, 177 + (y - 179.75) * .165]);          // la X llega completa, con su pieza, a una casilla de la agenda
   const DEST = [[[0, caja(0, 0, A, B)], [0, caja(184, 34, 132, 128)]], [[1, caja(0, 0, A, B)], [1, caja(0, 0, A, 58)]], [[2, caja(0, 0, A, B)]], [[1, enCelda(LETRAS[3][0])]], [[1, enCelda(LETRAS[4][0])]]];
   const EXTRA = [[0, caja(32, 34, 132, 128)], [0, caja(336, 34, 132, 128)], [0, caja(32, 190, 436, 50)], [0, caja(32, 262, 220, 46)],
     [1, [[0, 140], [A, 140]]], [1, [[0, 214], [A, 214]]], [1, [[100, 58], [100, B]]], [1, [[200, 58], [200, B]]], [1, [[300, 58], [300, B]]], [1, [[400, 58], [400, B]]],

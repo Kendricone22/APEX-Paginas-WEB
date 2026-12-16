@@ -147,7 +147,7 @@
       if (estela && t > T2) { vuelo(.05, .14); vuelo(.025, .3); } vuelo(0, 1);
       const sa = 1 - suave(t, 0, V.f * .4); if (sa > 0) for (const l of sobra) sello(l.sp, l.x, l.y - 40 * t, 1, sa);
       if (!previa && t < T1 && t > 0) { let q = null; for (const x of G) if (!x.clon && !x.col && x.ve <= t && (!q || x.ve > q.ve)) q = x; if (q) { g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(X(q.x + K.an * .7), X(q.y - K.al * .36), E(2), E(K.al * .72)); } }
-      if (la > .01) { const e = E(K.cel ? 44 : 74) / 484, px = K.cel ? X(6) : X(-M * .3) - E(86), py = X(luzY); g.globalAlpha = la; g.setTransform(e, 0, 0, e, px - 1155 * e, py - 195 * e); g.fillStyle = '#fff'; g.fill(XP[0]); g.fillStyle = '#1C6CFC'; g.fill(XP[1]); g.setTransform(1, 0, 0, 1, 0, 0); }
+      if (la > .01) { const e = E(K.cel ? 44 : 74) / 484, px = K.cel ? X(6) : X(-M * .3) - E(86), py = X(luzY); g.globalAlpha = la; g.setTransform(e, 0, 0, e, px - 1155 * e, py - 179.75 * e); g.fillStyle = '#fff'; g.fill(XP[0]); g.fillStyle = '#1C6CFC'; g.fill(XP[1]); g.setTransform(1, 0, 0, 1, 0, 0); }
       g.globalAlpha = 1; s.ult = ult;
     }
     const s = { P, demo: P.demo, G, pinta, T1, T2, T3, V, M, W, H, modo, ult: [], anchoL, altoL };

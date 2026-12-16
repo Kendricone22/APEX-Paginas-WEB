@@ -24,11 +24,11 @@ problemas = [('La agenda vive en una libreta o en el chat', 'Citas que se cruzan
 FILAS = ''.join(f'<li><a href="#soluciones" data-demo="{d}"><b>{a}</b><span>{b}</span><em>{c}</em></a></li>' for a, b, c, d in problemas)
 
 # la X completa del logo, con su pieza azul: es la única marca pequeña que se usa en la página (nunca la pieza sola)
-CAJA_X = '1155 30 484 330'
+CAJA_X = '1155 -4 484 367.5'
 X = lambda cls='': f'<svg class="equis {cls}" viewBox="{CAJA_X}" aria-hidden="true"><path fill="currentColor" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></svg>'
 def I(d, cx, cy, w):
     e = w / 484
-    return f'<svg viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36" pathLength="1"/><path d="{d}" pathLength="1"/><g transform="translate({cx - 1397 * e:.2f} {cy - 195 * e:.2f}) scale({e:.5f})"><path class="cx" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></g></svg>'
+    return f'<svg viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36" pathLength="1"/><path d="{d}" pathLength="1"/><g transform="translate({cx - 1397 * e:.2f} {cy - 179.75 * e:.2f}) scale({e:.5f})"><path class="cx" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></g></svg>'
 AREAS = {   # clave: (nombre, dibujo, dónde va la X y qué ancho tiene)
  'web': ('Páginas web', 'M1 9H53M6 15H24M6 20H20M6 25H24M6 31H48', (38.5, 20, 19)),
  'landing': ('Landing pages', 'M14 1V37M40 1V37M20 8H34M20 13H34', (27, 25.5, 20)),
@@ -39,7 +39,7 @@ AREAS = {   # clave: (nombre, dibujo, dónde va la X y qué ancho tiene)
  'dashboard': ('Dashboards', 'M6 32H48M9 32V24H15V32M19 32V17H25V32M29 32V21H35V32M39 32V19H45V32', (40.5, 10, 17)),
  'sistema': ('Sistemas completos', 'M5 5H17V13H5ZM37 5H49V13H37ZM5 25H17V33H5ZM37 25H49V33H37ZM17 9H37M17 29H37M11 13V25M43 13V25', (27, 19, 20)),
  'auto': ('Automatizaciones', 'M4 14H13V24H4ZM19 14H28V24H19ZM13 19H19M28 19H33', (43.3, 19, 17))}
-FAV = 'data:image/svg+xml,' + U.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="1097 -105 600 600"><rect x="1097" y="-105" width="600" height="600" rx="120" fill="#0B0E14"/><path fill="#fff" d="{trazos[3]}"/><path fill="#1C6CFC" d="{trazos[4]}"/></svg>')
+FAV = 'data:image/svg+xml,' + U.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="1097 -120.25 600 600"><rect x="1097" y="-120.25" width="600" height="600" rx="120" fill="#0B0E14"/><path fill="#fff" d="{trazos[3]}"/><path fill="#1C6CFC" d="{trazos[4]}"/></svg>')
 TABS = ''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{I(d, *z)}<span>{n}</span></button>' for i, (k, (n, d, z)) in enumerate(AREAS.items()))
 
 
