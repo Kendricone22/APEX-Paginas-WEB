@@ -213,11 +213,11 @@
     s.avisa = avisa; s.fin = fin; ahora = s; dibuja(); return fin;
   }
   const libera = () => { pend = null; $$('.por-armar').forEach(d => d.classList.remove('por-armar')); }, intenta = () => { if (pend && fija && gs) { const p = pend; pend = null; if (p.hidden) ponerTab(p.id.slice(6)); arma(p, null, true); } };
-  const espera = panel => { libera(); pend = panel; $('.demo', panel).classList.add('por-armar'); carga().then(intenta, libera); };
+  const espera = panel => { libera(); pend = panel; $('.demo', panel).classList.add('por-armar'); carga().then(intenta, libera); setTimeout(() => { if (pend === panel && !gs) libera(); }, 700); };          // con mala señal no se espera a la librería: la demostración aparece lista
 
   /* ---- cuándo ---- */
   window.armado = {
-    foto, arma, espera, fija: () => fija, termina: () => { if (ahora) ahora.tl.progress(1); }, y: () => Math.round(sec.getBoundingClientRect().top + scrollY + H * ESC * (MUELLE[1] + .02)),
+    foto, arma, espera, fija: () => fija, termina: () => { if (ahora) ahora.tl.progress(1); }, y: (baja = 0) => Math.round(sec.getBoundingClientRect().top + scrollY + H * ESC * (baja > 0 ? FIN : MUELLE[1] + .02) + Math.max(0, baja)),          // «baja»: cuánto más abajo del comienzo se quiere quedar
     arriba() { const y = armado.y(); if (scrollY > y) deslizar(y); },
     async listo() { while (!fija || pend || ahora) { if (ahora) await ahora.fin; else await new Promise(r => setTimeout(r, 120)); } } };
   new IntersectionObserver(es => { activa = es[es.length - 1].isIntersecting; if (activa && !corre) { corre = true; antes = performance.now(); requestAnimationFrame(cuadro); } }, { rootMargin: '10% 0px' }).observe(sec);

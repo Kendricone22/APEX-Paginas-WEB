@@ -97,14 +97,14 @@
     }
   }
   async function pasea(solo) {
-    const yo = ++turno; let k = null;
+    const yo = ++turno; let k = null; voz(false);
     try {
       for (;;) {
         const llega = !armado.fija(); await armado.listo(); await pausa(llega ? 500 : 120);
         for (; !solo && viva && yo === turno && !libre();) { ver(false); if (!cerca) await new Promise(r => { despierta = r; }); else await pausa(150); }
         if (!viva || yo !== turno) throw FIN;
         const a = abierta(), recien = !solo && (k === null || llega || a !== k);          // viene de la escena del scroll
-        if (!recien) { await usa(yo, a, solo); if (solo) return quitar(); if (!armado.fija()) { dejar(a); k = null; continue; } }
+        if (!recien) { await usa(yo, a, solo); if (solo) { if (viva && yo === turno) { ver(false); caja.style.minHeight = ''; voz(true); } return; } if (!armado.fija()) { dejar(a); k = null; continue; } }
         k = a; if (recien && a === 'pedidos') { llena(a); await usa(yo, a); if (!armado.fija()) { dejar(a); k = null; continue; } }
         if (!cambiable()) { ver(false); await pausa(1300); if (!viva || yo !== turno) throw FIN; if (armado.fija() && !cambiable()) { dejar(a); await pausa(600); } if (recien) k = null; continue; }
         if (!chico.matches) caja.style.minHeight = Math.max(parseFloat(caja.style.minHeight) || 0, caja.offsetHeight) + 'px';
@@ -115,16 +115,16 @@
   }
 
   /* ---- la persona manda ---- */
-  const avisos = $$('[role=status],[aria-live]', zona).map(el => [el, el.getAttribute('aria-live')]); avisos.forEach(([el]) => el.setAttribute('aria-live', 'off'));
-  function quitar() { if (!viva) return; viva = false; if (despierta) despierta(); ver(false); setTimeout(() => mano.remove(), 300); caja.style.minHeight = ''; avisos.forEach(([el, v]) => v ? el.setAttribute('aria-live', v) : el.removeAttribute('aria-live')); }
-  ['click', 'keydown', 'input'].forEach(e => zona.addEventListener(e, ev => { if (ev.isTrusted) quitar(); }, true));
+  const avisos = $$('[role=status],[aria-live]', zona).map(el => [el, el.getAttribute('aria-live')]); voz = si => avisos.forEach(([el, v]) => !si ? el.setAttribute('aria-live', 'off') : v ? el.setAttribute('aria-live', v) : el.removeAttribute('aria-live'));          // mientras lo usa el cursor, el lector de pantalla no lo lee
+  function quitar() { if (!viva) return; viva = false; if (despierta) despierta(); ver(false); setTimeout(() => mano.remove(), 300); caja.style.minHeight = ''; voz(true); }
+  ['click', 'keydown', 'input'].forEach(e => zona.addEventListener(e, ev => { if (ev.isTrusted && !(ev.target.closest && ev.target.closest('.hilo'))) quitar(); }, true));
   let rx = 0, ry = 0;
   zona.addEventListener('pointerdown', () => { espera = performance.now() + 2500; }, { passive: true });
   zona.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; const d = Math.hypot(e.screenX - rx, e.screenY - ry); rx = e.screenX; ry = e.screenY;
     if (d > 3 && e.target.closest('button,a,input')) { espera = performance.now() + 2500; ver(false); }
   }, { passive: true });
-  M.mira = () => { if (viva) pasea(true); };       // llegó por un enlace a un área concreta: se muestra esa y ya
+  M.mira = () => { if (viva) pasea(true); };       // eligió un caso o llegó por un enlace: se muestra esa demostración una vez y ya. Si elige otro caso sin haber tocado nada, se muestra la nueva
   new IntersectionObserver(es => { cerca = es[es.length - 1].isIntersecting; if (!cerca) ver(false); else if (despierta) { despierta(); despierta = null; } }).observe(zona);
   pasea(false);
 })();

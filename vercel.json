@@ -1,5 +1,21 @@
 {
+  "redirects": [
+    { "source": "/t", "destination": "/?utm_source=tarjeta", "permanent": false },
+    { "source": "/T", "destination": "/?utm_source=tarjeta", "permanent": false }
+  ],
+  "crons": [{ "path": "/api/latido", "schedule": "0 12 * * *" }],
   "headers": [
-    { "source": "/video/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    { "source": "/video/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(pulpa|niebla)/(video|img|fuentes)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    {
+      "source": "/panel(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https://*.supabase.co; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" }
+      ]
+    }
   ]
 }

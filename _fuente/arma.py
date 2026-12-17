@@ -4,24 +4,37 @@ import json, os, urllib.parse as U
 AQUI = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.dirname(AQUI))
 
 # ------------------------------------------------------------ datos que puedes cambiar
-WHATSAPP = '573214429097'          # formato internacional, sin + ni espacios
-SITIO = 'https://apex-paginas-web.vercel.app'   # dirección pública con https:// y sin / al final. Cambiarla si se compra un dominio
+WHATSAPP = '573336275678'          # formato internacional, sin + ni espacios
+SITIO = 'https://www.apexestudios.company'   # dirección pública con https:// y sin / al final. Es el dominio propio; sin www redirige aquí
 # ------------------------------------------------------------------------------------
 
 WA = f'https://wa.me/{WHATSAPP}?text='
-hola = WA + U.quote('Hola APEX. Quiero solicitar un diagnóstico para mi negocio.')
+hola = WA + U.quote('Hola APEX. Quiero conversar sobre una solución para mi negocio.')
 TITULO = 'APEX · Páginas web y sistemas a medida en Colombia'
-DESC = 'Diseñamos páginas web y sistemas a medida para organizar tu operación, atender mejor a tus clientes y facilitar tu trabajo.'
+DESC = 'Creamos páginas web y sistemas a medida para que tus clientes puedan pedir o reservar, y tú puedas organizar mejor tu negocio.'
 trazos = open(os.path.join(AQUI, 'logo.txt'), encoding='utf-8').read().split('\n')[:5]          # A, P, E, X y la pieza azul
 li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
 LOGO = '<svg viewBox="0 0 1631.25 359.5" fill="currentColor" fill-rule="evenodd" aria-hidden="true">' + ''.join(f'<path{" fill=#1C6CFC" if i == 4 else ""} d="{d}"/>' for i, d in enumerate(trazos)) + '</svg>'
 LOGO = LOGO.replace('fill=#1C6CFC', 'fill="#1C6CFC"')
 
-problemas = [('La agenda vive en una libreta o en el chat', 'Citas que se cruzan y clientes esperando respuesta.', 'Organizar citas', 'citas'),
-             ('Los pedidos se pierden entre conversaciones', 'Mensajes incompletos y preguntas repetidas.', 'Recibir pedidos', 'pedidos'),
-             ('La información está dispersa', 'Datos repartidos en cuadernos y hojas de cálculo.', 'Controlar la operación', 'operacion'),
-             ('Tus clientes no encuentran fácilmente lo que ofreces', 'Servicios, horarios o contacto difíciles de hallar.', 'Página web', 'web')]
-FILAS = ''.join(f'<li><a href="#soluciones" data-demo="{d}"><b>{a}</b><span>{b}</span><em>{c}</em></a></li>' for a, b, c, d in problemas)
+# ---- la entrada: qué necesita la persona y qué negocio tiene. Cada opción abre una demostración que ya existe
+# clave: (lo que necesita, el problema, demostración que abre, nombre técnico, qué se marca en el contacto)
+NECESIDADES = {
+ 'pedidos': ('Recibir pedidos completos', 'Llegan por partes al chat y toca preguntar lo que falta.', 'pedidos', 'Catálogo y pedidos', 'recibir pedidos'),
+ 'citas': ('Organizar citas', 'La agenda vive en una libreta o entre mensajes.', 'citas', 'Reservas y agenda', 'organizar citas'),
+ 'presentar': ('Presentar mis productos o servicios', 'Lo que ofreces, tu horario o tu contacto son difíciles de hallar.', 'web', 'Página web', 'presentar mis productos o servicios'),
+ 'inventario': ('Controlar inventario', 'Te enteras de que algo falta cuando ya lo pidieron.', 'operacion', 'Inventario', 'controlar el inventario'),
+ 'ventas': ('Entender las ventas', 'Para saber cómo va el mes hay que hacer cuentas a mano.', 'dashboard', 'Dashboard', 'entender mis ventas'),
+ 'conectar': ('Conectar la operación', 'Ventas, inventario y clientes están en lugares distintos.', 'sistema', 'Sistema completo', 'conectar las partes de mi negocio')}
+# clave: nombre, qué verá, cómo se dice en el mensaje, y por cada demostración qué se adaptaría. «mas» es un acceso adicional
+SECTORES = {
+ 'restaurantes': {'n': 'Restaurantes', 'v': 'Catálogo • Pedidos', 'tipo': 'un restaurante', 'demos': {'pedidos': 'Se adaptarían tu menú por categorías, las adiciones y la entrega a domicilio o para recoger.'}, 'mas': ['#proyecto', 'Ver El Portón']},
+ 'belleza': {'n': 'Peluquerías y spas', 'v': 'Reservas • Agenda', 'tipo': 'una peluquería o spa', 'demos': {'citas': 'Se adaptarían tus servicios, cuánto dura cada uno y quién atiende.'}},
+ 'comercio': {'n': 'Comercio', 'v': 'Catálogo • Inventario', 'tipo': 'un comercio', 'demos': {'pedidos': 'Se adaptarían tus productos, sus tallas o colores y la forma de entrega.', 'operacion': 'Se adaptarían tus productos, el mínimo de cada uno y quién puede mover existencias.'}},
+ 'mascotas': {'n': 'Mascotas', 'v': 'Reservas', 'tipo': 'un negocio de mascotas', 'demos': {'citas': 'La reserva funciona igual. Se adaptarían los datos de la mascota, su tamaño y la duración de cada servicio.', 'sistema': 'Este ejemplo ya es de una tienda de mascotas. Se adaptarían tus productos y el historial de cada mascota.'}},
+ 'gimnasios': {'n': 'Gimnasios y academias', 'v': 'Reserva de horarios • Recordatorios', 'tipo': 'un gimnasio o academia', 'demos': {'citas': 'Aquí se prueba la reserva de un horario. Se adaptarían los cupos por clase, los planes y la asistencia.', 'auto': 'Toca «Un cobro» para ver el recordatorio de pago. Se adaptarían las fechas y los valores de cada plan.'}}}
+FILAS = ''.join(f'<li><a href="#soluciones" data-necesidad="{k}" data-demo="{d}"><b>{t}</b><span>{p}</span><em>{e}</em></a></li>' for k, (t, p, d, e, _) in NECESIDADES.items())
+NEGOCIOS = ''.join(f'<li><a href="#soluciones" data-sector="{k}" data-demo="{next(iter(x["demos"]))}"><b>{x["n"]}</b><span>{x["v"]}</span></a></li>' for k, x in SECTORES.items()) + '<li><a href="#contacto" data-sector="otro"><b>Otro negocio</b><span>Cuéntanos cómo funciona y vemos qué necesita</span></a></li>'
 
 # la X completa del logo, con su pieza azul: es la única marca pequeña que se usa en la página (nunca la pieza sola)
 CAJA_X = '1155 -4 484 367.5'
@@ -29,26 +42,26 @@ X = lambda cls='': f'<svg class="equis {cls}" viewBox="{CAJA_X}" aria-hidden="tr
 def I(d, cx, cy, w):
     e = w / 484
     return f'<svg viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36" pathLength="1"/><path d="{d}" pathLength="1"/><g transform="translate({cx - 1397 * e:.2f} {cy - 179.75 * e:.2f}) scale({e:.5f})"><path class="cx" d="{trazos[3]}"/><path class="pz" d="{trazos[4]}"/></g></svg>'
-AREAS = {   # clave: (nombre, dibujo, dónde va la X y qué ancho tiene)
- 'web': ('Páginas web', 'M1 9H53M6 15H24M6 20H20M6 25H24M6 31H48', (38.5, 20, 19)),
- 'landing': ('Landing pages', 'M14 1V37M40 1V37M20 8H34M20 13H34', (27, 25.5, 20)),
- 'pedidos': ('Catálogos y pedidos', 'M6 6H17V19H6ZM20 6H31V19H20ZM6 25H48V32H6Z', (42.3, 12.5, 17)),
- 'citas': ('Reservas y citas', 'M1 9H53M17 9V37M37 9V37M1 22H53', (27, 29.4, 17)),
- 'operacion': ('Inventarios', 'M6 8H30M6 15H26M6 22H30M6 29H22M37 7H48M37 31H48', (42, 19, 18)),
- 'panel': ('Paneles administrativos', 'M22 1V37M27 9H48M27 18H43M27 27H47M6 21H16M6 28H16', (11.5, 10.5, 16)),
- 'dashboard': ('Dashboards', 'M6 32H48M9 32V24H15V32M19 32V17H25V32M29 32V21H35V32M39 32V19H45V32', (40.5, 10, 17)),
- 'sistema': ('Sistemas completos', 'M5 5H17V13H5ZM37 5H49V13H37ZM5 25H17V33H5ZM37 25H49V33H37ZM17 9H37M17 29H37M11 13V25M43 13V25', (27, 19, 20)),
- 'auto': ('Automatizaciones', 'M4 14H13V24H4ZM19 14H28V24H19ZM13 19H19M28 19H33', (43.3, 19, 17))}
+AREAS = {   # clave: (lo que la persona quiere, nombre técnico, dibujo, dónde va la X y qué ancho tiene)
+ 'web': ('Presentar mi negocio', 'Página web', 'M1 9H53M6 15H24M6 20H20M6 25H24M6 31H48', (38.5, 20, 19)),
+ 'landing': ('Promocionar un producto o servicio', 'Landing page', 'M14 1V37M40 1V37M20 8H34M20 13H34', (27, 25.5, 20)),
+ 'pedidos': ('Recibir pedidos completos', 'Catálogo y pedidos', 'M6 6H17V19H6ZM20 6H31V19H20ZM6 25H48V32H6Z', (42.3, 12.5, 17)),
+ 'citas': ('Organizar citas', 'Reservas y agenda', 'M1 9H53M17 9V37M37 9V37M1 22H53', (27, 29.4, 17)),
+ 'operacion': ('Controlar inventario', 'Inventario', 'M6 8H30M6 15H26M6 22H30M6 29H22M37 7H48M37 31H48', (42, 19, 18)),
+ 'panel': ('Administrar desde un solo lugar', 'Panel administrativo', 'M22 1V37M27 9H48M27 18H43M27 27H47M6 21H16M6 28H16', (11.5, 10.5, 16)),
+ 'dashboard': ('Entender mis ventas', 'Dashboard', 'M6 32H48M9 32V24H15V32M19 32V17H25V32M29 32V21H35V32M39 32V19H45V32', (40.5, 10, 17)),
+ 'sistema': ('Conectar las partes de mi negocio', 'Sistema completo', 'M5 5H17V13H5ZM37 5H49V13H37ZM5 25H17V33H5ZM37 25H49V33H37ZM17 9H37M17 29H37M11 13V25M43 13V25', (27, 19, 20)),
+ 'auto': ('Dejar de repetir tareas', 'Automatización', 'M4 14H13V24H4ZM19 14H28V24H19ZM13 19H19M28 19H33', (43.3, 19, 17))}
 FAV = 'data:image/svg+xml,' + U.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="1097 -120.25 600 600"><rect x="1097" y="-120.25" width="600" height="600" rx="120" fill="#0B0E14"/><path fill="#fff" d="{trazos[3]}"/><path fill="#1C6CFC" d="{trazos[4]}"/></svg>')
-TABS = ''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{I(d, *z)}<span>{n}</span></button>' for i, (k, (n, d, z)) in enumerate(AREAS.items()))
+TABS = ''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{I(d, *z)}<span>{n}</span><small>{te}</small></button>' for i, (k, (n, te, d, z)) in enumerate(AREAS.items()))
 
 
-def area(k, t, p, sirve, inc, demo, tipo, nota):
-    """Una ficha del explorador: qué es, la demostración y qué puede incluir."""
+def area(k, t, p, prueba, pasa, recibe, adapta, demo, tipo):
+    """Una ficha del explorador: qué logra, qué probar, qué sucede, qué recibe el negocio y qué se puede adaptar."""
     return f'''<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}"{"" if k == "web" else " hidden"}>
       <div class="dice"><h3>{t}</h3><p>{p}</p></div>
-      <div class="demo" id="demo-{k}"><div class="demo-cab"><span class="sello">{tipo}</span><span class="nota-demo">{nota}</span></div>{demo}</div>
-      <div class="pie-area"><div><h4>Te sirve si</h4><p>{sirve}</p></div><div><h4>Puede incluir</h4><ul>{li(inc)}</ul></div><a class="btn" href="#contacto" data-tema="{k}">Quiero algo así</a></div>
+      <div class="demo" id="demo-{k}"><div class="demo-cab"><span class="sello">{tipo}</span><span class="nota-demo">{prueba}</span></div>{demo}</div>
+      <div class="pie-area"><div><h4>Qué pasa al usarla</h4><p>{pasa}</p></div><div><h4>Qué recibe tu negocio</h4><p>{recibe}</p></div><div><h4>Qué se puede adaptar</h4><ul>{li(adapta)}</ul></div><a class="btn" href="#contacto" data-tema="{k}">Quiero algo así</a></div>
     </div>'''
 
 
@@ -103,19 +116,17 @@ D_SIS = f'''<div class="lados sis"><section class="lado cliente s-ventas" aria-l
         <div class="modulos">{"".join(f'<section class="modulo" data-m="{k}"><h4>{n}</h4><strong></strong><small></small></section>' for k, n in (("inventario", "Inventario"), ("caja", "Caja"), ("clientes", "Clientes"), ("reportes", "Reportes")))}</div></div>'''
 D_AUTO = f'''<div class="lados"><section class="lado negocio solo" aria-label="Flujo automático"><div class="filtros" role="group" aria-label="Caso">{bot("data-caso", [("cita", "Una cita"), ("pedido", "Un pedido"), ("pago", "Un cobro")])}</div><ol class="flujo"></ol><div class="a-pie"><button type="button" class="btn a-ir">Probar el flujo</button><p class="a-fin" role="status"></p></div></section></div>'''
 PANELES = '\n    '.join([
- area('web', 'Tu negocio, bien presentado en internet.', 'Un sitio con varias páginas para que te encuentren, entiendan qué haces y sepan cómo contactarte.', 'Te buscan y no encuentran tus servicios, tu horario o tu contacto.', ['Inicio, servicios y contacto', 'Adaptada a celular', 'Formulario y WhatsApp', 'SEO técnico básico'], D_WEB, 'Carpintería', 'Navega el sitio y cámbialo a celular.'),
- area('landing', 'Una página con un solo objetivo.', 'Se enfoca en una oferta, un evento o un servicio y lleva a una única acción.', 'Vas a lanzar algo o a llevar gente desde tus redes y quieres que se registre.', ['Mensaje y oferta claros', 'Registro o botón a WhatsApp', 'Lista de interesados', 'Medición de visitas'], D_LANDING, 'Taller de cerámica', 'Cada cupo le llega al negocio al instante.'),
- area('pedidos', 'El pedido llega completo, en un solo mensaje.', 'Tu cliente ve lo que vendes, escoge las opciones y arma su pedido sin preguntarte nada.', 'Los pedidos te llegan por partes y respondes lo mismo todo el día.', ['Catálogo por categorías', 'Opciones por producto', 'Carrito de compra', 'Pedido por WhatsApp'], D_PEDIDOS, 'Panadería', 'Arma un pedido y mira cómo le llega al negocio.'),
- area('citas', 'Tu cliente reserva. Tu agenda se llena sola.', 'Cada persona ve solo las horas libres y elige la suya. Tú la ves en la agenda al momento.', 'Anotas citas en una libreta o las cuadras por chat, una por una.', ['Servicios y duración', 'Horarios por profesional', 'Confirmación de la reserva', 'Historial de clientes'], D_CITAS, 'Peluquería', 'Cada reserva entra directo a la agenda.'),
- area('operacion', 'Sabes qué hay y qué se está acabando.', 'Registras una venta y la existencia baja. Cuando algo llega al mínimo, el sistema te avisa.', 'Cuentas a mano o te enteras de que falta algo cuando ya lo pidieron.', ['Productos y existencias', 'Aviso de mínimo', 'Ventas y entradas', 'Proveedores'], D_INV, 'Papelería', 'Suma y resta existencias.'),
- area('panel', 'Administras todo desde un solo lugar.', 'Al entrar ves las ventas del día, los pedidos, lo más vendido y lo último que pasó. Lo manejas tú, sin depender de un técnico.', 'Cada cambio te toca pedirlo o hacerlo en varios sitios distintos.', ['Usuarios y permisos', 'Estados de pedidos', 'Contenido editable', 'Búsqueda y filtros'], D_PANEL, 'Floristería', 'Recibe un pedido o toca la gráfica.'),
- area('dashboard', 'Tus números, claros de un vistazo.', 'Las ventas y los resultados se actualizan solos y los filtras por fecha o por canal.', 'Armas el reporte a mano cada mes o decides sin ver los datos.', ['Indicadores clave', 'Filtros por fecha y canal', 'Gráficas y tablas', 'Descarga de reportes'], D_DASH, 'Cafetería', 'Filtra las ventas por fecha y por canal.'),
- area('sistema', 'Una venta mueve todo tu negocio.', 'Ventas, inventario, caja, clientes y reportes comparten la misma información.', 'Usas varios programas o cuadernos y los datos nunca coinciden.', ['Módulos según tu operación', 'Roles por persona', 'Base de datos propia', 'Capacitación y soporte según el contrato'], D_SIS, 'Tienda de mascotas', 'Registra una venta y mira los módulos.'),
- area('auto', 'Lo repetitivo se hace solo.', 'Conectamos tus herramientas para que los avisos, registros y recordatorios salgan sin que nadie los copie.', 'Copias los mismos datos de un programa a otro o escribes el mismo mensaje cada día.', ['Avisos automáticos', 'Recordatorios', 'Conexión entre programas', 'Tareas programadas'], D_AUTO, 'Flujo automático', 'Cada paso ocurre sin que nadie lo haga a mano.')])
+ area('web', 'Tu negocio, bien presentado en internet.', 'Un sitio con varias páginas que explica qué haces, muestra lo que ofreces y dice cómo contactarte.', 'Entra a Servicios y después pásalo a celular.', 'Cada página responde una duda: qué haces, qué ofreces, cuándo atiendes y cómo llegar.', 'Un lugar propio para enviar a tus clientes, con tu información al día.', ['Páginas y textos', 'Fotos de tu trabajo', 'Formulario o WhatsApp', 'SEO técnico básico'], D_WEB, 'Carpintería'),
+ area('landing', 'Una página con un solo objetivo.', 'Presenta una oferta, un evento o un servicio y lleva a una única acción.', 'Elige un horario y reserva un cupo.', 'La persona elige, confirma y ve que su cupo quedó separado.', 'Cada registro con el horario elegido, en una lista para confirmar.', ['Mensaje y oferta', 'Datos que pide el registro', 'Botón a WhatsApp', 'Medición de visitas'], D_LANDING, 'Taller de cerámica'),
+ area('pedidos', 'El pedido llega completo, en un solo mensaje.', 'Tu cliente ve lo que vendes, escoge las opciones y arma su pedido.', 'Agrega un producto y mira el mensaje que le llega al negocio.', 'El pedido va sumando productos, opciones y cantidades a medida que se escogen.', 'Un mensaje con los productos y la forma de entrega, listo para preparar.', ['Categorías y productos', 'Opciones y adiciones', 'Domicilio o para recoger', 'Pedido por WhatsApp'], D_PEDIDOS, 'Panadería'),
+ area('citas', 'Tu cliente reserva. La cita aparece en tu agenda.', 'Cada persona ve solo las horas libres y elige la suya.', 'Reserva una hora y mírala entrar en la agenda.', 'La hora elegida queda ocupada y deja de ofrecerse. Si se cancela, vuelve a estar libre.', 'La agenda del día por profesional, con el servicio y la hora.', ['Servicios y duración', 'Horarios por profesional', 'Datos que pides al reservar', 'Confirmación de la reserva'], D_CITAS, 'Peluquería'),
+ area('operacion', 'Sabes qué hay y qué se está acabando.', 'Registras una venta y la existencia baja. Lo que llega a su mínimo queda marcado.', 'Resta unidades hasta que un producto quede por agotarse.', 'El nivel cambia al instante y el producto se marca al llegar a su mínimo.', 'La lista de lo que hay y un filtro con lo que toca pedir.', ['Productos y variantes', 'Mínimo de cada uno', 'Ventas y entradas', 'Proveedores'], D_INV, 'Papelería'),
+ area('panel', 'Administras todo desde un solo lugar.', 'Las ventas del día, los pedidos, lo más vendido y lo último que pasó, en la misma pantalla.', 'Recibe un pedido o toca la gráfica.', 'Al entrar un pedido cambian las ventas del día y la lista de pedidos.', 'El estado del negocio y los controles del día a día, para que los manejes tú.', ['Usuarios y permisos', 'Estados de pedidos', 'Contenido que puedes editar', 'Búsqueda y filtros'], D_PANEL, 'Floristería'),
+ area('dashboard', 'Tus números, claros de un vistazo.', 'Las ventas registradas se suman y se comparan por fecha y por canal.', 'Cambia entre semana, mes y año, y compara el local con las ventas en línea.', 'La gráfica y los totales se recalculan con cada filtro.', 'El total, el promedio y el mejor resultado de cada periodo.', ['Indicadores que te importan', 'Canales o sedes', 'Gráficas y tablas', 'Descarga de reportes'], D_DASH, 'Cafetería'),
+ area('sistema', 'Una venta mueve todo tu negocio.', 'Ventas, inventario, caja, clientes y reportes comparten la misma información.', 'Registra una venta y mira cambiar los cuatro módulos.', 'Una sola venta descuenta el producto, suma en caja y actualiza el historial y el reporte.', 'Los mismos datos en todas las áreas, sin copiarlos de un lado a otro.', ['Módulos según tu operación', 'Permisos por persona', 'Reportes', 'Capacitación y soporte según el contrato'], D_SIS, 'Tienda de mascotas'),
+ area('auto', 'Lo repetitivo se hace solo.', 'Avisos, registros y recordatorios salen sin que nadie los copie.', 'Escoge un caso y prueba el flujo.', 'Cada paso se activa cuando termina el anterior.', 'La tarea terminada y el registro de lo que quedó hecho.', ['Qué inicia el flujo', 'Mensajes y tiempos', 'Programas que ya usas', 'Quién recibe los avisos'], D_AUTO, 'Flujo automático')])
 
 
-sect = [('Restaurantes', 'Menú digital, pedidos y domicilios'), ('Peluquerías y spas', 'Agenda, clientes, profesionales y comisiones'), ('Negocios de mascotas', 'Reservas, fichas de cada mascota y ocupación'),
-        ('Gimnasios y academias', 'Alumnos, mensualidades, horarios y asistencia'), ('Comercio', 'Catálogo, pedidos e inventario')]
 pasos = [('Diagnóstico', 'Entendemos el negocio, su operación y la necesidad.'), ('Propuesta', 'Definimos alcance, entregables, inversión y calendario estimado.'), ('Desarrollo', 'Construimos la solución y compartimos avances según lo acordado.'),
          ('Validación', 'Revisamos funcionamiento, pruebas y ajustes incluidos.'), ('Entrega', 'Ponemos en funcionamiento la solución y entregamos los recursos acordados.'), ('Acompañamiento', 'Mantenimiento o soporte cuando esté contemplado en el contrato.')]
 faq = [('¿Cuánto cuesta desarrollar una página o un sistema?', 'Depende del alcance, las funcionalidades y las integraciones. Después de entender la necesidad, presentamos una propuesta con la inversión correspondiente.'),
@@ -125,8 +136,8 @@ faq = [('¿Cuánto cuesta desarrollar una página o un sistema?', 'Depende del a
        ('¿Trabajan con negocios que no tienen experiencia tecnológica?', 'Sí. El diagnóstico explica las alternativas en términos de cómo funciona tu negocio.'),
        ('¿También ofrecen marketing o publicidad?', 'No. APEX se enfoca en desarrollo web y sistemas empresariales.'),
        ('¿Cómo comenzamos?', 'Cuéntanos qué hace tu negocio y qué necesitas mejorar. Evaluaremos la solución y los siguientes pasos.')]
-tipos = [('Restaurante', 'un restaurante'), ('Peluquería o spa', 'una peluquería o spa'), ('Mascotas', 'un negocio de mascotas'), ('Gimnasio o academia', 'un gimnasio o academia'), ('Comercio', 'un comercio'), ('Otro', 'un negocio')]
-metas = [('Organizar citas', 'organizar citas'), ('Recibir pedidos', 'recibir pedidos'), ('Controlar inventario', 'controlar el inventario'), ('Que me encuentren en internet', 'que me encuentren en internet'), ('Administrar todo en un lugar', 'administrar todo en un solo lugar'), ('Ver mis números', 'ver mis números claros'), ('Ordenar mis clientes', 'ordenar la información de mis clientes'), ('Dejar tareas manuales', 'dejar de hacer tareas manuales')]
+tipos = [('Restaurante', 'un restaurante'), ('Peluquería o spa', 'una peluquería o spa'), ('Comercio', 'un comercio'), ('Mascotas', 'un negocio de mascotas'), ('Gimnasio o academia', 'un gimnasio o academia'), ('Otro', 'un negocio')]
+metas = [('Recibir pedidos', 'recibir pedidos'), ('Organizar citas', 'organizar citas'), ('Presentar lo que ofrezco', 'presentar mis productos o servicios'), ('Promocionar algo', 'promocionar un producto o servicio'), ('Controlar inventario', 'controlar el inventario'), ('Entender mis ventas', 'entender mis ventas'), ('Administrar desde un lugar', 'administrar todo desde un solo lugar'), ('Conectar mi operación', 'conectar las partes de mi negocio'), ('Dejar de repetir tareas', 'dejar de repetir tareas')]
 chip = lambda t, n, v, l: f'<label><input type="{t}" name="{n}" value="{v}"><span>{l}</span></label>'
 ruta = [('porton-catalogo', '.14', 'Encontrar productos', 'El menú está por categorías y cada plato muestra qué trae.', 'Catálogo de hamburguesas de El Portón, cada una con su botón Personalizar'),
         ('porton-producto', '.08', 'Personalizar', 'Se elige la carne, las adiciones y si va en combo.', 'Ficha de la Cheese Bacon con opciones de carne y adiciones'),
@@ -137,6 +148,18 @@ caso = '<div class="caso"{}><span class="sello real">Proyecto real</span><h3>El 
 campo = lambda i, a, b, t: f'<div class="campo c{i}{"" if i == 1 else " fuera"}"><div class="palabra" aria-hidden="true"><span>{a}</span><span>{b}</span></div>{caso.format("" if i == 1 else " aria-hidden=" + chr(34) + "true" + chr(34))}<p class="hace">{t}</p></div>'
 TEL = ''.join(f'<img src="img/porton-{n}.webp" width="640" height="1386" loading="lazy" decoding="async" alt="">' for n in ('inicio', 'catalogo', 'producto', 'carrito'))
 
+# ---- experiencias para explorar: se abren de verdad en /pulpa/ y /niebla/
+EXPERIENCIAS = [
+ {'k': 'pulpa', 'n': 'Pulpa', 's': 'Productos y sabores', 't': 'Cada sabor se ve, se gira y se escoge, en vez de leerse en una lista.', 'alt': 'La experiencia Pulpa: una rueda de paletas de fruta que cambia de sabor y de color',
+  'd': [('Para qué sirve', 'Mostrar productos con variantes: sabores, colores, tamaños o presentaciones.'), ('Qué puedes hacer', 'Gira la rueda, cambia de sabor, muerde una paleta y arma una caja de seis.'), ('Qué construyó APEX', 'El diseño, la rueda de productos, el movimiento y la caja.'), ('Qué se adaptaría', 'Tus productos, tus variantes y el paso final: un pedido, una cotización o un mensaje.')], 'a': 'Explorar Pulpa', 'b': 'Quiero presentar mis productos así'},
+ {'k': 'niebla', 'n': 'Niebla', 's': 'Alojamiento y experiencia', 't': 'La persona recorre el lugar y siente su ambiente antes de hacer una consulta.', 'alt': 'La experiencia Niebla: un domo entre las nubes que se recorre de la noche al amanecer',
+  'd': [('Para qué sirve', 'Dar a conocer un alojamiento, un restaurante o un espacio por su ambiente.'), ('Qué puedes hacer', 'Despeja la niebla, entra al domo, mira el amanecer y elige una noche.'), ('Qué construyó APEX', 'El diseño, el recorrido, la niebla que responde al cursor o al dedo y el calendario.'), ('Qué se adaptaría', 'Las imágenes de tu lugar, las paradas del recorrido y el canal para consultar.')], 'a': 'Explorar Niebla', 'b': 'Quiero una experiencia para mi negocio'}]
+EXPS = ''.join(f'''<article class="exp {x['k']}" id="exp-{x['k']}"><a class="exp-media" href="{x['k']}/" aria-label="{x['a']}"><video data-src="video/exp-{x['k']}-v1.mp4" poster="img/exp-{x['k']}.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img src="img/exp-{x['k']}.webp" width="960" height="540" loading="lazy" decoding="async" alt="{x['alt']}"></a>
+    <div class="exp-dice"><span class="sello">Experiencia de APEX</span><h3>{x['n']} <span><i>· </i>{x['s']}</span></h3><p class="exp-t">{x['t']}</p><dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in x['d'])}</dl><div class="acciones"><a class="btn" href="{x['k']}/">{x['a']}</a><a class="btn sec" href="#contacto" data-tema="{x['k']}">{x['b']}</a></div></div></article>''' for x in EXPERIENCIAS)
+COMPROMISOS = [('Alcance definido antes de comenzar', 'Sabes qué incluye y qué no incluye el proyecto antes de aprobarlo.'), ('Entregables acordados', 'La propuesta dice qué se entrega y para qué sirve cada cosa.'), ('Revisión del funcionamiento', 'Antes de entregar se prueba que lo acordado funcione.'),
+               ('Recursos y accesos según lo pactado', 'Recibes los accesos y archivos que quedaron acordados.'), ('Soporte cuando esté incluido', 'Si tu contrato lo contempla, dice qué cubre y por cuánto tiempo.')]
+CASO = json.dumps({'necesidades': {k: {'t': t, 'demo': d, 'meta': m} for k, (t, _, d, _, m) in NECESIDADES.items()}, 'sectores': SECTORES, 'areas': {k: v[1] for k, v in AREAS.items()}}, ensure_ascii=False)
+
 # lo que solo se puede escribir cuando la página tiene dirección pública
 PUBLICA = f'''<link rel="canonical" href="{SITIO}/">
 <meta property="og:url" content="{SITIO}/">
@@ -144,7 +167,17 @@ PUBLICA = f'''<link rel="canonical" href="{SITIO}/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 ''' if SITIO else ''
-EMPRESA = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'APEX', 'description': DESC, 'telephone': '+' + WHATSAPP, 'areaServed': {'@type': 'Country', 'name': 'Colombia'},
+# Redes de APEX: nombre, dirección pública e ícono (24 × 24). Salen en el pie de la página y en los datos para buscadores
+REDES = [
+    ('Instagram', 'https://www.instagram.com/apex.studios27',
+     'M7.300000000000001 0.4H16.700000000000003A6.9 6.9 0 0 1 23.6 7.300000000000001V16.700000000000003A6.9 6.9 0 0 1 16.700000000000003 23.6H7.300000000000001A6.9 6.9 0 0 1 0.4 16.700000000000003V7.300000000000001A6.9 6.9 0 0 1 7.300000000000001 0.4ZM7.4 2.6A4.8 4.8 0 0 0 2.6 7.4V16.599999999999998A4.8 4.8 0 0 0 7.4 21.4H16.599999999999998A4.8 4.8 0 0 0 21.4 16.599999999999998V7.4A4.8 4.8 0 0 0 16.599999999999998 2.6ZM6.1 12A5.9 5.9 0 0 1 17.9 12A5.9 5.9 0 0 1 6.1 12ZM8.25 12A3.75 3.75 0 0 0 15.75 12A3.75 3.75 0 0 0 8.25 12ZM16.650000000000002 5.9A1.45 1.45 0 0 1 19.55 5.9A1.45 1.45 0 0 1 16.650000000000002 5.9Z'),
+    ('TikTok', 'https://www.tiktok.com/@apex.studios27',
+     'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'),
+    ('Facebook', 'https://www.facebook.com/profile.php?id=61597562344697',
+     'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'),
+]
+REDES_HTML = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{d}"/></svg>{n}</a>' for n, u, d in REDES)
+EMPRESA = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'APEX', 'description': DESC, 'telephone': '+' + WHATSAPP, 'sameAs': [u for _, u, _ in REDES], 'areaServed': {'@type': 'Country', 'name': 'Colombia'},
            'address': {'@type': 'PostalAddress', 'addressCountry': 'CO'}, **({'url': SITIO + '/', 'image': SITIO + '/img/compartir.jpg'} if SITIO else {})}
 # en pantallas grandes se usa la versión de 1080p, cuando existe
 # Video de la portada: la versión ligera va en el HTML para que arranque sola; js/video.js pone la de alta si la señal da
@@ -176,11 +209,11 @@ html = f'''<!DOCTYPE html>
 <script type="application/ld+json">{json.dumps(EMPRESA, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="saltar" href="#soluciones">Ir a las soluciones</a>
+<a class="saltar" href="#elige">Ir a las soluciones</a>
 <header class="isla">
   <a class="isla-marca" href="#inicio" aria-label="APEX, ir al inicio">{LOGO}</a>
   <button class="isla-donde" type="button" aria-expanded="false" aria-controls="menu"><span>Menú</span><i aria-hidden="true"></i></button>
-  <nav class="isla-links" id="menu" aria-label="Secciones"><a href="#soluciones">Soluciones</a><a href="#proyecto">Proyecto</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a class="ir" href="#contacto">Hablemos</a></nav>
+  <nav class="isla-links" id="menu" aria-label="Secciones"><a href="#soluciones">Soluciones</a><a href="#proyecto">Proyecto</a><a href="#experiencias">Experiencias</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a class="ir" href="#contacto">Hablemos</a></nav>
 </header>
 
 <main>
@@ -189,14 +222,17 @@ html = f'''<!DOCTYPE html>
   <script>{VIDEOJS}</script>
   <div class="texto">
     <h1>No vendemos tecnología.<br>Construimos soluciones.</h1>
-    <p class="que">Diseñamos páginas web y sistemas a medida para organizar tu operación, atender mejor a tus clientes y facilitar tu trabajo.</p>
-    <div class="acciones"><a class="btn" href="#soluciones">Explorar soluciones</a><a class="btn sec" href="#proyecto">Ver un proyecto real</a></div>
+    <p class="que">{DESC}</p>
+    <div class="acciones"><a class="btn" href="#elige">Ver soluciones para mi negocio</a><a class="btn sec" href="#contacto">Hablemos de tu proyecto</a></div>
+    <a class="dato" href="#proyecto"><span>Proyecto real: <b>El Portón</b></span></a>
   </div>
 </section>
 
-<section class="problemas" id="problemas" data-nombre="El problema">
-  <div class="intro"><h2>Cada negocio tiene problemas diferentes.</h2><p>Una página desactualizada, una agenda en libreta o pedidos dispersos en conversaciones dificultan el día a día. Elige el tuyo y mira una posible solución.</p></div>
-  <ul class="filas">{FILAS}</ul>
+<section class="elige" id="elige" data-nombre="Elige tu caso">
+  <div class="entrada"><div class="intro"><h2>¿Qué necesita tu negocio?</h2><p>Elige una opción y se abre una demostración que puedes usar ahí mismo. Cámbiala cuando quieras.</p></div>
+  <ul class="filas">{FILAS}</ul></div>
+  <div class="entrada"><div class="intro"><h3>O empieza por tu tipo de negocio.</h3><p>Verás la demostración más cercana y qué se adaptaría en tu caso.</p></div>
+  <ul class="sectores">{NEGOCIOS}</ul></div>
 </section>
 
 <section class="cine" id="recorrido" data-escena="trazo" data-nombre="Cómo pensamos" aria-label="Cómo pensamos una solución">
@@ -206,9 +242,11 @@ html = f'''<!DOCTYPE html>
 
 <section class="soluciones" id="soluciones" data-nombre="Qué construimos" aria-label="Qué construimos">
   <div class="sol-fijo"><div class="luz-sol" aria-hidden="true"></div>
-    <div class="f-sol"><div><h2>Mira lo que podemos construir.</h2><p>Páginas, catálogos, agendas, paneles y sistemas hechos a la medida de tu negocio.</p></div>{"".join(f'<p aria-hidden="true">{x}</p>' for x in ("Tu negocio, bien presentado en internet.", "El pedido llega completo, en un solo mensaje.", "Tus números, claros de un vistazo."))}</div>
+    <div class="f-sol"><div><h2>Mira lo que podemos construir.</h2><p>Nueve soluciones que puedes usar aquí mismo, desde una página hasta un sistema completo.</p></div>{"".join(f'<p aria-hidden="true">{x}</p>' for x in ("Tu negocio, bien presentado en internet.", "El pedido llega completo, en un solo mensaje.", "Tus números, claros de un vistazo."))}</div>
+    <a class="directo" href="#soluciones">Ir directo a las demostraciones</a>
     <div class="explora">
-      <div class="pestanas" role="tablist" aria-label="Qué quieres construir"><i class="luz-tab" aria-hidden="true"></i>{TABS}</div>
+      <div class="pestanas" role="tablist" aria-label="Qué quieres lograr"><i class="luz-tab" aria-hidden="true"></i>{TABS}</div>
+      <div class="hilo" role="group" aria-label="Tu caso" hidden></div>
       <div class="paneles">
     {PANELES}
       </div>
@@ -229,18 +267,18 @@ html = f'''<!DOCTYPE html>
   <ol class="ruta" aria-label="Recorrido de un pedido">{RUTA}</ol>
   <div class="det-tres">
     <div><h3>La necesidad</h3><p>Un pedido por chat suele llegar por partes, y toca preguntar lo que falta antes de prepararlo.</p></div>
-    <div><h3>Lo que construimos</h3><p>Una página con el menú por categorías, la ficha de cada plato con sus opciones y un carrito que arma el pedido.</p></div>
-    <div><h3>Qué resuelve</h3><p>El restaurante recibe por WhatsApp un solo mensaje, con el pedido y la forma de entrega.</p></div>
+    <div><h3>Lo que construimos</h3><p>Una página con el menú, la ficha de cada plato y un carrito que arma un solo mensaje para el restaurante.</p></div>
+    <div><h3>Qué puedes probar</h3><p>En la web publicada puedes buscar un plato, personalizarlo y armar el carrito.</p></div>
+    <div><h3>Qué se adaptaría</h3><p>Tus categorías, las opciones de cada producto y las formas de entrega de tu negocio.</p></div>
   </div>
   <div class="det-img"><img src="img/porton-pc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="La página de El Portón en un computador, con la hamburguesa Cheese Bacon en la portada">
     <div><h3>Alcance entregado</h3><ul>{li(['Menú por categorías', 'Opciones y adiciones por plato', 'Carrito de compra', 'Domicilio o para recoger', 'Pedido por WhatsApp', 'Adaptada a celular'])}</ul></div></div>
-  <div class="acciones"><a class="btn" href="#contacto" data-tema="pedidos">Quiero algo así</a><a class="btn sec" href="https://elportoncajica.com" target="_blank" rel="noopener">Visitar la web de El Portón</a></div>
+  <div class="acciones"><a class="btn" href="#contacto" data-tema="porton">Quiero algo así</a><a class="btn sec" href="https://elportoncajica.com" target="_blank" rel="noopener">Visitar la web de El Portón<small>Se abre en otra pestaña</small></a></div>
 </section></div>
 
-<section class="sectores" id="sectores" data-nombre="Tu tipo de negocio">
-  <h2>El problema cambia.<br>La solución también.</h2>
-  <p class="guia">Esto es lo que se puede desarrollar según el negocio. Lo tuyo se define en el diagnóstico.</p>
-  <ul>{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in sect)}<li><b>¿El tuyo es diferente?</b><span>Cuéntanos cómo funciona y lo definimos juntos. <a href="#contacto">Hablemos</a></span></li></ul>
+<section class="experiencias" id="experiencias" data-nombre="Experiencias" aria-label="Experiencias para explorar">
+  <div class="exp-cab"><h2>Experiencias para explorar.</h2><p>Dos páginas creadas por APEX para mostrar cómo se puede presentar un producto o un lugar. Ábrelas y úsalas.</p></div>
+  {EXPS}
 </section>
 
 <section class="proceso" id="proceso" data-nombre="Cómo trabajamos">
@@ -251,8 +289,9 @@ html = f'''<!DOCTYPE html>
     <div><h3>Se acuerda antes de sumarlo</h3><ul>{li(['Servicios adicionales', 'Integraciones', 'Mantenimiento', 'Costos de terceros'])}</ul></div></div>
 </section>
 
-<section class="porque" data-nombre="Por qué APEX"><h2>Tecnología con un propósito empresarial.</h2>
-  <ul><li><h3>Desarrollo adaptado</h3><p>Construimos alrededor de necesidades concretas.</p></li><li><h3>Alcance transparente</h3><p>Definimos qué incluye el proyecto antes de iniciar.</p></li><li><h3>Calidad técnica</h3><p>Cuidamos rendimiento, seguridad, accesibilidad y mantenimiento durante el desarrollo.</p></li><li><h3>Entrega clara</h3><p>Acordamos qué se entrega y cómo se utilizará.</p></li></ul>
+<section class="porque" id="porque" data-nombre="Por qué APEX">
+  <div class="quien"><h2>Lo que puedes esperar de APEX.</h2><div class="persona">{X()}<div><h3>Kendric Reyes</h3><p>Fundador de APEX</p></div></div><p>APEX es un estudio de soluciones digitales para negocios de toda Colombia. Construimos páginas web y sistemas alrededor de la forma en que trabaja cada negocio.</p></div>
+  <ul>{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in COMPROMISOS)}</ul>
 </section>
 
 <section class="preguntas" id="preguntas" data-nombre="Preguntas"><h2>Preguntas frecuentes.</h2>
@@ -260,18 +299,19 @@ html = f'''<!DOCTYPE html>
 </section>
 
 <section class="contacto" id="contacto" data-nombre="Hablemos">
-  <div class="con-cab"><h2 tabindex="-1">¿Qué quieres resolver?</h2><p>Escoge lo que aplique. El mensaje se arma con tus respuestas y puedes cambiarlo antes de enviarlo.</p></div>
+  <div class="con-cab"><h2 tabindex="-1">¿Qué quieres resolver?</h2><p>Marca lo que aplique o escribe a tu manera. Nada es obligatorio y puedes cambiar el mensaje antes de enviarlo.</p>
+    <div class="sigue"><h3>Qué sigue después</h3><p>Conversamos sobre lo que necesitas. Si podemos ayudarte, definimos una propuesta según el alcance.</p></div></div>
   <form id="diagnostico" autocomplete="off">
     <fieldset><legend>Mi negocio es</legend><div class="chips">{''.join(chip('radio', 'tipo', v, l) for l, v in tipos)}</div></fieldset>
     <fieldset><legend>Quiero mejorar</legend><div class="chips">{''.join(chip('checkbox', 'meta', v, l) for l, v in metas)}</div><p class="nota" role="status"></p></fieldset>
-    <div><label class="etiqueta" for="mensaje">Tu mensaje</label><textarea id="mensaje" name="mensaje" rows="4" maxlength="900">Hola APEX. Quiero solicitar un diagnóstico para mi negocio.</textarea>
-      <div class="bajo-msj"><span class="pie-msj">Puedes editarlo.</span><button type="button" id="rearmar" hidden>Volver al mensaje automático</button></div></div>
-    <div class="enviar"><a class="btn" id="enviar" href="{hola}" target="_blank" rel="noopener">Escribir por WhatsApp</a><p>Se abre WhatsApp con este mensaje y tú decides si lo envías. Esta página no guarda tus respuestas.</p></div>
+    <div><label class="etiqueta" for="mensaje">Tu mensaje</label><textarea id="mensaje" name="mensaje" rows="4" maxlength="900">Hola APEX. Quiero conversar sobre una solución para mi negocio.</textarea>
+      <div class="bajo-msj"><span class="pie-msj">Puedes editarlo.</span><button type="button" id="sumar" hidden>Agregar lo que elegí</button><button type="button" id="rearmar" hidden>Volver al mensaje automático</button></div></div>
+    <div class="enviar"><a class="btn" id="enviar" href="{hola}" target="_blank" rel="noopener">Escribir por WhatsApp</a><p>Se abre WhatsApp con este mensaje y tú decides si lo envías. Lo que escribes aquí no nos llega hasta entonces.</p></div>
   </form>
 </section>
 </main>
 
-<footer class="pie">{LOGO}<div><p>No vendemos tecnología. Construimos soluciones.</p><p>Colombia</p><p><a href="{hola}" target="_blank" rel="noopener">WhatsApp</a></p></div></footer>
+<footer class="pie">{LOGO}<div><p>No vendemos tecnología. Construimos soluciones.</p><p>Colombia</p><p><a href="{hola}" target="_blank" rel="noopener">WhatsApp</a></p></div><nav class="redes" aria-label="Redes de APEX">{REDES_HTML}</nav></footer>
 
 <script src="js/escenas.js"></script>
 <script src="js/demos.js"></script>
@@ -279,7 +319,11 @@ html = f'''<!DOCTYPE html>
 <script src="js/panel.js"></script>
 <script src="js/armado.js"></script>
 <script src="js/muestra.js"></script>
+<script type="application/json" id="datos-caso">{CASO}</script>
 <script src="js/pagina.js"></script>
+<script src="js/caso.js"></script>
+<script src="js/contacto.js"></script>
+<script src="js/medir.js" defer></script>
 </body>
 </html>
 '''

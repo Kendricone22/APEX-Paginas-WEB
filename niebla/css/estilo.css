@@ -1,0 +1,83 @@
+@font-face { font-family: "Red Hat Display"; src: url("../fuentes/red-hat-display.woff2") format("woff2"); font-weight: 300 900; font-display: block; }
+
+:root {
+  --claro: #F7FAFF;
+  --noche: #0E2A52;
+  --borde: clamp(20px, 3.1vw, 60px);
+  --sale: cubic-bezier(.2, .9, .25, 1);
+  --abajo: calc(env(safe-area-inset-bottom) + clamp(24px, 4.4vh, 52px));
+  --piso: calc(var(--abajo) + clamp(26px, 4.6vh, 52px));
+}
+* { margin: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0B1626; }
+body { font-family: "Red Hat Display", sans-serif; font-weight: 600; color: var(--claro); -webkit-font-smoothing: antialiased; }
+button { all: unset; box-sizing: border-box; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--claro); outline-offset: 5px; border-radius: 8px; }
+
+#escena { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#mundo { position: absolute; left: 0; top: 0; will-change: transform; background: #0B1626; }
+#mundo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+#v-entra, #v-amanece { visibility: hidden; }
+#v-afuera, #v-adentro, #v-mirador { opacity: 0; transition: opacity .35s linear; }
+#niebla { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+header { position: absolute; z-index: 10; left: 0; right: 0; top: 0; padding: calc(env(safe-area-inset-top) + clamp(16px, 3.2vh, 38px)) var(--borde) 0; display: flex; justify-content: space-between; align-items: center; }
+.marca { font-size: clamp(25px, 2.05vw, 40px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+nav { display: flex; gap: clamp(16px, 2.4vw, 46px); margin-right: -4px; }
+nav button { position: relative; padding: 10px 4px; font-size: clamp(16px, 1.22vw, 24px); font-weight: 700; line-height: 1.2; }
+nav button::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 3px; border-radius: 3px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--sale); }
+nav button[aria-current="true"]::after { transform: none; }
+
+.parada { position: absolute; z-index: 8; left: var(--borde); bottom: var(--piso); pointer-events: none; opacity: 0; transform: translateY(22px); transition: opacity .3s linear, transform .5s var(--sale); }
+.parada.esta { opacity: 1; transform: none; transition-duration: .6s, .9s; }
+.parada h2 { font-size: clamp(46px, 5.4vw, 104px); font-weight: 900; letter-spacing: -.035em; line-height: .98; text-shadow: 0 2px 34px rgba(5, 14, 30, .5); }
+.parada p { font-size: clamp(19px, 1.75vw, 34px); line-height: 1.25; margin-top: .45em; text-shadow: 0 1px 16px rgba(5, 14, 30, .7); }
+.parada .lema { font-size: clamp(23px, 2.2vw, 42px); font-weight: 800; letter-spacing: -.02em; margin: 0; }
+
+.punto { position: absolute; z-index: 12; left: 0; top: 0; display: flex; align-items: center; gap: 12px; height: 52px; margin: -26px 0 0 -26px; padding: 0 18px 0 12px; font-size: clamp(17px, 1.25vw, 24px); font-weight: 800; opacity: 0; visibility: hidden; transition: opacity .4s linear, visibility 0s .4s; white-space: nowrap; text-shadow: 0 1px 14px rgba(5, 14, 30, .75); }
+.punto.esta { opacity: 1; visibility: visible; transition-delay: 0s; }
+.punto i { position: relative; width: 28px; height: 28px; border-radius: 50%; background: #fff; flex: none; transition: transform .35s var(--sale); }
+.punto i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; animation: llama 2.4s ease-out infinite; }
+.punto:hover i { transform: scale(1.35); }
+.punto span { transition: transform .35s var(--sale); }
+.punto:hover span { transform: translateX(6px); }
+@keyframes llama { from { transform: scale(1); opacity: .55; } 70%, to { transform: scale(2.5); opacity: 0; } }
+
+#reserva { position: absolute; z-index: 14; right: var(--borde); bottom: var(--piso); width: clamp(350px, 29vw, 560px); padding: clamp(20px, 1.7vw, 32px); border-radius: 24px; background: #fff; color: var(--noche); opacity: 0; visibility: hidden; transform: translateY(46px); transition: opacity .3s linear, transform .45s cubic-bezier(.5, 0, .8, .4), visibility 0s .45s; }
+#reserva.esta { opacity: 1; visibility: visible; transform: none; transition: opacity .35s linear, transform .75s var(--sale), visibility 0s; }
+#reserva :focus-visible { outline-color: #2F6FD0; }
+#reserva h2 { font-size: clamp(25px, 2vw, 38px); font-weight: 900; letter-spacing: -.025em; line-height: 1.1; }
+#noches { display: grid; grid-template-columns: repeat(7, 1fr); margin: clamp(14px, 1.2vw, 22px) -6px 0; }
+#noches button { display: grid; justify-items: center; gap: 7px; padding: 9px 0 11px; border-radius: 16px; font-size: clamp(19px, 1.5vw, 28px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transition: background-color .25s, color .25s, transform .3s var(--sale); }
+#noches button span { font-size: clamp(14px, .95vw, 17px); font-weight: 700; }
+#noches button svg { width: clamp(18px, 1.35vw, 25px); height: auto; display: block; }
+#noches button:hover { background: #E6EDF8; }
+#noches button:active { transform: scale(.93); }
+#noches button[aria-checked="true"] { background: var(--noche); color: #fff; }
+#luna { margin-top: clamp(10px, .9vw, 17px); font-size: clamp(16px, 1.1vw, 21px); font-weight: 700; line-height: 1.3; }
+#reservar { display: block; width: 100%; margin-top: clamp(13px, 1.1vw, 21px); padding: clamp(15px, 1.15vw, 22px) 12px; border-radius: 16px; background: var(--noche); color: #fff; text-align: center; font-size: clamp(18px, 1.35vw, 26px); font-weight: 800; line-height: 1.1; transition: transform .3s var(--sale), background-color .25s; }
+#reservar:hover { background: #174384; }
+#reservar:active { transform: scale(.97); transition-duration: .08s; }
+#otra { position: absolute; z-index: 14; right: var(--borde); bottom: var(--piso); padding: clamp(15px, 1.1vw, 21px) clamp(22px, 1.8vw, 34px); border-radius: 16px; background: #fff; color: var(--noche); font-size: clamp(17px, 1.25vw, 24px); font-weight: 800; line-height: 1.1; opacity: 0; visibility: hidden; transition: opacity .3s linear, visibility 0s .3s; }
+.lista #otra { opacity: 1; visibility: visible; transition: opacity .6s linear 1.6s, visibility 0s 1.6s; }
+
+#avance { position: absolute; z-index: 8; left: var(--borde); right: var(--borde); bottom: var(--abajo); height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .32); overflow: hidden; pointer-events: none; }
+#avance i { position: absolute; inset: 0; border-radius: 4px; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+
+#cursor { position: absolute; z-index: 50; left: -11px; top: -11px; width: 22px; height: 22px; pointer-events: none; opacity: 0; }
+#cursor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; transform: scale(.8); transition: transform .3s var(--sale), background-color .2s; }
+#cursor.boton::before { transform: scale(.45); }
+#cursor.tarjeta::before { background: var(--noche); transform: scale(.62); }
+#cursor.abajo::before { transform: scale(.5); }
+@media (hover: hover) and (pointer: fine) { body.vivo, body.vivo button { cursor: none; } body.vivo #cursor { opacity: 1; } }
+
+@media (max-aspect-ratio: 9/10) {
+  nav { gap: 14px; }
+  nav button { font-size: 16px; }
+  nav button:first-child { display: none; }
+  #reserva { left: 14px; right: 14px; width: auto; bottom: calc(var(--abajo) + 22px); }
+  .parada[data-parada="2"] { bottom: auto; top: 13vh; }
+  .lista .parada[data-parada="2"] { top: 44vh; }
+  #otra { left: 14px; right: 14px; text-align: center; }
+}

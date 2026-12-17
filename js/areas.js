@@ -10,7 +10,7 @@
   /* ================= página web ================= */
   {
     const d = $('#demo-web'), marco = $('.navegador', d), cuerpo = $('.sitio', d), url = $('.url', d), links = $$('.sitio-nav button', d), vistas = $$('.vista button', d);
-    const foto = (n, w, h) => `<img src="img/demos/${n}.webp" width="${w}" height="${h}" alt="" loading="lazy">`, mesa = foto('mesa', 1120, 700), silla = foto('silla', 720, 540), repisa = foto('repisa', 720, 540), cama = foto('alcoba', 720, 540);          // piezas hechas en Blender (apex-demos-3d)
+    const foto = (n, w, h) => `<img src="img/demos/${n}.webp" width="${w}" height="${h}" alt="" loading="lazy">`, mesa = foto('mesa', 1120, 700), silla = foto('silla', 720, 540), repisa = foto('repisa', 720, 540), cama = foto('alcoba', 720, 540);
     const PAG = {
       inicio: ['', `<div class="s-hero"><div><h5>Muebles hechos para tu espacio</h5><p>Diseñamos y fabricamos en madera maciza, a tu medida.</p><button type="button" class="s-btn" data-ir="contacto">Pedir una visita</button></div>${mesa}</div>`],
       servicios: ['/servicios', `<h5>Lo que hacemos</h5><ul class="s-tres"><li>${silla}<b>Sillas y mesas</b><span>Para casa o local</span></li><li>${repisa}<b>Repisas</b><span>A la medida de tu pared</span></li><li>${cama}<b>Alcobas</b><span>Camas y clósets</span></li></ul>`],

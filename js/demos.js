@@ -13,7 +13,7 @@
     const a = riel.scrollLeft, d = Math.max(0, Math.min(riel.scrollWidth - riel.clientWidth, t.offsetLeft - (riel.clientWidth - t.offsetWidth) / 2)) - a; if (Math.abs(d) < 2) return; let t0 = 0;
     const paso = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 420); riel.scrollLeft = a + d * (1 - Math.pow(1 - u, 3)); if (u < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso);
   }
-  window.centrarTab = centrar; const tono = i => { $('.soluciones').dataset.area = tabs[i].id.slice(4); };          // el resplandor del fondo toma el color del área (estilos.css)
+  window.centrarTab = centrar; const tono = i => { $('.soluciones').dataset.area = tabs[i].id.slice(4); dispatchEvent(new Event('apex:area')); };          // el resplandor del fondo toma el color del área (estilos.css) y la franja de «tu caso» se actualiza (caso.js)
   function elegir(i, foco, llega) {
     const antes = paneles.findIndex(p => !p.hidden), foto = !foco && !llega && antes !== i && window.armado ? armado.foto(paneles[antes]) : null; if (foco && window.armado) armado.termina();
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; paneles[k].hidden = k !== i; });
